@@ -63,6 +63,7 @@ Answer with one JSON object only:
 | `zero_shot_north_code_thinking_on` | north-mini-code-1.0 | `north-mini-code-1.0` | cohere | 0 | max_tokens 32768 | thinking on (the model's default; nothing sent) | no | 5 of 100 |  |
 | `zero_shot_codestral` | codestral-2508 | `codestral-2508` | mistral | 0 | max_tokens 16384 | non-reasoning model; nothing sent | no | 0 of 100 |  |
 | `zero_shot_gpt54mini` | gpt-5.4-mini | `gpt-5.4-mini` | azure | not sent (service default) | max_completion_tokens 16384 | reasoning_effort = "medium"; no temperature sent (Azure accepts only its default) | no | 0 of 100 |  |
+| `zero_shot_opus55_max` | claude-opus-5-5 (max) | `claude-opus-5-5` | claude_code | not sent (service default) | CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000 | thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py) | no | 0 of 100 |  |
 
 Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'.
 

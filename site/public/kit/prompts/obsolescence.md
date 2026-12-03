@@ -59,6 +59,7 @@ Answer with one JSON object only:
 | `zero_shot_command_r` | command-r-08-2024 | `command-r-08-2024` | cohere | 0 | max_tokens 4096 | non-reasoning model; nothing sent | no | 0 of 310 |  |
 | `zero_shot_north_code_thinking_off` | north-mini-code-1.0 | `north-mini-code-1.0` | cohere | 0 | max_tokens 16384 | thinking off: reasoning_effort = "none" | no | 1 of 310 |  |
 | `zero_shot_gptoss120` | gpt-oss-120b | `openai/gpt-oss-120b` | groq | 0 | max_completion_tokens 16384 | reasoning_effort = "medium" | no | 0 of 310 |  |
+| `zero_shot_opus55_max` | claude-opus-5-5 (max) | `claude-opus-5-5` | claude_code | not sent (service default) | CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000 | thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py) | no | 0 of 100 |  |
 
 Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'.
 
