@@ -85,6 +85,7 @@ const results = {
       cost: r.cost, cost1k: r.cost1k, cost_note: r.cost_note, cost_estimated: r.cost_estimated, kg_id: r.kg_id,
       repository_url: r.repository_url, stars: r.stars, stars_updated_at: r.stars_updated_at,
       incomplete: r.incomplete, unreadable: r.unreadable, n_read: r.n_pos + r.n_neg,
+      canary: r.canary ? { n: r.canary.n, n_all: r.canary.n_all } : null,
     })),
   })),
 };
@@ -271,12 +272,13 @@ function renderTable(m) {
   const rows = [...rowsFor(m)].sort((a, b) => {
     const av = a[state.key] ?? -1, bv = b[state.key] ?? -1; return asc ? av - bv : bv - av; });
   const tb = document.querySelector('#lb-table tbody');
-  tb.replaceChildren(...rows.map((r, i) => el('tr', { class: isBaseline(r) ? 'baseline' : '' },
-    el('td', { class: 'num rank', text: String(i + 1) }),
+  let pos = 0; // a canary row (§) has no number: it is not ranked
+  tb.replaceChildren(...rows.map((r) => el('tr', { class: isBaseline(r) ? 'baseline' : '' },
+    el('td', { class: 'num rank', text: r.canary ? '·' : String(++pos) }),
     el('td', { class: 'tname' }, r.type === 'baseline_model' ? logo(r.tool) : null, toolLink(r.kg_id, r.repository_url, r.tool), starsTag(r.stars, r.repository_url, r.stars_updated_at)),
     el('td', {}, el('span', { class: 'pill', style: `color:${col(r.type)}`, text: TYPE_LABEL[r.type] })),
     thinkCell(r.thinking, r.thinking_note),
-    el('td', { class: 'num j', 'data-tip': `95% interval ${pct(r.j_ci[0])} to ${pct(r.j_ci[1])}` + (r.incomplete ? `. † ${r.unreadable} of ${r.n_read} answers had no readable verdict and are left out` : '') }, el('span', { class: 'bar', style: `width:${Math.max(2, r.j * 56)}px` }), pct(r.j) + (r.incomplete ? ' †' : '')),
+    el('td', { class: 'num j', 'data-tip': `95% interval ${pct(r.j_ci[0])} to ${pct(r.j_ci[1])}` + (r.incomplete ? `. † ${r.unreadable} of ${r.n_read} answers had no readable verdict and are left out` : '') + (r.canary ? `. § run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples; not ranked` : '') }, el('span', { class: 'bar', style: `width:${Math.max(2, r.j * 56)}px` }), pct(r.j) + (r.incomplete ? ' †' : '') + (r.canary ? ' §' : '')),
     el('td', { class: 'num', 'data-tip': `95% CI ${Math.round(r.catch_ci[0] * 100)}–${Math.round(r.catch_ci[1] * 100)}%`, text: pct(r.catch) }),
     el('td', { class: 'num', 'data-tip': `95% CI ${Math.round(r.fa_ci[0] * 100)}–${Math.round(r.fa_ci[1] * 100)}%`, text: pct(r.fa) }),
     el('td', { class: 'num', 'data-tip': `${money(r.cost)} for this run` + (r.cost_note ? `. ${r.cost_note}` : ''), text: (r.cost_estimated ? '~' : '') + money(r.cost1k) }))));
@@ -285,6 +287,7 @@ function renderTable(m) {
   const ref = [];
   if (m.shortcut) ref.push(`For reference: a rule that understands nothing about the failure (${m.shortcut.short.replace(/^./, (c) => c.toLowerCase())}) scores J ${pct(m.shortcut.j)} on this dataset.`);
   if (rows.some((r) => r.incomplete)) ref.push('† fewer than 95% of the answers had a readable verdict; the rates are on the readable ones.');
+  for (const r of rows.filter((x) => x.canary)) ref.push(`§ ${r.label}: a canary row, run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples that grows step by step; not ranked and not on the frontier.`);
   document.getElementById('lb-ref').textContent = ref.join(' ');
 }
 
@@ -312,7 +315,7 @@ function renderChart(m) {
   const tf = svgEl('text', { x: M.l + freeW / 2, y: H - M.b + 17, 'text-anchor': 'middle' }); tf.textContent = 'free'; svg.append(tf);
   svg.append(svgEl('line', { class: 'axis', x1: M.l, x2: x1, y1: H - M.b, y2: H - M.b }));
   const xl = svgEl('text', { x: (x0 + x1) / 2, y: H - 8, 'text-anchor': 'middle' }); xl.textContent = 'Cost per 1,000 reviews (log scale)'; svg.append(xl);
-  const front = pareto(rows);
+  const front = pareto(rows.filter((r) => !r.canary)); // a canary row is never on the frontier
   if (front.length > 1) { let d = ''; front.forEach((r, i) => { d += i === 0 ? `M${xs(r)},${ys(r.j)}` : `H${xs(r)}V${ys(r.j)}`; }); svg.append(svgEl('path', { class: 'front', d })); }
   const tip = el('div', { class: 'tip', hidden: '' }); const items = [];
   for (const r of [...rows].sort((a, b) => b.j - a.j)) {

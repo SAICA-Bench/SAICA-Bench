@@ -90,6 +90,8 @@ export interface Row {
   scope_note?: string;
   ranked: boolean;
   unranked_reason?: string;
+  /** A canary row (bench/canary.py): run on a fixed random n of the n_all samples, not ranked. */
+  canary?: { step: number; fraction: number; n: number; n_all: number };
   rank?: number;
   in_top_group?: boolean;
   vs_best?: { n: number; diff: number; lo: number; hi: number; separable: boolean; unit: string };

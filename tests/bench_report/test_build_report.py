@@ -142,7 +142,14 @@ def test_site_regexes_over_cost_note_still_work(built):
             sub = re.search(
                 r"run on the first (\d+) \+ (\d+) samples only", r["cost_note"] or ""
             )
-            if r["subset_n"]:
+            if (
+                r.get("canary") and r["subset_n"]
+            ):  # a canary row says how many of the samples its fixed random share holds
+                can = re.search(
+                    r"run on a fixed random (\d+) of the (\d+) samples", r["cost_note"]
+                )
+                assert can and int(can[1]) == sum(r["subset_n"].values())
+            elif r["subset_n"]:
                 assert sub and (int(sub[1]), int(sub[2])) == (
                     r["subset_n"]["pos"],
                     r["subset_n"]["neg"],
@@ -386,6 +393,18 @@ def test_row_cost_is_the_only_source_of_a_cost():
         sub["cost_estimated"]
         and "run on the first 10 + 10 samples only" in sub["cost_note"]
     )
+    # a canary row (bench/canary.py): a random share, not "the first N + N"; cost scaled the same way
+    can = build_report.row_cost(
+        "m", "zero_shot_fable_max", "baseline_model",
+        score_row(canary={"step": 1, "fraction": 0.2, "step_date": "d", "n": 20, "n_all": 200, "floor": 100}),
+        20, 200, "claude_code",
+    )  # fmt: skip
+    assert can["cost"] == pytest.approx(20.0) and can["cost_estimated"]
+    assert (
+        "a fixed random 20 of the 200 samples (canary step 1, 20% or at least 100"
+        in can["cost_note"]
+    )
+    assert "first" not in can["cost_note"]
     # a relayed tool whose ledger holds calls for part of the run only: cost per review from the logged calls
     part = build_report.row_cost(
         "m",
@@ -605,3 +624,18 @@ def test_page_embeds_the_results_and_its_script_parses(built, tmp_path):
             subprocess.run([node, "--check", str(js)], capture_output=True).returncode
             == 0
         )
+
+
+def test_a_canary_row_says_its_share_and_the_same_model_on_the_same_samples():
+    rows = [
+        {"key": "zero_shot_fable", "short": "claude-fable-5-2", "thinking": "medium"},
+        {"key": "zero_shot_fable_max", "short": "claude-fable-5-2 (max)", "canary": {
+            "step": 1, "fraction": 0.2, "n": 488, "n_all": 2440, "floor": 100,
+            "compare": {"tool": "zero_shot_fable", "j_same_samples": 0.871,
+                        "paired": {"difference": 0.034, "ci": [-0.01, 0.08]}}}},
+    ]  # fmt: skip
+    (text,) = build_report.canary_caveats(rows)
+    assert "a fixed random 488 of the 2,440 samples (step 1" in text
+    assert "claude-fable-5-2 (medium effort) has J +87.1%" in text
+    assert "paired difference is +3.4% (95% interval -1.0% to +8.0%)" in text
+    assert build_report.canary_caveats(rows[:1]) == []
