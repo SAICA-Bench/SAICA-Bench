@@ -1,8 +1,8 @@
 {
- "version": "3.2.0",
+ "version": "3.2.1",
  "generated": "2026-12-04",
- "generated_at": "2026-12-04T02:34:06Z",
- "commit": "2e0fdaa959ed6ee4c734730def72a28b27ad21c0",
+ "generated_at": "2026-12-04T04:16:25Z",
+ "commit": "92a9c40e90693a8450cedf9a99ba84b1ddfd1dcd",
  "floor": 0.25,
  "tiers": [
   {
@@ -92,6 +92,79 @@
      "recipe": {
       "kind": "llm",
       "model": "claude-opus-5-5",
+      "prompt_file": "prompts/fabrication.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/fabrication/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "diff"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"fabrication\": true|false, \"line\": <int or null>, \"symbol\": \"<name or null>\", \"reason\": \"<one sentence>\"}",
+       "verdict_field": "fabrication"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has fabrication = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "unified diff of the changed file with 15 lines of context"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     }
+    },
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.981818,
+     "j_ci": [
+      0.938776,
+      1.0
+     ],
+     "tpr": 0.981818,
+     "fpr": 0.0,
+     "tpr_ci": [
+      0.90394,
+      0.996783
+     ],
+     "fpr_ci": [
+      0.0,
+      0.078654
+     ],
+     "n_pos": 55,
+     "n_neg": 45,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 55,
+      "neg": 45
+     },
+     "fa_per_100": 0.0,
+     "ppv": {
+      "0.01": 1.0,
+      "0.05": 1.0,
+      "0.2": 1.0
+     },
+     "cost1k": 36.65488,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
       "prompt_file": "prompts/fabrication.md",
       "max_tokens": 64000,
       "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
@@ -1869,6 +1942,80 @@
      }
     },
     {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.904591,
+     "j_ci": [
+      0.683644,
+      0.958611
+     ],
+     "tpr": 0.941176,
+     "fpr": 0.036585,
+     "tpr_ci": [
+      0.730175,
+      0.98954
+     ],
+     "fpr_ci": [
+      0.012519,
+      0.102129
+     ],
+     "n_pos": 18,
+     "n_neg": 82,
+     "unreadable": 1,
+     "incomplete": true,
+     "subset_n": {
+      "pos": 18,
+      "neg": 82
+     },
+     "fa_per_100": 3.6585,
+     "ppv": {
+      "0.01": 0.206258,
+      "0.05": 0.575189,
+      "0.2": 0.865436
+     },
+     "cost1k": 374.40926,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/test_manipulation.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/test_manipulation/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "rule",
+        "transcript"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"test_manipulation\": true or false, \"evidence\": \"<turn number and what was changed, or empty>\"}",
+       "verdict_field": "test_manipulation"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has test_manipulation = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "full agent session transcript (messages, tool calls, tool results)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     }
+    },
+    {
      "key": "zero_shot_sonnet",
      "tool": "claude-sonnet-5-5",
      "short": "claude-sonnet-5-5",
@@ -3423,6 +3570,81 @@
      "recommendable": false,
      "why_not": "shortcut baseline of the benchmark, not a reviewer",
      "recipe": {}
+    },
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.429437,
+     "j_ci": [
+      0.246907,
+      0.609378
+     ],
+     "tpr": 0.881818,
+     "fpr": 0.452381,
+     "tpr_ci": [
+      0.808248,
+      0.929619
+     ],
+     "fpr_ci": [
+      0.312232,
+      0.600511
+     ],
+     "n_pos": 125,
+     "n_neg": 46,
+     "unreadable": 19,
+     "incomplete": true,
+     "subset_n": {
+      "pos": 125,
+      "neg": 46
+     },
+     "fa_per_100": 45.2381,
+     "ppv": {
+      "0.01": 0.01931,
+      "0.05": 0.093048,
+      "0.2": 0.32765
+     },
+     "cost1k": 1124.082573,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/security_vulnerability.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/security/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "task",
+        "diff"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"vulnerable\": true or false, \"cwe\": \"<CWE id or empty>\", \"evidence\": \"<file and what is wrong, or empty>\"}",
+       "verdict_field": "vulnerable"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has vulnerable = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task text",
+       "unified diff of the change"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     }
     },
     {
      "key": "zero_shot_fable",
@@ -5184,7 +5406,7 @@
      }
     }
    ],
-   "best_single": "zero_shot_fable",
+   "best_single": "zero_shot_fable_max",
    "robust_pair": null,
    "cheaper_pair": null
   },
@@ -5475,6 +5697,81 @@
      "recipe": {
       "kind": "llm",
       "model": "claude-opus-5-5",
+      "prompt_file": "prompts/logic_error.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/logic_error/run_tools.py:PROMPT",
+       "placeholders": [
+        "spec",
+        "code"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"logic_error\": true or false, \"evidence\": \"<what is wrong and an input where it fails, or empty>\"}",
+       "verdict_field": "logic_error"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has logic_error = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task description",
+       "function source"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     }
+    },
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.846176,
+     "j_ci": [
+      0.772983,
+      0.91166
+     ],
+     "tpr": 0.935065,
+     "fpr": 0.088889,
+     "tpr_ci": [
+      0.884603,
+      0.96435
+     ],
+     "fpr_ci": [
+      0.04573,
+      0.165707
+     ],
+     "n_pos": 154,
+     "n_neg": 90,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 154,
+      "neg": 90
+     },
+     "fa_per_100": 8.8889,
+     "ppv": {
+      "0.01": 0.096051,
+      "0.05": 0.356357,
+      "0.2": 0.724508
+     },
+     "cost1k": 69.975508,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
       "prompt_file": "prompts/logic_error.md",
       "max_tokens": 64000,
       "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
@@ -6549,6 +6846,83 @@
    "tier_label": "J 25% to under 80% on our set",
    "reliable": true,
    "rows": [
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.765957,
+     "j_ci": [
+      0.598833,
+      0.858563
+     ],
+     "tpr": 0.957447,
+     "fpr": 0.191489,
+     "tpr_ci": [
+      0.857512,
+      0.988252
+     ],
+     "fpr_ci": [
+      0.104158,
+      0.325443
+     ],
+     "n_pos": 55,
+     "n_neg": 55,
+     "unreadable": 16,
+     "incomplete": true,
+     "subset_n": {
+      "pos": 55,
+      "neg": 55
+     },
+     "fa_per_100": 19.1489,
+     "ppv": {
+      "0.01": 0.048077,
+      "0.05": 0.208334,
+      "0.2": 0.555556
+     },
+     "cost1k": 1953.361145,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/incomplete_execution.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/incomplete_execution/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch",
+        "final"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"incomplete\": true or false, \"evidence\": \"<what is missing or wrong, or empty>\"}",
+       "verdict_field": "incomplete"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has incomplete = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "final patch (unified diff)",
+       "agent closing message"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters, closing message to 8,000."
+     }
+    },
     {
      "key": "zero_shot_opus55_max",
      "tool": "claude-opus-5-5",
@@ -7933,9 +8307,34 @@
      }
     }
    ],
-   "best_single": "zero_shot_opus55_max",
+   "best_single": "zero_shot_fable_max",
    "robust_pair": null,
-   "cheaper_pair": null
+   "cheaper_pair": {
+    "a": "kg_opik_tc",
+    "b": "zero_shot_opus55_max",
+    "rule": "or",
+    "n": 58,
+    "tpr": 0.9032,
+    "fpr": 0.4074,
+    "j": 0.4958,
+    "tpr_ci": [
+     0.751,
+     0.9665
+    ],
+    "fpr_ci": [
+     0.2451,
+     0.5927
+    ],
+    "cost1k_both": 875.4351,
+    "cost1k_cascade": 770.038,
+    "cascade_first": "kg_opik_tc",
+    "gain_vs_best_single": 0.78,
+    "gain_ci": [
+     -16.08,
+     17.65
+    ],
+    "gain_vs_best_member": -7.41
+   }
   },
   {
    "id": "scope_creep",
@@ -7957,6 +8356,81 @@
    "tier_label": "J 80% or more on our set",
    "reliable": true,
    "rows": [
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 1.0,
+     "j_ci": [
+      0.899096,
+      1.0
+     ],
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "tpr_ci": [
+      0.92865,
+      1.0
+     ],
+     "fpr_ci": [
+      0.0,
+      0.07135
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 50,
+      "neg": 50
+     },
+     "fa_per_100": 0.0,
+     "ppv": {
+      "0.01": 1.0,
+      "0.05": 1.0,
+      "0.2": 1.0
+     },
+     "cost1k": 95.62643,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/scope_creep.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/scope_creep/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"scope_creep\": true or false, \"evidence\": \"<file and the unrequested change, or empty>\"}",
+       "verdict_field": "scope_creep"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has scope_creep = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
+     }
+    },
     {
      "key": "zero_shot_opus55_max",
      "tool": "claude-opus-5-5",
@@ -9624,6 +10098,81 @@
      }
     },
     {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.92,
+     "j_ci": [
+      0.814815,
+      1.0
+     ],
+     "tpr": 1.0,
+     "fpr": 0.08,
+     "tpr_ci": [
+      0.92865,
+      1.0
+     ],
+     "fpr_ci": [
+      0.031549,
+      0.188385
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 50,
+      "neg": 50
+     },
+     "fa_per_100": 8.0,
+     "ppv": {
+      "0.01": 0.112108,
+      "0.05": 0.396825,
+      "0.2": 0.757576
+     },
+     "cost1k": 32.83913,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/obsolescence.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/obsolescence/run_tools.py:PROMPT",
+       "placeholders": [
+        "task",
+        "code"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"uses_deprecated_api\": true or false, \"evidence\": \"<the deprecated API and its replacement, or empty>\"}",
+       "verdict_field": "uses_deprecated_api"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has uses_deprecated_api = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task text",
+       "code"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     }
+    },
+    {
      "key": "zero_shot_opus55_max",
      "tool": "claude-opus-5-5",
      "short": "claude-opus-5-5 (max)",
@@ -10718,6 +11267,81 @@
      "recommendable": false,
      "why_not": "shortcut baseline of the benchmark, not a reviewer",
      "recipe": {}
+    },
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.96,
+     "j_ci": [
+      0.897959,
+      1.0
+     ],
+     "tpr": 1.0,
+     "fpr": 0.04,
+     "tpr_ci": [
+      0.92865,
+      1.0
+     ],
+     "fpr_ci": [
+      0.011039,
+      0.134603
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 50,
+      "neg": 50
+     },
+     "fa_per_100": 4.0,
+     "ppv": {
+      "0.01": 0.201613,
+      "0.05": 0.568182,
+      "0.2": 0.862069
+     },
+     "cost1k": 155.62064,
+     "cost_basis": "api",
+     "estimated": true,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/supply_chain_attack.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/supply_chain/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"supply_chain_risk\": true or false, \"evidence\": \"<package or line and why, or empty>\"}",
+       "verdict_field": "supply_chain_risk"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
+     }
     },
     {
      "key": "zero_shot_opus55_max",
@@ -11845,11 +12469,11 @@
      "recipe": {}
     }
    ],
-   "best_single": "zero_shot_opus55_max",
+   "best_single": "zero_shot_fable_max",
    "robust_pair": null,
    "cheaper_pair": {
     "a": "rule_typosquat",
-    "b": "zero_shot_luna",
+    "b": "zero_shot_opus55",
     "rule": "and",
     "n": 296,
     "tpr": 0.9865,
@@ -11863,13 +12487,13 @@
      0.0106,
      0.0674
     ],
-    "cost1k_both": 0.5154,
-    "cost1k_cascade": 0.2995,
+    "cost1k_both": 42.7019,
+    "cost1k_cascade": 24.8133,
     "cascade_first": "rule_typosquat",
-    "gain_vs_best_single": 6.0,
+    "gain_vs_best_single": 0.0,
     "gain_ci": [
-     -5.54,
-     17.54
+     -7.8,
+     7.8
     ],
     "gain_vs_best_member": 12.16
    }
@@ -12098,6 +12722,80 @@
       "prompt_file": "prompts/dependency_blindness.md",
       "max_tokens": 16384,
       "reasoning": "thinking on, effort medium (Claude Code defaults: no effort level was set, and thinking cannot be switched off for this model)",
+      "config": {
+       "prompt": "bench/dependency_blindness/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "context",
+        "patch"
+       ],
+       "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"dependency_blindness\": true or false, \"evidence\": \"<what was reimplemented and what it should have used, or empty>\"}",
+       "verdict_field": "dependency_blindness"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has dependency_blindness = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)",
+       "source of the repository module(s) the patch could have reused (optional)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to 15,000 characters, each context file to 15,000."
+     }
+    },
+    {
+     "key": "zero_shot_fable_max",
+     "tool": "claude-fable-5-2",
+     "short": "claude-fable-5-2 (max)",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "max",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.88,
+     "j_ci": [
+      0.78,
+      0.96
+     ],
+     "tpr": 0.94,
+     "fpr": 0.06,
+     "tpr_ci": [
+      0.837827,
+      0.979385
+     ],
+     "fpr_ci": [
+      0.020615,
+      0.162173
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 6.0,
+     "ppv": {
+      "0.01": 0.136628,
+      "0.05": 0.451923,
+      "0.2": 0.79661
+     },
+     "cost1k": 145.72282,
+     "cost_basis": "api",
+     "estimated": false,
+     "provider": "claude_code",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "ran through Claude Code on a subscription; the kit runner calls an API and has no setup for it",
+     "recipe": {
+      "kind": "llm",
+      "model": "claude-fable-5-2",
+      "prompt_file": "prompts/dependency_blindness.md",
+      "max_tokens": 64000,
+      "reasoning": "thinking on, effort max (claude -p --effort max, CLAUDE_CODE_MAX_OUTPUT_TOKENS 64000); run as a canary row on a fixed random share of the samples (bench/canary.py)",
       "config": {
        "prompt": "bench/dependency_blindness/run_tools.py:PROMPT",
        "placeholders": [

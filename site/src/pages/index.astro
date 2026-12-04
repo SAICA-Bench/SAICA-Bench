@@ -44,7 +44,7 @@ const col = (t: string) => `var(${TYPE_VAR[t]})`;
 const cellTip = (name: string, c: { tool: string; j: number; fa: number; cost1k: number }) =>
   `${name} · ${c.tool}: J ${pct(c.j)}, FPR ${pct(c.fa)}, ` + (c.cost1k === 0 ? 'free' : `${money(c.cost1k)} per 1,000 reviews`);
 const ovTypes = [...new Set(OV.rows.map((r) => r.type))];
-const CANARY_TIP = 'A canary row: run on a fixed random 20% of each dataset (at least 100 samples). Not ranked, and left out of the findings.';
+const CANARY_TIP = 'A canary row: run on a fixed random share of each dataset (at least 100 samples). Not ranked, and left out of the findings.';
 
 // Model maker's logo before each language model's name (site/src/lib/providers.ts); the script gets the markup by name.
 const PLOGO: Record<string, string> = {};
@@ -86,7 +86,7 @@ const results = {
       cost: r.cost, cost1k: r.cost1k, cost_note: r.cost_note, cost_estimated: r.cost_estimated, kg_id: r.kg_id,
       repository_url: r.repository_url, stars: r.stars, stars_updated_at: r.stars_updated_at,
       incomplete: r.incomplete, unreadable: r.unreadable, n_read: r.n_pos + r.n_neg,
-      canary: r.canary ? { n: r.canary.n, n_all: r.canary.n_all } : null,
+      canary: r.canary ? { n: r.canary.n, n_all: r.canary.n_all, pending: r.canary.pending ?? 0 } : null,
     })),
   })),
 };
@@ -288,7 +288,7 @@ function renderTable(m) {
   const ref = [];
   if (m.shortcut) ref.push(`For reference: a rule that understands nothing about the failure (${m.shortcut.short.replace(/^./, (c) => c.toLowerCase())}) scores J ${pct(m.shortcut.j)} on this dataset.`);
   if (rows.some((r) => r.incomplete)) ref.push('† fewer than 95% of the answers had a readable verdict; the rates are on the readable ones.');
-  for (const r of rows.filter((x) => x.canary)) ref.push(`§ ${r.label}: a canary row, run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples that grows step by step; not ranked.`);
+  for (const r of rows.filter((x) => x.canary)) ref.push(`§ ${r.label}: a canary row, run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples that grows step by step${r.canary.pending ? ` (${r.canary.pending} more not yet run)` : ''}; not ranked.`);
   document.getElementById('lb-ref').textContent = ref.join(' ');
 }
 

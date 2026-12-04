@@ -91,7 +91,7 @@ export interface Row {
   ranked: boolean;
   unranked_reason?: string;
   /** A canary row (bench/canary.py): run on a fixed random n of the n_all samples, not ranked. */
-  canary?: { step: number; fraction: number; n: number; n_all: number };
+  canary?: { step: number; fraction: number; n: number; n_all: number; pending?: number; pending_why?: string };
   rank?: number;
   in_top_group?: boolean;
   vs_best?: { n: number; diff: number; lo: number; hi: number; separable: boolean; unit: string };
