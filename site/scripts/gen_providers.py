@@ -26,6 +26,7 @@ P = [
     ("qwen", "Qwen (Alibaba)", "qwen", r"^qwen"),
     ("moonshot", "Moonshot AI", "moonshot", r"^kimi"),
     ("nvidia", "NVIDIA", "nvidia", r"^nemotron"),
+    ("cloudflare", "Cloudflare", "cloudflare", r"^clef"),
     ("fireworks", "Fireworks AI", "fireworks", r"^ultramarine"),
 ]
 logos = {}

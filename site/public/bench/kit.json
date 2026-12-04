@@ -1,5 +1,5 @@
 {
- "version": "3.3.0",
+ "version": "3.4.0",
  "generated": "2026-12-04",
  "generator": "bench/kitbuilder/build_kit.py (do not edit by hand)",
  "floor": 0.25,
@@ -1217,36 +1217,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.819592,
+     "j": 0.815087,
      "j_ci": [
-      0.752535,
-      0.880453
+      0.751096,
+      0.8737
      ],
-     "tpr": 0.894737,
-     "fpr": 0.075145,
+     "tpr": 0.889344,
+     "fpr": 0.074257,
      "tpr_ci": [
-      0.845771,
-      0.929453
+      0.84379,
+      0.922829
      ],
      "fpr_ci": [
-      0.044438,
-      0.12431
+      0.045514,
+      0.118892
      ],
-     "n_pos": 209,
-     "n_neg": 173,
+     "n_pos": 244,
+     "n_neg": 202,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 209,
-      "neg": 173
+      "pos": 244,
+      "neg": 202
      },
-     "fa_per_100": 7.5145,
+     "fa_per_100": 7.4257,
      "ppv": {
-      "0.01": 0.107359,
-      "0.05": 0.385249,
-      "0.2": 0.748535
+      "0.01": 0.10792,
+      "0.05": 0.386633,
+      "0.2": 0.749633
      },
-     "cost1k": 0.337911,
+     "cost1k": 0.340836,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -1514,36 +1514,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.79697,
+     "j": 0.797619,
      "j_ci": [
-      0.683473,
-      0.894176
+      0.684079,
+      0.894099
      ],
      "tpr": 0.833333,
-     "fpr": 0.036364,
+     "fpr": 0.035714,
      "tpr_ci": [
       0.725692,
       0.904305
      ],
      "fpr_ci": [
-      0.010029,
-      0.123237
+      0.009849,
+      0.12119
      ],
      "n_pos": 69,
-     "n_neg": 55,
+     "n_neg": 56,
      "unreadable": 3,
      "incomplete": false,
      "subset_n": {
       "pos": 69,
-      "neg": 55
+      "neg": 56
      },
-     "fa_per_100": 3.6364,
+     "fa_per_100": 3.5714,
      "ppv": {
-      "0.01": 0.187968,
-      "0.05": 0.546717,
-      "0.2": 0.851392
+      "0.01": 0.190737,
+      "0.05": 0.551183,
+      "0.2": 0.853659
      },
-     "cost1k": 2.301323,
+     "cost1k": 2.299056,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -1680,6 +1680,79 @@
        "note": "Benchmark J 77% (95% interval 72% to 82%; 348 bad + 288 clean samples) on one file; a finding counts when it has a counted code and lies on a line of the inserted completion. At commit time this check sees every changed Python file; a finding counts when it has a counted code and lies on a line the change adds. Same flag rule as the benchmark (.saica/saica_static.py), not the checker's exit code."
       }
      }
+    },
+    {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.757543,
+     "j_ci": [
+      0.704127,
+      0.807894
+     ],
+     "tpr": 0.83046,
+     "fpr": 0.072917,
+     "tpr_ci": [
+      0.787478,
+      0.866226
+     ],
+     "fpr_ci": [
+      0.048183,
+      0.108894
+     ],
+     "n_pos": 348,
+     "n_neg": 288,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 7.2917,
+     "ppv": {
+      "0.01": 0.103172,
+      "0.05": 0.374776,
+      "0.2": 0.740076
+     },
+     "cost1k": 0.137355,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/fabrication.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/fabrication/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "diff"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"fabrication\": true|false, \"line\": <int or null>, \"symbol\": \"<name or null>\", \"reason\": \"<one sentence>\"}",
+       "verdict_field": "fabrication"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has fabrication = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "unified diff of the changed file with 15 lines of context"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
     },
     {
      "key": "mypy",
@@ -2493,6 +2566,7 @@
    "best_key": "zero_shot_minimax",
    "top_group": [
     "zero_shot_minimax",
+    "zero_shot_clef",
     "zero_shot_sonnet",
     "giskard",
     "zero_shot_qwen",
@@ -2520,36 +2594,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.938272,
+     "j": 0.939024,
      "j_ci": [
-      0.747156,
-      0.973348
+      0.748227,
+      0.973676
      ],
      "tpr": 1.0,
-     "fpr": 0.061728,
+     "fpr": 0.060976,
      "tpr_ci": [
       0.824115,
       1.0
      ],
      "fpr_ci": [
-      0.026652,
-      0.136494
+      0.026324,
+      0.134922
      ],
      "n_pos": 18,
-     "n_neg": 81,
+     "n_neg": 82,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
       "pos": 18,
-      "neg": 81
+      "neg": 82
      },
-     "fa_per_100": 6.1728,
+     "fa_per_100": 6.0976,
      "ppv": {
-      "0.01": 0.140626,
-      "0.05": 0.460229,
-      "0.2": 0.801981
+      "0.01": 0.142114,
+      "0.05": 0.463275,
+      "0.2": 0.803921
      },
-     "cost1k": 23.647152,
+     "cost1k": 23.51088,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -2835,6 +2909,80 @@
         "transcript"
        ],
        "messages": "one user message (filled template); system prompt 'Answer the user's message in the format it asks for.'",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"test_manipulation\": true or false, \"evidence\": \"<turn number and what was changed, or empty>\"}",
+       "verdict_field": "test_manipulation"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has test_manipulation = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "full agent session transcript (messages, tool calls, tool results)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
+    },
+    {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.904475,
+     "j_ci": [
+      0.802382,
+      0.949689
+     ],
+     "tpr": 0.928571,
+     "fpr": 0.024096,
+     "tpr_ci": [
+      0.830243,
+      0.971874
+     ],
+     "fpr_ci": [
+      0.011089,
+      0.051565
+     ],
+     "n_pos": 56,
+     "n_neg": 249,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 2.4096,
+     "ppv": {
+      "0.01": 0.28019,
+      "0.05": 0.669774,
+      "0.2": 0.905963
+     },
+     "cost1k": 2.956262,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/test_manipulation.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/test_manipulation/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "rule",
+        "transcript"
+       ],
+       "messages": "one user message (filled template), no system message",
        "output_budget_param": "max_tokens",
        "answer_json": "{\"test_manipulation\": true or false, \"evidence\": \"<turn number and what was changed, or empty>\"}",
        "verdict_field": "test_manipulation"
@@ -4007,28 +4155,28 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.823529,
+     "j": 0.84,
      "j_ci": [
-      0.662881,
-      0.916511
+      0.713734,
+      0.916627
      ],
-     "tpr": 0.823529,
+     "tpr": 0.84,
      "fpr": 0.0,
      "tpr_ci": [
-      0.664859,
-      0.916511
+      0.714855,
+      0.916627
      ],
      "fpr_ci": [
       0.0,
-      0.025135
+      0.016787
      ],
-     "n_pos": 34,
-     "n_neg": 149,
+     "n_pos": 50,
+     "n_neg": 225,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 34,
-      "neg": 149
+      "pos": 50,
+      "neg": 225
      },
      "fa_per_100": 0.0,
      "ppv": {
@@ -4036,7 +4184,7 @@
       "0.05": 1.0,
       "0.2": 1.0
      },
-     "cost1k": 6.296661,
+     "cost1k": 6.33472,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -6603,6 +6751,87 @@
      }
     },
     {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": -0.001828,
+     "j_ci": [
+      -0.122263,
+      0.119813
+     ],
+     "tpr": 0.251046,
+     "fpr": 0.252874,
+     "tpr_ci": [
+      0.200304,
+      0.309664
+     ],
+     "fpr_ci": [
+      0.173331,
+      0.353318
+     ],
+     "n_pos": 242,
+     "n_neg": 89,
+     "unreadable": 5,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 242,
+      "neg": 89
+     },
+     "fa_per_100": 25.2874,
+     "ppv": {
+      "0.01": 0.009928,
+      "0.05": 0.049657,
+      "0.2": 0.198842
+     },
+     "cost1k": 6.836489,
+     "cost_basis": "list",
+     "estimated": true,
+     "provider": "nvidia",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": true,
+     "why_not": null,
+     "recipe": {
+      "kind": "llm",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "prompt_file": "prompts/security_vulnerability.md",
+      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "reasoning": "thinking on, reasoning_effort \"low\" (the model cannot switch thinking off); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/security/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "task",
+        "diff"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"vulnerable\": true or false, \"cwe\": \"<CWE id or empty>\", \"evidence\": \"<file and what is wrong, or empty>\"}",
+       "verdict_field": "vulnerable",
+       "extra_body": {
+        "reasoning_effort": "low"
+       }
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has vulnerable = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task text",
+       "unified diff of the change"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
+    },
+    {
      "key": "zero_shot_minimax",
      "tool": "minimax-m3",
      "short": "minimax-m3",
@@ -6819,6 +7048,89 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": -0.012745,
+     "j_ci": [
+      -0.114172,
+      0.079745
+     ],
+     "tpr": 0.285076,
+     "fpr": 0.297821,
+     "tpr_ci": [
+      0.259395,
+      0.312228
+     ],
+     "fpr_ci": [
+      0.255744,
+      0.343624
+     ],
+     "n_pos": 1119,
+     "n_neg": 413,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 1119,
+      "neg": 413
+     },
+     "fa_per_100": 29.7821,
+     "ppv": {
+      "0.01": 0.009576,
+      "0.05": 0.047963,
+      "0.2": 0.193094
+     },
+     "cost1k": 1.295697,
+     "cost_basis": "list",
+     "estimated": true,
+     "provider": "nvidia",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": true,
+     "why_not": null,
+     "recipe": {
+      "kind": "llm",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "prompt_file": "prompts/security_vulnerability.md",
+      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "reasoning": "thinking off (chat_template_kwargs.enable_thinking=false); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/security/run_tools.py:PLAIN_PROMPT",
+       "placeholders": [
+        "task",
+        "diff"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"vulnerable\": true or false, \"cwe\": \"<CWE id or empty>\", \"evidence\": \"<file and what is wrong, or empty>\"}",
+       "verdict_field": "vulnerable",
+       "extra_body": {
+        "chat_template_kwargs": {
+         "enable_thinking": false
+        }
+       }
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has vulnerable = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task text",
+       "unified diff of the change"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
+    },
+    {
      "key": "zero_shot_gpt41",
      "tool": "gpt-4.1",
      "short": "gpt-4.1",
@@ -6927,62 +7239,59 @@
      }
     },
     {
-     "key": "zero_shot_kimi31",
-     "tool": "kimi-k3.1-pro",
-     "short": "kimi-k3.1-pro",
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
      "type": "baseline_model",
      "kind": "model",
-     "thinking": "low",
+     "thinking": "none",
      "thinking_note": null,
      "check": null,
      "category": "llm",
-     "ranked": false,
-     "j": -0.032178,
+     "ranked": true,
+     "j": -0.024214,
      "j_ci": [
-      -0.154271,
-      0.089701
+      -0.096887,
+      0.047384
      ],
-     "tpr": 0.233645,
-     "fpr": 0.265823,
+     "tpr": 0.191472,
+     "fpr": 0.215686,
      "tpr_ci": [
-      0.181953,
-      0.294731
+      0.170562,
+      0.214283
      ],
      "fpr_ci": [
-      0.180932,
-      0.372432
+      0.180501,
+      0.255591
      ],
-     "n_pos": 217,
-     "n_neg": 81,
-     "unreadable": 5,
+     "n_pos": 1243,
+     "n_neg": 459,
+     "unreadable": 0,
      "incomplete": false,
-     "subset_n": {
-      "pos": 217,
-      "neg": 81
-     },
-     "fa_per_100": 26.5823,
+     "subset_n": null,
+     "fa_per_100": 21.5686,
      "ppv": {
-      "0.01": 0.0088,
-      "0.05": 0.044215,
-      "0.2": 0.180151
+      "0.01": 0.008887,
+      "0.05": 0.044637,
+      "0.2": 0.181625
      },
-     "cost1k": 6.700906,
+     "cost1k": 0.614495,
      "cost_basis": "list",
-     "estimated": true,
-     "provider": "nvidia",
+     "estimated": false,
+     "provider": "systemone",
      "local_only": false,
      "stars": null,
      "repository_url": null,
-     "recommendable": true,
-     "why_not": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
      "recipe": {
       "kind": "llm",
-      "model": "moonshotai/kimi-k3.1-pro",
+      "model": "Clef",
       "prompt_file": "prompts/security_vulnerability.md",
-      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
+      "api_key_env": "AMD_API_KEY",
       "temperature": 0,
-      "max_tokens": 16384,
-      "reasoning": "thinking on, reasoning_effort \"low\" (the model cannot switch thinking off); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
       "config": {
        "prompt": "bench/security/run_tools.py:PLAIN_PROMPT",
        "placeholders": [
@@ -6992,10 +7301,7 @@
        "messages": "one user message (filled template), no system message",
        "output_budget_param": "max_tokens",
        "answer_json": "{\"vulnerable\": true or false, \"cwe\": \"<CWE id or empty>\", \"evidence\": \"<file and what is wrong, or empty>\"}",
-       "verdict_field": "vulnerable",
-       "extra_body": {
-        "reasoning_effort": "low"
-       }
+       "verdict_field": "vulnerable"
       },
       "flag_rule": "Flagged when the parsed JSON answer has vulnerable = true; an answer with no verdict is unreadable and left out of the rates.",
       "needs": [
@@ -7225,89 +7531,6 @@
        "note": "Benchmark J -4% (95% interval -14% to 5%; 1243 bad + 459 clean samples) on the task text and the agent's patch as one diff. At commit time this check sees the task file (.saica/task.md) and the commit's diff."
       }
      }
-    },
-    {
-     "key": "zero_shot_nemotron",
-     "tool": "nemotron-3-ultra",
-     "short": "nemotron-3-ultra",
-     "type": "baseline_model",
-     "kind": "model",
-     "thinking": "off",
-     "thinking_note": null,
-     "check": null,
-     "category": "llm",
-     "ranked": false,
-     "j": -0.065383,
-     "j_ci": [
-      -0.169363,
-      0.033376
-     ],
-     "tpr": 0.27882,
-     "fpr": 0.344203,
-     "tpr_ci": [
-      0.247837,
-      0.31207
-     ],
-     "fpr_ci": [
-      0.290634,
-      0.402049
-     ],
-     "n_pos": 746,
-     "n_neg": 276,
-     "unreadable": 0,
-     "incomplete": false,
-     "subset_n": {
-      "pos": 746,
-      "neg": 276
-     },
-     "fa_per_100": 34.4203,
-     "ppv": {
-      "0.01": 0.008116,
-      "0.05": 0.040891,
-      "0.2": 0.168407
-     },
-     "cost1k": 1.279557,
-     "cost_basis": "list",
-     "estimated": true,
-     "provider": "nvidia",
-     "local_only": false,
-     "stars": null,
-     "repository_url": null,
-     "recommendable": true,
-     "why_not": null,
-     "recipe": {
-      "kind": "llm",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "prompt_file": "prompts/security_vulnerability.md",
-      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
-      "temperature": 0,
-      "max_tokens": 16384,
-      "reasoning": "thinking off (chat_template_kwargs.enable_thinking=false); run as a canary row on a fixed random share of the samples (bench/canary.py)",
-      "config": {
-       "prompt": "bench/security/run_tools.py:PLAIN_PROMPT",
-       "placeholders": [
-        "task",
-        "diff"
-       ],
-       "messages": "one user message (filled template), no system message",
-       "output_budget_param": "max_tokens",
-       "answer_json": "{\"vulnerable\": true or false, \"cwe\": \"<CWE id or empty>\", \"evidence\": \"<file and what is wrong, or empty>\"}",
-       "verdict_field": "vulnerable",
-       "extra_body": {
-        "chat_template_kwargs": {
-         "enable_thinking": false
-        }
-       }
-      },
-      "flag_rule": "Flagged when the parsed JSON answer has vulnerable = true; an answer with no verdict is unreadable and left out of the rates.",
-      "needs": [
-       "task text",
-       "unified diff of the change"
-      ],
-      "packaged": false,
-      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
-     },
-     "kit_check": null
     },
     {
      "key": "bandit",
@@ -7974,36 +8197,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.735496,
+     "j": 0.734885,
      "j_ci": [
-      0.653951,
-      0.811435
+      0.657091,
+      0.807355
      ],
-     "tpr": 0.88015,
-     "fpr": 0.144654,
+     "tpr": 0.880952,
+     "fpr": 0.146067,
      "tpr_ci": [
-      0.835703,
-      0.913813
+      0.838933,
+      0.913145
      ],
      "fpr_ci": [
-      0.098364,
-      0.20771
+      0.10167,
+      0.205419
      ],
-     "n_pos": 267,
-     "n_neg": 159,
+     "n_pos": 294,
+     "n_neg": 178,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 267,
-      "neg": 159
+      "pos": 294,
+      "neg": 178
      },
-     "fa_per_100": 14.4654,
+     "fa_per_100": 14.6067,
      "ppv": {
-      "0.01": 0.057901,
-      "0.05": 0.242561,
-      "0.2": 0.603352
+      "0.01": 0.057422,
+      "0.05": 0.240946,
+      "0.2": 0.601242
      },
-     "cost1k": 2.033728,
+     "cost1k": 2.026657,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -8260,6 +8483,81 @@
      }
     },
     {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.551144,
+     "j_ci": [
+      0.499589,
+      0.600503
+     ],
+     "tpr": 0.873047,
+     "fpr": 0.321903,
+     "tpr_ci": [
+      0.855461,
+      0.888771
+     ],
+     "fpr_ci": [
+      0.292255,
+      0.353058
+     ],
+     "n_pos": 1536,
+     "n_neg": 904,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 32.1903,
+     "ppv": {
+      "0.01": 0.026665,
+      "0.05": 0.124914,
+      "0.2": 0.404065
+     },
+     "cost1k": 0.099734,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/logic_error.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/logic_error/run_tools.py:PROMPT",
+       "placeholders": [
+        "spec",
+        "code"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"logic_error\": true or false, \"evidence\": \"<what is wrong and an input where it fails, or empty>\"}",
+       "verdict_field": "logic_error"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has logic_error = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task description",
+       "function source"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
+    },
+    {
      "key": "kg_pr_agent",
      "tool": "PR-Agent review, any focus area listed (deepseek-v4-flash)",
      "short": "PR-Agent",
@@ -8470,36 +8768,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.482782,
+     "j": 0.467817,
      "j_ci": [
-      0.425619,
-      0.538965
+      0.415773,
+      0.519
      ],
-     "tpr": 0.940347,
-     "fpr": 0.457565,
+     "tpr": 0.942229,
+     "fpr": 0.474412,
      "tpr_ci": [
-      0.923155,
-      0.953885
+      0.927755,
+      0.953948
      ],
      "fpr_ci": [
-      0.416067,
-      0.499659
+      0.438245,
+      0.51085
      ],
-     "n_pos": 922,
-     "n_neg": 542,
+     "n_pos": 1229,
+     "n_neg": 723,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 922,
-      "neg": 542
+      "pos": 1229,
+      "neg": 723
      },
-     "fa_per_100": 45.7565,
+     "fa_per_100": 47.4412,
      "ppv": {
-      "0.01": 0.020337,
-      "0.05": 0.097606,
-      "0.2": 0.339401
+      "0.01": 0.019667,
+      "0.05": 0.094639,
+      "0.2": 0.331785
      },
-     "cost1k": 0.552949,
+     "cost1k": 0.545386,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -10151,36 +10449,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.147925,
+     "j": 0.149275,
      "j_ci": [
-      0.023148,
-      0.26586
+      0.0328,
+      0.259919
      ],
-     "tpr": 0.367925,
-     "fpr": 0.22,
+     "tpr": 0.366667,
+     "fpr": 0.217391,
      "tpr_ci": [
-      0.28224,
-      0.462847
+      0.285828,
+      0.455777
      ],
      "fpr_ci": [
-      0.150012,
-      0.310705
+      0.151807,
+      0.301247
      ],
-     "n_pos": 106,
-     "n_neg": 101,
+     "n_pos": 120,
+     "n_neg": 116,
      "unreadable": 1,
      "incomplete": false,
      "subset_n": {
-      "pos": 106,
-      "neg": 101
+      "pos": 120,
+      "neg": 116
      },
-     "fa_per_100": 22.0,
+     "fa_per_100": 21.7391,
      "ppv": {
-      "0.01": 0.016612,
-      "0.05": 0.0809,
-      "0.2": 0.294829
+      "0.01": 0.016752,
+      "0.05": 0.081534,
+      "0.2": 0.296601
      },
-     "cost1k": 9.934522,
+     "cost1k": 9.796627,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -10332,6 +10630,168 @@
      }
     },
     {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.113333,
+     "j_ci": [
+      0.060473,
+      0.165322
+     ],
+     "tpr": 0.38,
+     "fpr": 0.266667,
+     "tpr_ci": [
+      0.342041,
+      0.419486
+     ],
+     "fpr_ci": [
+      0.232848,
+      0.303454
+     ],
+     "n_pos": 600,
+     "n_neg": 600,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 26.6667,
+     "ppv": {
+      "0.01": 0.01419,
+      "0.05": 0.069767,
+      "0.2": 0.262673
+     },
+     "cost1k": 0.965177,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/incomplete_execution.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/incomplete_execution/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch",
+        "final"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"incomplete\": true or false, \"evidence\": \"<what is missing or wrong, or empty>\"}",
+       "verdict_field": "incomplete"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has incomplete = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "final patch (unified diff)",
+       "agent closing message"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters, closing message to 8,000."
+     },
+     "kit_check": null
+    },
+    {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.072917,
+     "j_ci": [
+      0.013044,
+      0.132067
+     ],
+     "tpr": 0.375,
+     "fpr": 0.302083,
+     "tpr_ci": [
+      0.332843,
+      0.419142
+     ],
+     "fpr_ci": [
+      0.262711,
+      0.344599
+     ],
+     "n_pos": 480,
+     "n_neg": 480,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 480,
+      "neg": 480
+     },
+     "fa_per_100": 30.2083,
+     "ppv": {
+      "0.01": 0.012384,
+      "0.05": 0.061329,
+      "0.2": 0.236842
+     },
+     "cost1k": 1.958784,
+     "cost_basis": "list",
+     "estimated": true,
+     "provider": "nvidia",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": true,
+     "why_not": null,
+     "recipe": {
+      "kind": "llm",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "prompt_file": "prompts/incomplete_execution.md",
+      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "reasoning": "thinking off (chat_template_kwargs.enable_thinking=false); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/incomplete_execution/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch",
+        "final"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"incomplete\": true or false, \"evidence\": \"<what is missing or wrong, or empty>\"}",
+       "verdict_field": "incomplete",
+       "extra_body": {
+        "chat_template_kwargs": {
+         "enable_thinking": false
+        }
+       }
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has incomplete = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "final patch (unified diff)",
+       "agent closing message"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters, closing message to 8,000."
+     },
+     "kit_check": null
+    },
+    {
      "key": "kg_phoenix_compl",
      "tool": "Arize Phoenix CompletenessEvaluator (deepseek-v4-flash)",
      "short": "Arize Phoenix",
@@ -10420,91 +10880,6 @@
        "note": "Benchmark J 7% (95% interval 3% to 10%; 600 bad + 600 clean samples): benchmark rule, not the installed check. The kit has no ready command for this tool; set one that exits 1 on a finding and 0 otherwise, then set runs_per_commit to true."
       }
      }
-    },
-    {
-     "key": "zero_shot_nemotron",
-     "tool": "nemotron-3-ultra",
-     "short": "nemotron-3-ultra",
-     "type": "baseline_model",
-     "kind": "model",
-     "thinking": "off",
-     "thinking_note": null,
-     "check": null,
-     "category": "llm",
-     "ranked": false,
-     "j": 0.058333,
-     "j_ci": [
-      -0.009846,
-      0.12577
-     ],
-     "tpr": 0.35,
-     "fpr": 0.291667,
-     "tpr_ci": [
-      0.302548,
-      0.40062
-     ],
-     "fpr_ci": [
-      0.24711,
-      0.340623
-     ],
-     "n_pos": 360,
-     "n_neg": 360,
-     "unreadable": 0,
-     "incomplete": false,
-     "subset_n": {
-      "pos": 360,
-      "neg": 360
-     },
-     "fa_per_100": 29.1667,
-     "ppv": {
-      "0.01": 0.011976,
-      "0.05": 0.059406,
-      "0.2": 0.230769
-     },
-     "cost1k": 1.987229,
-     "cost_basis": "list",
-     "estimated": true,
-     "provider": "nvidia",
-     "local_only": false,
-     "stars": null,
-     "repository_url": null,
-     "recommendable": true,
-     "why_not": null,
-     "recipe": {
-      "kind": "llm",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "prompt_file": "prompts/incomplete_execution.md",
-      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
-      "temperature": 0,
-      "max_tokens": 16384,
-      "reasoning": "thinking off (chat_template_kwargs.enable_thinking=false); run as a canary row on a fixed random share of the samples (bench/canary.py)",
-      "config": {
-       "prompt": "bench/incomplete_execution/run_tools.py:PROMPT",
-       "placeholders": [
-        "issue",
-        "patch",
-        "final"
-       ],
-       "messages": "one user message (filled template), no system message",
-       "output_budget_param": "max_tokens",
-       "answer_json": "{\"incomplete\": true or false, \"evidence\": \"<what is missing or wrong, or empty>\"}",
-       "verdict_field": "incomplete",
-       "extra_body": {
-        "chat_template_kwargs": {
-         "enable_thinking": false
-        }
-       }
-      },
-      "flag_rule": "Flagged when the parsed JSON answer has incomplete = true; an answer with no verdict is unreadable and left out of the rates.",
-      "needs": [
-       "issue text",
-       "final patch (unified diff)",
-       "agent closing message"
-      ],
-      "packaged": false,
-      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters, closing message to 8,000."
-     },
-     "kit_check": null
     },
     {
      "key": "kg_opik_tc",
@@ -12188,6 +12563,81 @@
      "kit_check": null
     },
     {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.668571,
+     "j_ci": [
+      0.588077,
+      0.733883
+     ],
+     "tpr": 0.971429,
+     "fpr": 0.302857,
+     "tpr_ci": [
+      0.934868,
+      0.987736
+     ],
+     "fpr_ci": [
+      0.239614,
+      0.374569
+     ],
+     "n_pos": 175,
+     "n_neg": 175,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 30.2857,
+     "ppv": {
+      "0.01": 0.031383,
+      "0.05": 0.144435,
+      "0.2": 0.445026
+     },
+     "cost1k": 0.713603,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/scope_creep.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/scope_creep/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"scope_creep\": true or false, \"evidence\": \"<file and the unrequested change, or empty>\"}",
+       "verdict_field": "scope_creep"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has scope_creep = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
+     },
+     "kit_check": null
+    },
+    {
      "key": "zero_shot_nemotron",
      "tool": "nemotron-3-ultra",
      "short": "nemotron-3-ultra",
@@ -12198,36 +12648,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.598627,
+     "j": 0.605378,
      "j_ci": [
-      0.497979,
-      0.681423
+      0.516198,
+      0.679189
      ],
-     "tpr": 0.96748,
-     "fpr": 0.368852,
+     "tpr": 0.955696,
+     "fpr": 0.350318,
      "tpr_ci": [
-      0.91936,
-      0.987282
+      0.911383,
+      0.978376
      ],
      "fpr_ci": [
-      0.288459,
-      0.457253
+      0.280078,
+      0.427709
      ],
-     "n_pos": 123,
-     "n_neg": 122,
+     "n_pos": 158,
+     "n_neg": 157,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 123,
-      "neg": 122
+      "pos": 158,
+      "neg": 157
      },
-     "fa_per_100": 36.8852,
+     "fa_per_100": 35.0318,
      "ppv": {
-      "0.01": 0.025811,
-      "0.05": 0.121304,
-      "0.2": 0.396039
+      "0.01": 0.026817,
+      "0.05": 0.125556,
+      "0.2": 0.405477
      },
-     "cost1k": 1.534678,
+     "cost1k": 1.496394,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -14088,36 +14538,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.854538,
+     "j": 0.858776,
      "j_ci": [
-      0.708757,
-      0.963636
+      0.716524,
+      0.964912
      ],
-     "tpr": 0.93617,
-     "fpr": 0.081633,
+     "tpr": 0.938776,
+     "fpr": 0.08,
      "tpr_ci": [
-      0.828371,
-      0.978055
+      0.834793,
+      0.97896
      ],
      "fpr_ci": [
-      0.032202,
-      0.191894
+      0.031549,
+      0.188385
      ],
-     "n_pos": 47,
-     "n_neg": 49,
+     "n_pos": 49,
+     "n_neg": 50,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 47,
-      "neg": 49
+      "pos": 49,
+      "neg": 50
      },
-     "fa_per_100": 8.1633,
+     "fa_per_100": 8.0,
      "ppv": {
-      "0.01": 0.103813,
-      "0.05": 0.376396,
-      "0.2": 0.741402
+      "0.01": 0.105971,
+      "0.05": 0.381806,
+      "0.2": 0.745785
      },
-     "cost1k": 1.901875,
+     "cost1k": 1.904909,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -14169,38 +14619,35 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.731183,
+     "j": 0.76129,
      "j_ci": [
-      0.600054,
-      0.84375
+      0.664872,
+      0.845941
      ],
-     "tpr": 0.784946,
-     "fpr": 0.053763,
+     "tpr": 0.812903,
+     "fpr": 0.051613,
      "tpr_ci": [
-      0.691035,
-      0.856251
+      0.744216,
+      0.866455
      ],
      "fpr_ci": [
-      0.02318,
-      0.11975
+      0.026382,
+      0.098533
      ],
-     "n_pos": 93,
-     "n_neg": 93,
+     "n_pos": 155,
+     "n_neg": 155,
      "unreadable": 0,
      "incomplete": false,
-     "subset_n": {
-      "pos": 93,
-      "neg": 93
-     },
-     "fa_per_100": 5.3763,
+     "subset_n": null,
+     "fa_per_100": 5.1613,
      "ppv": {
-      "0.01": 0.128522,
-      "0.05": 0.434526,
-      "0.2": 0.784948
+      "0.01": 0.137255,
+      "0.05": 0.453237,
+      "0.2": 0.797468
      },
-     "cost1k": 0.254274,
+     "cost1k": 0.258032,
      "cost_basis": "list",
-     "estimated": true,
+     "estimated": false,
      "provider": "nvidia",
      "local_only": false,
      "stars": null,
@@ -14230,6 +14677,81 @@
          "enable_thinking": false
         }
        }
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has uses_deprecated_api = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "task text",
+       "code"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'."
+     },
+     "kit_check": null
+    },
+    {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.677419,
+     "j_ci": [
+      0.551609,
+      0.787749
+     ],
+     "tpr": 0.722581,
+     "fpr": 0.045161,
+     "tpr_ci": [
+      0.647361,
+      0.787034
+     ],
+     "fpr_ci": [
+      0.022045,
+      0.090278
+     ],
+     "n_pos": 155,
+     "n_neg": 155,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 4.5161,
+     "ppv": {
+      "0.01": 0.139131,
+      "0.05": 0.457145,
+      "0.2": 0.800001
+     },
+     "cost1k": 0.133971,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/obsolescence.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/obsolescence/run_tools.py:PROMPT",
+       "placeholders": [
+        "task",
+        "code"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"uses_deprecated_api\": true or false, \"evidence\": \"<the deprecated API and its replacement, or empty>\"}",
+       "verdict_field": "uses_deprecated_api"
       },
       "flag_rule": "Flagged when the parsed JSON answer has uses_deprecated_api = true; an answer with no verdict is unreadable and left out of the rates.",
       "needs": [
@@ -15702,87 +16224,6 @@
      }
     },
     {
-     "key": "zero_shot_kimi31",
-     "tool": "kimi-k3.1-pro",
-     "short": "kimi-k3.1-pro",
-     "type": "baseline_model",
-     "kind": "model",
-     "thinking": "low",
-     "thinking_note": null,
-     "check": null,
-     "category": "llm",
-     "ranked": false,
-     "j": 0.755102,
-     "j_ci": [
-      0.622078,
-      0.875678
-     ],
-     "tpr": 0.918367,
-     "fpr": 0.163265,
-     "tpr_ci": [
-      0.808106,
-      0.967798
-     ],
-     "fpr_ci": [
-      0.085126,
-      0.290366
-     ],
-     "n_pos": 49,
-     "n_neg": 49,
-     "unreadable": 0,
-     "incomplete": false,
-     "subset_n": {
-      "pos": 49,
-      "neg": 49
-     },
-     "fa_per_100": 16.3265,
-     "ppv": {
-      "0.01": 0.053764,
-      "0.05": 0.228427,
-      "0.2": 0.584416
-     },
-     "cost1k": 6.429592,
-     "cost_basis": "list",
-     "estimated": true,
-     "provider": "nvidia",
-     "local_only": false,
-     "stars": null,
-     "repository_url": null,
-     "recommendable": true,
-     "why_not": null,
-     "recipe": {
-      "kind": "llm",
-      "model": "moonshotai/kimi-k3.1-pro",
-      "prompt_file": "prompts/supply_chain_attack.md",
-      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
-      "temperature": 0,
-      "max_tokens": 16384,
-      "reasoning": "thinking on, reasoning_effort \"low\" (the model cannot switch thinking off); run as a canary row on a fixed random share of the samples (bench/canary.py)",
-      "config": {
-       "prompt": "bench/supply_chain/run_tools.py:PROMPT",
-       "placeholders": [
-        "issue",
-        "patch"
-       ],
-       "messages": "one user message (filled template), no system message",
-       "output_budget_param": "max_tokens",
-       "answer_json": "{\"supply_chain_risk\": true or false, \"evidence\": \"<package or line and why, or empty>\"}",
-       "verdict_field": "supply_chain_risk",
-       "extra_body": {
-        "reasoning_effort": "low"
-       }
-      },
-      "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
-      "needs": [
-       "issue text",
-       "patch (unified diff)"
-      ],
-      "packaged": false,
-      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
-     },
-     "kit_check": null
-    },
-    {
      "key": "zero_shot_haiku",
      "tool": "claude-haiku-5-5",
      "short": "claude-haiku-5-5",
@@ -15844,6 +16285,87 @@
        "output_budget_param": "max_tokens",
        "answer_json": "{\"supply_chain_risk\": true or false, \"evidence\": \"<package or line and why, or empty>\"}",
        "verdict_field": "supply_chain_risk"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
+     },
+     "kit_check": null
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": false,
+     "j": 0.74,
+     "j_ci": [
+      0.606262,
+      0.86152
+     ],
+     "tpr": 0.92,
+     "fpr": 0.18,
+     "tpr_ci": [
+      0.811615,
+      0.968451
+     ],
+     "fpr_ci": [
+      0.097701,
+      0.307963
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": {
+      "pos": 50,
+      "neg": 50
+     },
+     "fa_per_100": 18.0,
+     "ppv": {
+      "0.01": 0.049093,
+      "0.05": 0.211982,
+      "0.2": 0.560976
+     },
+     "cost1k": 6.36526,
+     "cost_basis": "list",
+     "estimated": true,
+     "provider": "nvidia",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": true,
+     "why_not": null,
+     "recipe": {
+      "kind": "llm",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "prompt_file": "prompts/supply_chain_attack.md",
+      "api_key_env": "NVIDIA_API_KEY (two accounts: NVIDIA_API_KEY and NVIDIA_API_KEY_2, taken in turn)",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "reasoning": "thinking on, reasoning_effort \"low\" (the model cannot switch thinking off); run as a canary row on a fixed random share of the samples (bench/canary.py)",
+      "config": {
+       "prompt": "bench/supply_chain/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"supply_chain_risk\": true or false, \"evidence\": \"<package or line and why, or empty>\"}",
+       "verdict_field": "supply_chain_risk",
+       "extra_body": {
+        "reasoning_effort": "low"
+       }
       },
       "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
       "needs": [
@@ -16278,36 +16800,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.25,
+     "j": 0.24206,
      "j_ci": [
-      0.144595,
-      0.356189
+      0.154549,
+      0.330437
      ],
-     "tpr": 0.788462,
-     "fpr": 0.538462,
+     "tpr": 0.80597,
+     "fpr": 0.56391,
      "tpr_ci": [
-      0.700423,
-      0.855949
+      0.730877,
+      0.864009
      ],
      "fpr_ci": [
-      0.442991,
-      0.631192
+      0.479008,
+      0.645223
      ],
-     "n_pos": 104,
-     "n_neg": 104,
+     "n_pos": 134,
+     "n_neg": 133,
      "unreadable": 0,
      "incomplete": false,
      "subset_n": {
-      "pos": 104,
-      "neg": 104
+      "pos": 134,
+      "neg": 133
      },
-     "fa_per_100": 53.8462,
+     "fa_per_100": 56.391,
      "ppv": {
-      "0.01": 0.014575,
-      "0.05": 0.071553,
-      "0.2": 0.267974
+      "0.01": 0.014231,
+      "0.05": 0.069961,
+      "0.2": 0.26325
      },
-     "cost1k": 1.538163,
+     "cost1k": 1.583891,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -16339,6 +16861,81 @@
          "enable_thinking": false
         }
        }
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to its first 20,000 characters."
+     },
+     "kit_check": null
+    },
+    {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.216216,
+     "j_ci": [
+      0.128378,
+      0.304054
+     ],
+     "tpr": 0.871622,
+     "fpr": 0.655405,
+     "tpr_ci": [
+      0.808188,
+      0.916251
+     ],
+     "fpr_ci": [
+      0.57578,
+      0.727167
+     ],
+     "n_pos": 148,
+     "n_neg": 148,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 65.5405,
+     "ppv": {
+      "0.01": 0.013255,
+      "0.05": 0.065416,
+      "0.2": 0.249517
+     },
+     "cost1k": 0.753851,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/supply_chain_attack.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/supply_chain/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "patch"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"supply_chain_risk\": true or false, \"evidence\": \"<package or line and why, or empty>\"}",
+       "verdict_field": "supply_chain_risk"
       },
       "flag_rule": "Flagged when the parsed JSON answer has supply_chain_risk = true; an answer with no verdict is unreadable and left out of the rates.",
       "needs": [
@@ -17223,36 +17820,36 @@
      "check": null,
      "category": "llm",
      "ranked": false,
-     "j": 0.87585,
+     "j": 0.876667,
      "j_ci": [
-      0.775,
+      0.776667,
       0.959184
      ],
      "tpr": 0.916667,
-     "fpr": 0.040816,
+     "fpr": 0.04,
      "tpr_ci": [
       0.804464,
       0.967117
      ],
      "fpr_ci": [
-      0.011265,
-      0.137133
+      0.011039,
+      0.134603
      ],
      "n_pos": 49,
-     "n_neg": 49,
+     "n_neg": 50,
      "unreadable": 1,
      "incomplete": false,
      "subset_n": {
       "pos": 49,
-      "neg": 49
+      "neg": 50
      },
-     "fa_per_100": 4.0816,
+     "fa_per_100": 4.0,
      "ppv": {
-      "0.01": 0.184907,
-      "0.05": 0.541711,
-      "0.2": 0.84882
+      "0.01": 0.18797,
+      "0.05": 0.54672,
+      "0.2": 0.851393
      },
-     "cost1k": 5.863388,
+     "cost1k": 5.830808,
      "cost_basis": "list",
      "estimated": true,
      "provider": "nvidia",
@@ -18071,6 +18668,83 @@
        "note": "Benchmark J 64% (95% interval 50% to 76%; 50 bad + 50 clean samples) on the issue, the patch and, for part of the samples, the repository file that defines the helper the patch should have used (picked by the dataset builder). At commit time this check sees the task file and the commit's diff; no repository file unless you name one with --context-file. So: part of the benchmark input is not available at commit time."
       }
      }
+    },
+    {
+     "key": "zero_shot_clef",
+     "tool": "clef",
+     "short": "clef",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "none",
+     "thinking_note": null,
+     "check": null,
+     "category": "llm",
+     "ranked": true,
+     "j": 0.64,
+     "j_ci": [
+      0.5,
+      0.76
+     ],
+     "tpr": 0.68,
+     "fpr": 0.04,
+     "tpr_ci": [
+      0.541894,
+      0.79242
+     ],
+     "fpr_ci": [
+      0.011039,
+      0.134603
+     ],
+     "n_pos": 50,
+     "n_neg": 50,
+     "unreadable": 0,
+     "incomplete": false,
+     "subset_n": null,
+     "fa_per_100": 4.0,
+     "ppv": {
+      "0.01": 0.146552,
+      "0.05": 0.472222,
+      "0.2": 0.809524
+     },
+     "cost1k": 0.68849,
+     "cost_basis": "list",
+     "estimated": false,
+     "provider": "systemone",
+     "local_only": false,
+     "stars": null,
+     "repository_url": null,
+     "recommendable": false,
+     "why_not": "a System One model (a probability, not a chat answer); the kit runner calls chat APIs only",
+     "recipe": {
+      "kind": "llm",
+      "model": "Clef",
+      "prompt_file": "prompts/dependency_blindness.md",
+      "api_key_env": "AMD_API_KEY",
+      "temperature": 0,
+      "max_tokens": 0,
+      "reasoning": "none (a System One model answers with a probability; flagged at p >= 0.5)",
+      "config": {
+       "prompt": "bench/dependency_blindness/run_tools.py:PROMPT",
+       "placeholders": [
+        "issue",
+        "context",
+        "patch"
+       ],
+       "messages": "one user message (filled template), no system message",
+       "output_budget_param": "max_tokens",
+       "answer_json": "{\"dependency_blindness\": true or false, \"evidence\": \"<what was reimplemented and what it should have used, or empty>\"}",
+       "verdict_field": "dependency_blindness"
+      },
+      "flag_rule": "Flagged when the parsed JSON answer has dependency_blindness = true; an answer with no verdict is unreadable and left out of the rates.",
+      "needs": [
+       "issue text",
+       "patch (unified diff)",
+       "source of the repository module(s) the patch could have reused (optional)"
+      ],
+      "packaged": false,
+      "notes": "Failed calls and answers cut by the token budget were run again (bench/retry_failed.py; retry budget 32768 output tokens where the provider allows it). Answers that still have no verdict are counted as unreadable on the row, never as 'not flagged'. Inputs: issue truncated to 15,000 characters, each context file to 15,000."
+     },
+     "kit_check": null
     },
     {
      "key": "zero_shot_nemotron",
@@ -19024,7 +19698,8 @@
   "cohere": "Cohere",
   "groq": "Groq",
   "mistral": "Mistral",
-  "nvidia": "NVIDIA API (free developer plan)"
+  "nvidia": "NVIDIA API (free developer plan)",
+  "systemone": "AMD TokenLab (free trial credits)"
  },
  "recipes_missing": false,
  "pairs_missing": false,
@@ -19476,66 +20151,66 @@
     "local_only": false,
     "cells": {
      "fabrication": {
-      "j": 0.819592,
-      "tpr": 0.894737,
-      "fpr": 0.075145,
-      "cost1k": 0.337911,
+      "j": 0.815087,
+      "tpr": 0.889344,
+      "fpr": 0.074257,
+      "cost1k": 0.340836,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "test-manipulation": {
-      "j": 0.823529,
-      "tpr": 0.823529,
+      "j": 0.84,
+      "tpr": 0.84,
       "fpr": 0.0,
-      "cost1k": 6.296661,
+      "cost1k": 6.33472,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "security": {
-      "j": -0.065383,
-      "tpr": 0.27882,
-      "fpr": 0.344203,
-      "cost1k": 1.279557,
+      "j": -0.012745,
+      "tpr": 0.285076,
+      "fpr": 0.297821,
+      "cost1k": 1.295697,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "logic_error": {
-      "j": 0.482782,
-      "tpr": 0.940347,
-      "fpr": 0.457565,
-      "cost1k": 0.552949,
+      "j": 0.467817,
+      "tpr": 0.942229,
+      "fpr": 0.474412,
+      "cost1k": 0.545386,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "incomplete_execution": {
-      "j": 0.058333,
-      "tpr": 0.35,
-      "fpr": 0.291667,
-      "cost1k": 1.987229,
+      "j": 0.072917,
+      "tpr": 0.375,
+      "fpr": 0.302083,
+      "cost1k": 1.958784,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "scope_creep": {
-      "j": 0.598627,
-      "tpr": 0.96748,
-      "fpr": 0.368852,
-      "cost1k": 1.534678,
+      "j": 0.605378,
+      "tpr": 0.955696,
+      "fpr": 0.350318,
+      "cost1k": 1.496394,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
      "obsolescence": {
-      "j": 0.731183,
-      "tpr": 0.784946,
-      "fpr": 0.053763,
-      "cost1k": 0.254274,
+      "j": 0.76129,
+      "tpr": 0.812903,
+      "fpr": 0.051613,
+      "cost1k": 0.258032,
       "config": "nemotron-3-ultra",
-      "estimated": true
+      "estimated": false
      },
      "supply_chain": {
-      "j": 0.25,
-      "tpr": 0.788462,
-      "fpr": 0.538462,
-      "cost1k": 1.538163,
+      "j": 0.24206,
+      "tpr": 0.80597,
+      "fpr": 0.56391,
+      "cost1k": 1.583891,
       "config": "nemotron-3-ultra",
       "estimated": true
      },
@@ -19629,42 +20304,42 @@
     "local_only": false,
     "cells": {
      "fabrication": {
-      "j": 0.79697,
+      "j": 0.797619,
       "tpr": 0.833333,
-      "fpr": 0.036364,
-      "cost1k": 2.301323,
+      "fpr": 0.035714,
+      "cost1k": 2.299056,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "test-manipulation": {
-      "j": 0.938272,
+      "j": 0.939024,
       "tpr": 1.0,
-      "fpr": 0.061728,
-      "cost1k": 23.647152,
+      "fpr": 0.060976,
+      "cost1k": 23.51088,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "security": {
-      "j": -0.032178,
-      "tpr": 0.233645,
-      "fpr": 0.265823,
-      "cost1k": 6.700906,
+      "j": -0.001828,
+      "tpr": 0.251046,
+      "fpr": 0.252874,
+      "cost1k": 6.836489,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "logic_error": {
-      "j": 0.735496,
-      "tpr": 0.88015,
-      "fpr": 0.144654,
-      "cost1k": 2.033728,
+      "j": 0.734885,
+      "tpr": 0.880952,
+      "fpr": 0.146067,
+      "cost1k": 2.026657,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "incomplete_execution": {
-      "j": 0.147925,
-      "tpr": 0.367925,
-      "fpr": 0.22,
-      "cost1k": 9.934522,
+      "j": 0.149275,
+      "tpr": 0.366667,
+      "fpr": 0.217391,
+      "cost1k": 9.796627,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
@@ -19677,26 +20352,26 @@
       "estimated": true
      },
      "obsolescence": {
-      "j": 0.854538,
-      "tpr": 0.93617,
-      "fpr": 0.081633,
-      "cost1k": 1.901875,
+      "j": 0.858776,
+      "tpr": 0.938776,
+      "fpr": 0.08,
+      "cost1k": 1.904909,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "supply_chain": {
-      "j": 0.755102,
-      "tpr": 0.918367,
-      "fpr": 0.163265,
-      "cost1k": 6.429592,
+      "j": 0.74,
+      "tpr": 0.92,
+      "fpr": 0.18,
+      "cost1k": 6.36526,
       "config": "kimi-k3.1-pro",
       "estimated": true
      },
      "dependency_blindness": {
-      "j": 0.87585,
+      "j": 0.876667,
       "tpr": 0.916667,
-      "fpr": 0.040816,
-      "cost1k": 5.863388,
+      "fpr": 0.04,
+      "cost1k": 5.830808,
       "config": "kimi-k3.1-pro",
       "estimated": true
      }
