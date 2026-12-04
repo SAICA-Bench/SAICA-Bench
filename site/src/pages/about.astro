@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AUTHOR, CITE_AS, COUNTS, GENERATED_LONG, METHOD, MODES, SOURCES, modeTitle } from '../components/home/bench';
-import { fmUrl, breadcrumbs } from '../lib/seo';
+import { fmUrl, kgId, breadcrumbs } from '../lib/seo';
+
+// The exact zero-shot prompt of each mode, as benchmarked (generated from the run scripts by bench/kitbuilder/gen/gen.py).
+const promptUrl = (id: string) => `https://github.com/vasylrakivnenko/SAICA/blob/main/site/public/kit/prompts/${kgId(id)}.md`;
 
 const description =
   "SAICA-Bench, by Vasyl Rakivnenko (Stanford University), measures what supervision tools and LLMs flag in the work of AI coding agents. Open data, CC-BY-4.0.";
@@ -41,8 +44,12 @@ const jsonld = [
     ))}. Per failure mode:
   </p>
   <ul class="mt-2 max-w-3xl list-disc pl-5 text-sm leading-6">
-    {MODES.map((m) => <li><a href={fmUrl(m.id)}>{modeTitle(m)}</a>: {m.dataset}. Bad samples: {m.provenance.author}.</li>)}
+    {MODES.map((m) => <li><a href={fmUrl(m.id)}>{modeTitle(m)}</a>: {m.dataset}. Bad samples: {m.provenance.author}. <a href={promptUrl(m.id)} rel="noopener">Zero-shot prompt</a>.</li>)}
   </ul>
+  <p class="mt-3 max-w-3xl">
+    Each zero-shot model got the mode’s prompt as one user message, with no system prompt (the Claude rows, run
+    through Claude Code, also had a one-line system prompt, given on each prompt page).
+  </p>
   <p class="mt-3 max-w-3xl">
     Code is Apache-2.0 and the results data CC-BY-4.0; the source datasets keep their own licenses.
   </p>
