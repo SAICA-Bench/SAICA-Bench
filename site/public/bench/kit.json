@@ -1,8 +1,8 @@
 {
  "version": "3.2.0",
- "generated": "2026-12-03",
- "generated_at": "2026-12-03T21:14:47Z",
- "commit": "8f8882ec8892589b5121b77c8801e257a566b351",
+ "generated": "2026-12-04",
+ "generated_at": "2026-12-04T02:34:06Z",
+ "commit": "2e0fdaa959ed6ee4c734730def72a28b27ad21c0",
  "floor": 0.25,
  "tiers": [
   {

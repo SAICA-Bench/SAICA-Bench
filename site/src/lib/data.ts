@@ -418,8 +418,8 @@ export const manifestDrift: string[] = built.drift;
 /** Published as `disclaimer` in /api/v1/snapshot.json. */
 export const DISCLAIMER =
   'SAICA-KG is a catalog: definitions, tools, incidents, papers and crosswalks. A failure-mode tag on a tool ' +
-  'says what the tool is built to catch or prevent; it is a claim, not a test result. Measured results are in ' +
-  'https://saica.ai/bench/results.json.';
+  'says what the tool is built to catch or prevent; it is a claim, not a test result. Measured results are on ' +
+  'the leaderboard, https://saica.ai/.';
 
 export function rawYamlUrl(kind: string, id: string): string {
   // kind: "tools" | "failure_modes" | "papers" | "taxonomies" | "crosswalks"

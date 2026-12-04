@@ -216,6 +216,8 @@ export interface OverviewRow {
   tool: string;
   type: string;
   kind: string | null;
+  /** A canary row: shown in the grid, not ranked, left out of the findings. */
+  canary?: boolean;
   cells: Record<string, OverviewCell>;
 }
 export interface Group {
@@ -643,7 +645,7 @@ export const OVERVIEW = {
       Object.entries(r.cells).map(([id, c]) => [id, { j: c.j, tool: c.tool, short: c.short, fa: c.fa, cost1k: c.cost1k }]),
     );
     const js = Object.values(cells).map((c) => c.j);
-    return { tool: r.tool, type: r.type, thinking: r.thinking ?? null, thinking_note: r.thinking_note ?? null, cells, avg: js.reduce((a, b) => a + b, 0) / js.length, n_modes: js.length };
+    return { tool: r.tool, type: r.type, thinking: r.thinking ?? null, thinking_note: r.thinking_note ?? null, canary: Boolean(r.canary), cells, avg: js.reduce((a, b) => a + b, 0) / js.length, n_modes: js.length };
   }).sort((a, b) => b.avg - a.avg),
   best: Object.fromEntries(
     Object.entries(OVR.best).map(([id, b]) => [id, { j: b.j, tool: b.tool, short: b.short, type: b.type, winner: b.winner, top_group: b.top_group }]),

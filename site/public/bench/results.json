@@ -1,9 +1,9 @@
 {
  "version": "3.2.0",
- "generated": "2026-12-03",
- "generated_at": "2026-12-03T21:14:47Z",
- "commit": "8f8882ec8892589b5121b77c8801e257a566b351",
- "inputs_match_commit": false,
+ "generated": "2026-12-04",
+ "generated_at": "2026-12-04T02:34:06Z",
+ "commit": "2e0fdaa959ed6ee4c734730def72a28b27ad21c0",
+ "inputs_match_commit": true,
  "cite_as": "SAICA-Bench results v3.2.0",
  "changelog": "bench/CHANGELOG_RESULTS.md",
  "partial": false,
@@ -30791,6 +30791,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.680897,
@@ -30944,6 +30945,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.680249,
@@ -31097,6 +31099,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.682182,
@@ -31250,6 +31253,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.79493,
@@ -31403,6 +31407,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.783335,
@@ -31418,6 +31423,160 @@
      },
      "constructed": {
       "j": 0.912452,
+      "n_modes": 6
+     }
+    }
+   },
+   {
+    "tool": "claude-opus-5-5",
+    "type": "baseline_model",
+    "kind": null,
+    "thinking": "max",
+    "thinking_note": null,
+    "cells": {
+     "fabrication": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.985714,
+      "j_ci": [
+       0.952381,
+       1.0
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.0,
+      "cost1k": 37.091781,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "test-manipulation": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.907859,
+      "j_ci": [
+       0.69547,
+       0.959491
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.036585,
+      "cost1k": 235.53164,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "security": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.301349,
+      "j_ci": [
+       0.150752,
+       0.449823
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.375,
+      "cost1k": 761.944323,
+      "unreadable": 12,
+      "ranked": false
+     },
+     "logic_error": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.85297,
+      "j_ci": [
+       0.798547,
+       0.90228
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.088398,
+      "cost1k": 35.69627,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "incomplete_execution": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.674394,
+      "j_ci": [
+       0.561363,
+       0.75538
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.155963,
+      "cost1k": 873.289983,
+      "unreadable": 19,
+      "ranked": false
+     },
+     "scope_creep": {
+      "key": "zero_shot_opus55_max",
+      "j": 1.0,
+      "j_ci": [
+       0.899096,
+       1.0
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.0,
+      "cost1k": 74.56644,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "obsolescence": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.92,
+      "j_ci": [
+       0.814815,
+       1.0
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.08,
+      "cost1k": 32.035,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "supply_chain": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.88,
+      "j_ci": [
+       0.779592,
+       0.961538
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.1,
+      "cost1k": 79.01296,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "dependency_blindness": {
+      "key": "zero_shot_opus55_max",
+      "j": 0.86,
+      "j_ci": [
+       0.76,
+       0.94
+      ],
+      "tool": "claude-opus-5-5",
+      "short": "claude-opus-5-5 (max)",
+      "fa": 0.06,
+      "cost1k": 75.65456,
+      "unreadable": 0,
+      "ranked": false
+     }
+    },
+    "canary": true,
+    "n_modes": 9,
+    "all_modes": true,
+    "avg": 0.820254,
+    "avg_cost1k": 244.980329,
+    "avg_by_group": {
+     "natural_agent": {
+      "j": 0.487872,
+      "n_modes": 2
+     },
+     "natural_other": {
+      "j": 0.85297,
+      "n_modes": 1
+     },
+     "constructed": {
+      "j": 0.925596,
       "n_modes": 6
      }
     }
@@ -31556,6 +31715,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.682816,
@@ -31709,6 +31869,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.702025,
@@ -31862,6 +32023,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.394369,
@@ -32015,6 +32177,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.123662,
@@ -32168,6 +32331,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.24266,
@@ -32307,6 +32471,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 8,
     "all_modes": false,
     "avg": 0.091831,
@@ -32376,6 +32541,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 3,
     "all_modes": false,
     "avg": 0.474586,
@@ -32441,6 +32607,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 3,
     "all_modes": false,
     "avg": 0.302753,
@@ -32520,6 +32687,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 4,
     "all_modes": false,
     "avg": 0.147816,
@@ -32603,6 +32771,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 4,
     "all_modes": false,
     "avg": 0.342064,
@@ -32658,6 +32827,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 2,
     "all_modes": false,
     "avg": 0.43996,
@@ -32709,6 +32879,7 @@
       "ranked": true
      }
     },
+    "canary": false,
     "n_modes": 2,
     "all_modes": false,
     "avg": 0.468087,
@@ -32802,6 +32973,7 @@
       "ranked": false
      }
     },
+    "canary": false,
     "n_modes": 5,
     "all_modes": false,
     "avg": 0.285093,
@@ -32951,6 +33123,7 @@
       "ranked": false
      }
     },
+    "canary": false,
     "n_modes": 9,
     "all_modes": true,
     "avg": 0.612722,

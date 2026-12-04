@@ -51,7 +51,6 @@ const dataset = {
   measurementTechnique:
     'Each tool reviews every sample of a failure mode once, without seeing its label (same prompt or configuration for every sample, temperature 0 for models); its verdicts are compared with labels from public datasets confirmed by execution or expert review, or from matched pairs that differ only in the failure.',
   isBasedOn: SOURCES.filter((s) => s.modes.length).map((s) => ({ '@type': 'Dataset', name: s.name, url: s.url })),
-  distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: abs('/bench/results.json') }],
 };
 const jsonld = [dataset, breadcrumbs([['SAICA-Bench', '/'], ['Benchmark', '/benchmark/']])];
 ---
