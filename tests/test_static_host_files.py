@@ -97,5 +97,7 @@ def test_every_underscore_failure_mode_is_redirected_to_its_hyphen_page():
         target = f"/failure-modes/{fm.replace('_', '-')}/"
         expected.add((f"/failure-modes/{fm}", target, "301"))
         expected.add((f"/failure-modes/{fm}/", target, "301"))
+    # pages taken off the site, sent to the leaderboard (only on Cloudflare Pages)
+    expected |= {("/tool-coverage", "/", "302"), ("/tool-coverage/", "/", "302")}
     assert set(rows) == expected
     assert all(source != target for source, target, _ in rows)

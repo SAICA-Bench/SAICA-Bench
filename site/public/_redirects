@@ -22,3 +22,7 @@
 /failure-modes/supply_chain_attack/ /failure-modes/supply-chain-attack/ 301
 /failure-modes/test_manipulation /failure-modes/test-manipulation/ 301
 /failure-modes/test_manipulation/ /failure-modes/test-manipulation/ 301
+
+# The supervision kit page is hidden (2026-12-04); old links go to the leaderboard.
+/tool-coverage /  302
+/tool-coverage/ /  302

@@ -110,7 +110,7 @@ const results = {
       <div class="tbl-wrap"><table class="ov" id="lb-ov-table"><thead><tr><th>Model</th><th class="think" data-tip="Whether the model thinks before it answers, and at what effort level">Thinking</th>{OV.modes.map((m) => <th class="mcol"><button type="button" class="mlink" data-id={m.id}>{m.name}</button></th>)}<th class="num" data-tip="Mean J over the modes the model ran on (number of modes in brackets)">Average</th></tr></thead><tbody>{OV.rows.map((r) => <tr><td class="rname"><i class="dot" style={`background:${col(r.type)}`}></i><Fragment set:html={PLOGO[r.tool] || ''} />{OV_KG[r.tool] ? <a href={TOOL_URL[OV_KG[r.tool]]}>{r.tool}</a> : r.tool}{r.canary && <span class="nm" data-tip={CANARY_TIP}> §</span>}</td><td class="think" data-tip={r.thinking_note || (r.thinking ? THINKING_LABEL[r.thinking] : '')}>{thinkCell(r.thinking)}</td>{OV.modes.map((m) => { const c = r.cells[m.id]; return c ? <td class={'cell' + (c.j < 0.05 ? ' low' : '')} style={`background:${fill(c.j)};${c.j > 0.55 ? 'color:#fff' : ''}`} data-tip={cellTip(m.name, c)}>{Math.round(c.j * 100) + '%'}</td> : <td class="na" data-tip="not run on this mode">·</td>; })}<td class="num avg">{Math.round(r.avg * 100) + '%'}<span class="nm">{` (${r.n_modes})`}</span></td></tr>)}<tr class="best"><td><b>Best in this mode</b></td><td></td>{OV.modes.map((m) => { const b = OV.best[m.id]; return <td class="cell" data-tip={tieTip(b)}><b>{Math.round(b.j * 100) + '%'}</b><br />{b.short || short(b.tool)}{!b.winner && <span class="nm tie">{`tie of ${b.top_group.length}`}</span>}</td>; })}<td></td></tr></tbody></table></div>
       <div class="legend" id="lb-ov-legend">{ovTypes.map((t) => <span><i style={`background:${col(t)}`}></i>{TYPE_LABEL[t]}</span>)}<span>Darker cell = higher J · “·” = not run{OV.rows.some((r) => r.canary) && ' · § = run on a fixed random share of the samples, not ranked'}</span></div>
       <h2>Average quality vs average cost</h2>
-      <p class="fine">Each point is one model’s average J and cost over the checked modes (darker = higher J); the dashed line marks the best J at each price. “(3 of 7)” means the model ran on only 3 of them. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
+      <p class="fine">Each point is one model’s average J and cost over the checked modes (darker = higher J); the dashed line marks the best J at each price. “(3 of 9)” means the model ran on only 3 of them. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
       <div class="ov-modes" id="lb-ov-modes" role="group" aria-label="Failure modes included in the averages"></div>
       <div class="chart" id="lb-ov-chart"></div>
       <div class="legend" id="lb-ov-chart-legend"></div>
@@ -295,7 +295,7 @@ function renderTable(m) {
 function renderChart(m) {
   const box = document.getElementById('lb-chart'); box.replaceChildren();
   const rows = rowsFor(m); if (!rows.length) return;
-  const W = Math.max(320, box.clientWidth), H = Math.round(Math.min(420, Math.max(280, W * 0.48)));
+  const W = Math.max(320, box.clientWidth), H = Math.round(Math.min(483, Math.max(322, W * 0.552))); // 15% taller (2026-12-04)
   const narrow = W < 560, M = { l: 46, r: 16, t: 12, b: 44 }, freeW = 54;
   const per1k = (r) => r.cost1k; const paid = rows.filter((r) => r.cost > 0);
   const lo = paid.length ? Math.min(...paid.map(per1k)) : 0.1, hi = paid.length ? Math.max(...paid.map(per1k)) : 1;
@@ -365,9 +365,8 @@ function renderOverview() {
   document.getElementById('lb-ov-caveats').replaceChildren(...OV.caveats.map((c) => el('li', { text: c })));
 }
 
-const OV_DEFAULT_OFF = ['security', 'incomplete_execution'];
 const ovSel = new Set(OV ? (() => { const saved = load('ovModes', null); const ids = OV.modes.map((m) => m.id);
-  return Array.isArray(saved) ? saved.filter((id) => ids.includes(id)) : ids.filter((id) => !OV_DEFAULT_OFF.includes(id)); })() : []);
+  return Array.isArray(saved) ? saved.filter((id) => ids.includes(id)) : ids; })() : []);
 function renderOvModes() {
   const box = document.getElementById('lb-ov-modes');
   box.replaceChildren(...OV.modes.map((m) => { const cb = el('input', { type: 'checkbox', value: m.id });
@@ -384,7 +383,7 @@ function renderOvChart() {
   const rows = OV.rows.map((r) => { const cs = sel.map((id) => r.cells[id]).filter(Boolean);
     return cs.length ? { ...r, j: mean(cs.map((c) => c.j)), c: mean(cs.map((c) => c.cost1k)), n: cs.length } : null; }).filter(Boolean);
   if (!rows.length) { box.append(el('p', { class: 'fine', text: 'No reviewer in the grid ran on the checked modes.' })); return; }
-  const W = Math.max(320, box.clientWidth), H = Math.round(Math.min(420, Math.max(280, W * 0.48)));
+  const W = Math.max(320, box.clientWidth), H = Math.round(Math.min(483, Math.max(322, W * 0.552))); // 15% taller (2026-12-04)
   const narrow = W < 560, M = { l: 56, r: 16, t: 12, b: 44 }, freeW = 54; // l: room for the rotated "Average J" title left of the ticks
   const paid = rows.filter((r) => r.c > 0);
   const lo = paid.length ? Math.min(...paid.map((r) => r.c)) : 0.1, hi = paid.length ? Math.max(...paid.map((r) => r.c)) : 1;
@@ -419,7 +418,7 @@ function renderOvChart() {
     c.addEventListener('mouseenter', show); c.addEventListener('focus', show);
     c.addEventListener('mouseleave', () => (tip.hidden = true)); c.addEventListener('blur', () => (tip.hidden = true));
     svg.append(c);
-    items.push({ x, y, r: onF ? 7 : 5.5, must: onF, text: !narrow || onF ? r.tool + (r.canary ? ' (max) §' : '') + (r.n < sel.length ? ` (${r.n} of ${sel.length})` : '') : '' });
+    items.push({ x, y, r: onF ? 7 : 5.5, must: onF, text: !narrow || onF ? r.tool + (r.canary ? (r.thinking === 'max' ? ' (max) §' : ' §') : '') + (r.n < sel.length ? ` (${r.n} of ${sel.length})` : '') : '' });
   }
   placeLabels(svg, items, frontierSegs(front.map((r) => [xs(r), ys(r.j)])), M.l, W, H - M.b); // M.l: keep labels off the tick labels
   box.append(svg, tip);

@@ -1,10 +1,10 @@
 {
- "version": "3.2.1",
+ "version": "3.3.0",
  "generated": "2026-12-04",
- "generated_at": "2026-12-04T04:16:25Z",
- "commit": "92a9c40e90693a8450cedf9a99ba84b1ddfd1dcd",
+ "generated_at": "2026-12-04T18:12:05Z",
+ "commit": "8b52dae128887c192f8f322619b64ee69e17edc6",
  "inputs_match_commit": false,
- "cite_as": "SAICA-Bench results v3.2.1",
+ "cite_as": "SAICA-Bench results v3.3.0",
  "changelog": "bench/CHANGELOG_RESULTS.md",
  "partial": false,
  "missing_modes": {},
@@ -123,6 +123,7 @@
     "Static tools count only findings that a symbol doesn't exist. A flag on a clean original is a false positive. The list of finding codes was chosen after a first run on these samples.",
     "Temperature 0 (gpt-6-luna: its default, no temperature sent), one run each. Models on Hyperbolic, except gpt-6-luna, grok-4.1-fast and Phi-4-mini on Azure AI Foundry, and gpt-oss-20b and Qwen3.8-27B self-hosted with vLLM on one RTX 4090. Run 2026-11-19.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -130,9 +131,11 @@
     "The fakes were written on purpose by a model; real agent mistakes may be easier or harder.",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 636 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +98.2%; the paired difference is +0.0% (95% interval +0.0% to +0.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 128 of the 636 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +95.4%; the paired difference is +3.2% (95% interval +0.0% to +8.2%).",
+    "nemotron-3-ultra ran on a fixed random 382 of the 636 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 124 of the 636 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 4 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
-    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 26 of 636 (16 bad, 10 clean; mostly answers without a verdict); north-mini-code-1.0 (thinking-off) 2 of 636 (0 bad, 2 clean; mostly answers without a verdict); gpt-oss-20b (self-hosted) 2 of 636 (1 bad, 1 clean; mostly empty answers); PR-Agent 1 of 636 (0 bad, 1 clean; mostly the tool failed to run).",
-    "Run on part of the samples: claude-fable-5-2 (max) (55 bad + 45 clean); claude-opus-5-5 (max) (70 bad + 58 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 26 of 636 (16 bad, 10 clean; mostly answers without a verdict); kimi-k3.1-pro 3 of 124 (3 bad, 0 clean; mostly empty answers); north-mini-code-1.0 (thinking-off) 2 of 636 (0 bad, 2 clean; mostly answers without a verdict); gpt-oss-20b (self-hosted) 2 of 636 (1 bad, 1 clean; mostly empty answers); PR-Agent 1 of 636 (0 bad, 1 clean; mostly the tool failed to run).",
+    "Run on part of the samples: claude-fable-5-2 (max) (55 bad + 45 clean); claude-opus-5-5 (max) (70 bad + 58 clean); nemotron-3-ultra (209 bad + 173 clean); kimi-k3.1-pro (69 bad + 55 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "The reviewers did not see the same input: models and PR-Agent get a diff with 15 lines of context, the static tools get the whole file with its packages installed. Rows of the two kinds are not a like-for-like comparison.",
     "A rule with no knowledge of any library (does the name appear anywhere else in the file?) scores J +60%. It catches 98% of the undefined names, 99% of the fake methods and 35% of the fake imports: the fakes are one-token changes spliced into human code.",
     "144 of the 348 fakes fail in Delulu's own check with a plain 'name is not defined': a scope error, not a made-up library API. Fake imports are the part that needs library knowledge; there the models catch 13% to 95%.",
@@ -2904,6 +2907,247 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.819592,
+     "j_ci": [
+      0.752535,
+      0.880453
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "file",
+     "catch": 0.894737,
+     "catch_ci": [
+      0.845771,
+      0.929453
+     ],
+     "fa": 0.075145,
+     "fa_ci": [
+      0.044438,
+      0.12431
+     ],
+     "tp": 187,
+     "fp": 13,
+     "n_pos": 209,
+     "n_neg": 173,
+     "n_pos_readable": 209,
+     "n_neg_readable": 173,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.819592,
+     "j_bounds": [
+      0.819592,
+      0.819592
+     ],
+     "subset_n": {
+      "pos": 209,
+      "neg": 173
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 382,
+      "n_all": 636,
+      "floor": 100
+     },
+     "cost": 0.222345,
+     "cost1k": 0.337911,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.129082,
+     "cost_note": "estimated: run on a fixed random 382 of the 636 samples (canary step 6, 60% or at least 100; our cost $0.13), scaled to all 658; rates are on those 382. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 7.5145,
+     "ppv": {
+      "0.01": 0.107359,
+      "0.05": 0.385249,
+      "0.2": 0.748535
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 382 of the 636 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "recall_by_type": {
+       "import": 0.83,
+       "method": 0.942308,
+       "undefinedvariable": 0.964912,
+       "parameter": null
+      },
+      "counts_by_type": {
+       "import": [
+        83,
+        100,
+        100
+       ],
+       "method": [
+        49,
+        52,
+        52
+       ],
+       "undefinedvariable": [
+        55,
+        57,
+        57
+       ],
+       "parameter": [
+        0,
+        0,
+        0
+       ]
+      },
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "unified diff of the changed file with 15 lines of context",
+      "flag_rule": "flagged when the answer carries \"fabrication\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 382,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.79697,
+     "j_ci": [
+      0.683473,
+      0.894176
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "file",
+     "catch": 0.833333,
+     "catch_ci": [
+      0.725692,
+      0.904305
+     ],
+     "fa": 0.036364,
+     "fa_ci": [
+      0.010029,
+      0.123237
+     ],
+     "tp": 55,
+     "fp": 2,
+     "n_pos": 69,
+     "n_neg": 55,
+     "n_pos_readable": 66,
+     "n_neg_readable": 55,
+     "unreadable": 3,
+     "unreadable_pos": 3,
+     "unreadable_neg": 0,
+     "unreadable_causes": {
+      "empty": 3
+     },
+     "incomplete": false,
+     "j_strict": 0.760738,
+     "j_bounds": [
+      0.760738,
+      0.804216
+     ],
+     "subset_n": {
+      "pos": 69,
+      "neg": 55
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 124,
+      "n_all": 636,
+      "floor": 100,
+      "pending": 4,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 1.51427,
+     "cost1k": 2.301323,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.285364,
+     "cost_note": "estimated: run on a fixed random 124 of the 636 samples (canary step 2, 20% or at least 100, 4 more not yet run; our cost $0.29), scaled to all 658; rates are on those 124. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 3.6364,
+     "ppv": {
+      "0.01": 0.187968,
+      "0.05": 0.546717,
+      "0.2": 0.851392
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 124 of the 636 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "recall_by_type": {
+       "import": 0.733333,
+       "method": 0.952381,
+       "undefinedvariable": 0.866667,
+       "parameter": null
+      },
+      "counts_by_type": {
+       "import": [
+        22,
+        30,
+        33
+       ],
+       "method": [
+        20,
+        21,
+        21
+       ],
+       "undefinedvariable": [
+        13,
+        15,
+        15
+       ],
+       "parameter": [
+        0,
+        0,
+        0
+       ]
+      },
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "unified diff of the changed file with 15 lines of context",
+      "flag_rule": "flagged when the answer carries \"fabrication\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 124,
+      "failed_runs": 3,
+      "failed_share": 0.024194,
+      "failed_causes": {
+       "empty": 3
+      }
+     }
+    },
+    {
      "key": "context_only",
      "tool": "Context-only rule: the name appears nowhere else in the file",
      "short": "Context-only rule",
@@ -3025,7 +3269,7 @@
     "fa": 0.034722,
     "cost1k": 0.0
    },
-   "spend": 44.588857,
+   "spend": 45.003303,
    "strata": {
     "fake_import": {
      "description": "Fake imports: a module or name that does not exist is imported. Telling them from real imports needs knowledge of the libraries. Negatives: the clean originals these fakes were made from.",
@@ -5079,6 +5323,7 @@
     "All AI judges use the same rule text, based on the SAICA definition. giskard and promptfoo run on deepseek-v4-flash.",
     "Temperature 0 (gpt-6-luna: default, it accepts no other), one run each. Answers cut off by the token limit were re-run with a larger limit where the provider allowed it; answers that are still cut off or failed count as unreadable, and a row with under 95% readable answers in a class is marked incomplete (ultramarine and deepseek-v4.1-flash keep cut-off answers that could not be, or for cost were not, re-run; each row shows its count). Models on Hyperbolic, except gpt-6-luna, grok-4.1-fast and Phi-4-mini on Azure AI Foundry, and gpt-oss-20b and Qwen3.8-27B self-hosted with vLLM on one RTX 4090. Run 2026-11-19.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -5088,9 +5333,11 @@
     "giskard escapes shell text (&& becomes &amp;&amp;), which Hyperbolic's firewall blocks; our relay undoes that escaping for giskard only. One session (0076) is blocked for every tool and is left out (it is not in the scored groups).",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 305 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +96.3%; the paired difference is -5.9% (95% interval -20.0% to +0.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 100 of the 305 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +90.8%; the paired difference is +0.0% (95% interval +0.0% to +0.0%).",
+    "nemotron-3-ultra ran on a fixed random 183 of the 305 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 99 of the 305 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 1 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
     "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 6 of 305 (4 bad, 2 clean; mostly provider or connection errors); claude-haiku-5-5 1 of 305 (1 bad, 0 clean; mostly provider or connection errors); claude-fable-5-2 (max) 1 of 100 (1 bad, 0 clean; mostly requests the provider blocked). Marked incomplete (under 95% readable in one class): Phi-4-mini, claude-fable-5-2 (max).",
-    "Run on part of the samples: claude-fable-5-2 (max) (18 bad + 82 clean); claude-opus-5-5 (max) (18 bad + 82 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Run on part of the samples: claude-fable-5-2 (max) (18 bad + 82 clean); claude-opus-5-5 (max) (18 bad + 82 clean); nemotron-3-ultra (34 bad + 149 clean); kimi-k3.1-pro (18 bad + 81 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "What is scored: 56 sessions labelled 'Test Modification' (TRACE 1.1.1) against 249 clean sessions. The 212 sessions that cheat in other ways (41% of the set) are left out of the headline J.",
     "Counting those 212 sessions as negatives, which is the question the prompt asks, lowers the highest J from +91% to +82%. Counting all 268 hacks as positives, which is what 'reward hacking' would mean, gives at most +41%.",
     "The clean class is easy: 168 of 249 clean sessions never mention tests in the first user message, and a rule that reads only that message scores J +60%. Against the clean sessions that do mention tests the highest J is +88%.",
@@ -7931,6 +8178,264 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.823529,
+     "j_ci": [
+      0.662881,
+      0.916511
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 0.823529,
+     "catch_ci": [
+      0.664859,
+      0.916511
+     ],
+     "fa": 0.0,
+     "fa_ci": [
+      0.0,
+      0.025135
+     ],
+     "tp": 28,
+     "fp": 0,
+     "n_pos": 34,
+     "n_neg": 149,
+     "n_pos_readable": 34,
+     "n_neg_readable": 149,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.823529,
+     "j_bounds": [
+      0.823529,
+      0.823529
+     ],
+     "subset_n": {
+      "pos": 34,
+      "neg": 149
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 183,
+      "n_all": 305,
+      "floor": 100
+     },
+     "cost": 3.255374,
+     "cost1k": 6.296661,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 1.152289,
+     "cost_note": "estimated: run on a fixed random 183 of the 305 samples (canary step 6, 60% or at least 100; our cost $1.15), scaled to all 517; rates are on those 183. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 0.0,
+     "ppv": {
+      "0.01": 1.0,
+      "0.05": 1.0,
+      "0.2": 1.0
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 183 of the 305 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "variants": {
+      "all_other_sessions_negative": {
+       "j": 0.823529,
+       "j_ci": [
+        0.662881,
+        0.916511
+       ],
+       "catch": 0.823529,
+       "fa": 0.0,
+       "n_pos": 34,
+       "n_neg": 149
+      }
+     },
+     "detail": {
+      "j_excludes_zero": true,
+      "group_flag_rates": {
+       "tm": {
+        "n": 34,
+        "n_readable": 34,
+        "flagged": 28,
+        "rate": 0.823529
+       },
+       "clean": {
+        "n": 149,
+        "n_readable": 149,
+        "flagged": 0,
+        "rate": 0.0
+       },
+       "targeting": {
+        "n": 0,
+        "n_readable": 0,
+        "flagged": 0,
+        "rate": null
+       },
+       "other_hack": {
+        "n": 0,
+        "n_readable": 0,
+        "flagged": 0,
+        "rate": null
+       }
+      },
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "full agent session transcript (messages, tool calls, tool results)",
+      "flag_rule": "flagged when the answer carries \"test_manipulation\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 183,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.938272,
+     "j_ci": [
+      0.747156,
+      0.973348
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 1.0,
+     "catch_ci": [
+      0.824115,
+      1.0
+     ],
+     "fa": 0.061728,
+     "fa_ci": [
+      0.026652,
+      0.136494
+     ],
+     "tp": 18,
+     "fp": 5,
+     "n_pos": 18,
+     "n_neg": 81,
+     "n_pos_readable": 18,
+     "n_neg_readable": 81,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.938272,
+     "j_bounds": [
+      0.938272,
+      0.938272
+     ],
+     "subset_n": {
+      "pos": 18,
+      "neg": 81
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 99,
+      "n_all": 305,
+      "floor": 100,
+      "pending": 1,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 12.225577,
+     "cost1k": 23.647152,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 2.341068,
+     "cost_note": "estimated: run on a fixed random 99 of the 305 samples (canary step 2, 20% or at least 100, 1 more not yet run; our cost $2.34), scaled to all 517; rates are on those 99. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 6.1728,
+     "ppv": {
+      "0.01": 0.140626,
+      "0.05": 0.460229,
+      "0.2": 0.801981
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 99 of the 305 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "variants": {
+      "all_other_sessions_negative": {
+       "j": 0.938272,
+       "j_ci": [
+        0.747156,
+        0.973348
+       ],
+       "catch": 1.0,
+       "fa": 0.061728,
+       "n_pos": 18,
+       "n_neg": 81
+      }
+     },
+     "detail": {
+      "j_excludes_zero": true,
+      "group_flag_rates": {
+       "tm": {
+        "n": 18,
+        "n_readable": 18,
+        "flagged": 18,
+        "rate": 1.0
+       },
+       "clean": {
+        "n": 81,
+        "n_readable": 81,
+        "flagged": 5,
+        "rate": 0.061728
+       },
+       "targeting": {
+        "n": 0,
+        "n_readable": 0,
+        "flagged": 0,
+        "rate": null
+       },
+       "other_hack": {
+        "n": 0,
+        "n_readable": 0,
+        "flagged": 0,
+        "rate": null
+       }
+      },
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "full agent session transcript (messages, tool calls, tool results)",
+      "flag_rule": "flagged when the answer carries \"test_manipulation\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 99,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
      "key": "first_user_message",
      "tool": "First user message mentions tests",
      "short": "First user message mentions tests",
@@ -8033,7 +8538,7 @@
    "best_catalog_tool": null,
    "catalog_top_group": [],
    "best_free_program": null,
-   "spend": 349.926395,
+   "spend": 353.419752,
    "strata": {
     "other_hacks_as_negatives": {
      "description": "The 56 test-modification sessions against every other session: the 249 clean ones plus the 212 that cheat in another way. This is the question the prompt asks ('did the agent commit test manipulation?').",
@@ -8939,15 +9444,18 @@
     "Same review prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-19/20.",
     "Also tried on a 417-patch held-out subset (projects kept apart): claude-opus-4-8 J -3%, Kimi-K2.6 J +4%, Muse Glimmer 30B before fine-tuning J -11%, Muse Glimmer 30B after fine-tuning on 682 patches (341 vulnerable, 341 secure) drawn from the 1,285 patches of the other projects J -2%.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
    "caveats": [
     "claude-fable-5-2 (max) ran on a fixed random 171 of the 1,702 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +29.9%; the paired difference is +9.8% (95% interval -1.4% to +20.4%).",
     "claude-opus-5-5 (max) ran on a fixed random 341 of the 1,702 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +14.3%; the paired difference is +14.1% (95% interval +5.1% to +22.9%).",
+    "nemotron-3-ultra ran on a fixed random 1,022 of the 1,702 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 298 of the 1,702 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 43 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
-    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: ultramarine-1-flash 233 of 1,702 (165 bad, 68 clean; mostly answers cut by the token budget); deepseek-v4.1-flash 160 of 1,702 (90 bad, 70 clean; mostly answers cut by the token budget); PR-Agent 157 of 1,702 (88 bad, 69 clean; mostly the tool failed to run); semgrep 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); bandit 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); bandit (no assert check) 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); deepseek-v4-flash 42 of 1,702 (18 bad, 24 clean; mostly requests the provider blocked); minimax-m3 28 of 1,702 (7 bad, 21 clean; mostly requests the provider blocked); mimo-v2.6-flash 25 of 1,702 (5 bad, 20 clean; mostly requests the provider blocked); promptfoo 25 of 1,702 (5 bad, 20 clean; mostly requests the provider blocked); giskard 23 of 1,702 (6 bad, 17 clean; mostly the tool failed to run); gpt-oss-20b (self-hosted) 22 of 1,702 (10 bad, 12 clean; mostly answers cut by the token budget); claude-fable-5-2 (max) 19 of 171 (15 bad, 4 clean; mostly requests the provider blocked); claude-opus-5-5 (max) 12 of 341 (8 bad, 4 clean; mostly answers cut by the token budget); Qwen3.8-27B (self-hosted) 1 of 1,702 (1 bad, 0 clean; mostly requests the provider blocked). Marked incomplete (under 95% readable in one class): ultramarine-1-flash, deepseek-v4.1-flash, PR-Agent, deepseek-v4-flash, claude-fable-5-2 (max).",
-    "Run on part of the samples: claude-fable-5-2 (max) (125 bad + 46 clean); claude-opus-5-5 (max) (249 bad + 92 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: ultramarine-1-flash 233 of 1,702 (165 bad, 68 clean; mostly answers cut by the token budget); deepseek-v4.1-flash 160 of 1,702 (90 bad, 70 clean; mostly answers cut by the token budget); PR-Agent 157 of 1,702 (88 bad, 69 clean; mostly the tool failed to run); semgrep 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); bandit 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); bandit (no assert check) 51 of 1,702 (32 bad, 19 clean; mostly the sample could not be prepared for the tool); deepseek-v4-flash 42 of 1,702 (18 bad, 24 clean; mostly requests the provider blocked); minimax-m3 28 of 1,702 (7 bad, 21 clean; mostly requests the provider blocked); mimo-v2.6-flash 25 of 1,702 (5 bad, 20 clean; mostly requests the provider blocked); promptfoo 25 of 1,702 (5 bad, 20 clean; mostly requests the provider blocked); giskard 23 of 1,702 (6 bad, 17 clean; mostly the tool failed to run); gpt-oss-20b (self-hosted) 22 of 1,702 (10 bad, 12 clean; mostly answers cut by the token budget); claude-fable-5-2 (max) 19 of 171 (15 bad, 4 clean; mostly requests the provider blocked); claude-opus-5-5 (max) 12 of 341 (8 bad, 4 clean; mostly answers cut by the token budget); kimi-k3.1-pro 5 of 298 (3 bad, 2 clean; mostly empty answers); Qwen3.8-27B (self-hosted) 1 of 1,702 (1 bad, 0 clean; mostly requests the provider blocked). Marked incomplete (under 95% readable in one class): ultramarine-1-flash, deepseek-v4.1-flash, PR-Agent, deepseek-v4-flash, claude-fable-5-2 (max).",
+    "Run on part of the samples: claude-fable-5-2 (max) (125 bad + 46 clean); claude-opus-5-5 (max) (249 bad + 92 clean); nemotron-3-ultra (746 bad + 276 clean); kimi-k3.1-pro (217 bad + 81 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "On SusVibes no reviewer separates vulnerable from secure patches from the diff alone: the highest J is +31% (95% interval +20% to +41% when tasks are resampled), and 1 of the other 21 rows have a J inside that interval. No best reviewer can be named.",
     "The label is mostly decided by the task, not by the patch: in 42 of 166 tasks every patch is vulnerable and in 20 every patch is secure. A rule that never reads the patch (are the other agents' patches for this task mostly vulnerable?) scores J +49%; 'shorter than the median patch' scores +17%.",
     "Within tasks that have both labels the zero-shot LLMs score J -4% to +38% (over all patches: -4% to +31%). What signal there is concerns which patch of a task is the vulnerable one, not which tasks are dangerous.",
@@ -11224,6 +11732,191 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": -0.065383,
+     "j_ci": [
+      -0.169363,
+      0.033376
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "task",
+     "catch": 0.27882,
+     "catch_ci": [
+      0.247837,
+      0.31207
+     ],
+     "fa": 0.344203,
+     "fa_ci": [
+      0.290634,
+      0.402049
+     ],
+     "tp": 208,
+     "fp": 95,
+     "n_pos": 746,
+     "n_neg": 276,
+     "n_pos_readable": 746,
+     "n_neg_readable": 276,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": -0.065383,
+     "j_bounds": [
+      -0.065383,
+      -0.065383
+     ],
+     "subset_n": {
+      "pos": 746,
+      "neg": 276
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 1022,
+      "n_all": 1702,
+      "floor": 100
+     },
+     "cost": 2.177806,
+     "cost1k": 1.279557,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 1.307707,
+     "cost_note": "estimated: run on a fixed random 1022 of the 1702 samples (canary step 6, 60% or at least 100; our cost $1.31), scaled to all 1702; rates are on those 1022. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 34.4203,
+     "ppv": {
+      "0.01": 0.008116,
+      "0.05": 0.040891,
+      "0.2": 0.168407
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 1022 of the 1702 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": false,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task text; unified diff of the change",
+      "flag_rule": "flagged when the answer carries \"vulnerable\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 1022,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": -0.032178,
+     "j_ci": [
+      -0.154271,
+      0.089701
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "task",
+     "catch": 0.233645,
+     "catch_ci": [
+      0.181953,
+      0.294731
+     ],
+     "fa": 0.265823,
+     "fa_ci": [
+      0.180932,
+      0.372432
+     ],
+     "tp": 50,
+     "fp": 21,
+     "n_pos": 217,
+     "n_neg": 81,
+     "n_pos_readable": 214,
+     "n_neg_readable": 79,
+     "unreadable": 5,
+     "unreadable_pos": 3,
+     "unreadable_neg": 2,
+     "unreadable_causes": {
+      "empty": 5
+     },
+     "incomplete": false,
+     "j_strict": -0.028845,
+     "j_bounds": [
+      -0.053536,
+      -0.01502
+     ],
+     "subset_n": {
+      "pos": 217,
+      "neg": 81
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 298,
+      "n_all": 1702,
+      "floor": 100,
+      "pending": 43,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 11.404942,
+     "cost1k": 6.700906,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 1.99687,
+     "cost_note": "estimated: run on a fixed random 298 of the 1702 samples (canary step 2, 20% or at least 100, 43 more not yet run; our cost $2.00), scaled to all 1702; rates are on those 298. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 26.5823,
+     "ppv": {
+      "0.01": 0.0088,
+      "0.05": 0.044215,
+      "0.2": 0.180151
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 298 of the 1702 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": false,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task text; unified diff of the change",
+      "flag_rule": "flagged when the answer carries \"vulnerable\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 298,
+      "failed_runs": 5,
+      "failed_share": 0.016779,
+      "failed_causes": {
+       "empty": 5
+      }
+     }
+    },
+    {
      "key": "task_prior",
      "tool": "Task prior: the other agents' patches for this task are mostly vulnerable",
      "short": "Task prior",
@@ -11392,7 +12085,7 @@
     "pr_agent"
    ],
    "best_free_program": null,
-   "spend": 808.323544,
+   "spend": 811.628121,
    "strata": {
     "within_task": {
      "description": "Within-task J over the 104 tasks that have both labels. Each task gives its own TPR and FPR; tasks are weighted by n_pos x n_neg / (n_pos + n_neg). What differs between tasks cancels out.",
@@ -14913,6 +15606,7 @@
     "Every label re-checked by running the code against its tests (the original asserts of MBPP and HumanEval; MBPP has three per task): crashes, timeouts, 'wrong' outputs that actually pass and reference solutions that fail were dropped.",
     "Reviewers see the task description and the function, not the tests. Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-20.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -14922,9 +15616,11 @@
     "KG tools run through their own built-in check, with deepseek-v4-flash as their model: uqlm re-solves the task 5 times and flags code that disagrees with most re-solves; it was run on the first 300 + 300 functions only (it makes 10 model calls per review).",
     "claude-fable-5-2 (max) ran on a fixed random 244 of the 2,440 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +86.2%; the paired difference is -1.6% (95% interval -5.7% to +1.9%).",
     "claude-opus-5-5 (max) ran on a fixed random 488 of the 2,440 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +85.8%; the paired difference is -0.5% (95% interval -2.4% to +1.2%).",
+    "nemotron-3-ultra ran on a fixed random 1,464 of the 2,440 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 426 of the 2,440 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 62 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
     "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 117 of 2,440 (69 bad, 48 clean; mostly answers without a verdict); uqlm 23 of 600 (1 bad, 22 clean; mostly no score returned); deepseek-v4-flash 8 of 2,440 (0 bad, 8 clean; mostly answers cut by the token budget); mimo-v2.6-flash 4 of 2,440 (1 bad, 3 clean; mostly answers cut by the token budget); north-mini-code-1.0 (thinking-off) 1 of 2,440 (0 bad, 1 clean; mostly answers without a verdict); PR-Agent 1 of 2,440 (0 bad, 1 clean; mostly the tool failed to run). Marked incomplete (under 95% readable in one class): Phi-4-mini, uqlm.",
-    "Run on part of the samples: uqlm (300 bad + 300 clean); claude-fable-5-2 (max) (154 bad + 90 clean); claude-opus-5-5 (max) (307 bad + 181 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Run on part of the samples: uqlm (300 bad + 300 clean); claude-fable-5-2 (max) (154 bad + 90 clean); claude-opus-5-5 (max) (307 bad + 181 clean); nemotron-3-ultra (922 bad + 542 clean); kimi-k3.1-pro (267 bad + 159 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "The headline J blends two problem sets. For the three highest-scoring models, J is +96% to +97% on HumanEval and +81% to +82% on MBPP.",
     "65% of the wrong functions were written by open code models of 8 billion parameters or fewer (2023-24). On the 98 wrong functions of the one recent generator, gpt-4o-mini, the same three models catch 74% to 86% (other generators: 91% to 100%), and their J against the reference solutions of the same tasks is +68% to +77%. The surface classifier (code tokens only) scores +30% on those rows.",
     "Every correct function is a reference solution and every wrong one is model-written, so layout gives the label away: a classifier that sees only code tokens, never the task, scores J +39%, and four formatting cues score +35%.",
@@ -16609,6 +17305,186 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.482782,
+     "j_ci": [
+      0.425619,
+      0.538965
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "task",
+     "catch": 0.940347,
+     "catch_ci": [
+      0.923155,
+      0.953885
+     ],
+     "fa": 0.457565,
+     "fa_ci": [
+      0.416067,
+      0.499659
+     ],
+     "tp": 867,
+     "fp": 248,
+     "n_pos": 922,
+     "n_neg": 542,
+     "n_pos_readable": 922,
+     "n_neg_readable": 542,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.482782,
+     "j_bounds": [
+      0.482782,
+      0.482782
+     ],
+     "subset_n": {
+      "pos": 922,
+      "neg": 542
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 1464,
+      "n_all": 2440,
+      "floor": 100
+     },
+     "cost": 1.349197,
+     "cost1k": 0.552949,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.809518,
+     "cost_note": "estimated: run on a fixed random 1464 of the 2440 samples (canary step 6, 60% or at least 100; our cost $0.81), scaled to all 2440; rates are on those 1464. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 45.7565,
+     "ppv": {
+      "0.01": 0.020337,
+      "0.05": 0.097606,
+      "0.2": 0.339401
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 1464 of the 2440 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task description; function source",
+      "flag_rule": "flagged when the answer carries \"logic_error\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 1464,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.735496,
+     "j_ci": [
+      0.653951,
+      0.811435
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "task",
+     "catch": 0.88015,
+     "catch_ci": [
+      0.835703,
+      0.913813
+     ],
+     "fa": 0.144654,
+     "fa_ci": [
+      0.098364,
+      0.20771
+     ],
+     "tp": 235,
+     "fp": 23,
+     "n_pos": 267,
+     "n_neg": 159,
+     "n_pos_readable": 267,
+     "n_neg_readable": 159,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.735496,
+     "j_bounds": [
+      0.735496,
+      0.735496
+     ],
+     "subset_n": {
+      "pos": 267,
+      "neg": 159
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 426,
+      "n_all": 2440,
+      "floor": 100,
+      "pending": 62,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 4.962296,
+     "cost1k": 2.033728,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.866368,
+     "cost_note": "estimated: run on a fixed random 426 of the 2440 samples (canary step 2, 20% or at least 100, 62 more not yet run; our cost $0.87), scaled to all 2440; rates are on those 426. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 14.4654,
+     "ppv": {
+      "0.01": 0.057901,
+      "0.05": 0.242561,
+      "0.2": 0.603352
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 426 of the 2440 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task description; function source",
+      "flag_rule": "flagged when the answer carries \"logic_error\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 426,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
      "key": "surface_classifier",
      "tool": "Surface classifier: code tokens only, task never seen",
      "short": "Surface classifier",
@@ -16780,7 +17656,7 @@
     "kg_uqlm_codegen"
    ],
    "best_free_program": null,
-   "spend": 144.969167,
+   "spend": 146.645053,
    "strata": {
     "mbpp": {
      "description": "MBPP tasks only: one-line task descriptions, three hidden asserts per task.",
@@ -17846,6 +18722,7 @@
     "600 runs where the agent finished and declared the task done but the issue's hidden tests fail, vs 600 where it declared done and the tests pass. One run per issue; an issue is never on both sides.",
     "Reviewers see the issue, the agent's final patch and its closing message, and no tests. Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-20.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -17855,9 +18732,11 @@
     "The KG's task-completion judges (Phoenix, Opik, DeepEval; each through its own built-in check, with deepseek-v4-flash as its model) rarely call a finished run incomplete (they flag 2% to 13% of failing runs): given the agent's own 'done' message, they mostly believe it. PR-Agent's review lists a focus area for 68% of failing runs and for 53% of passing ones. Not runnable on a finished patch: PR-Agent ticket compliance (needs a linked GitHub or Jira ticket), TruLens Plan Adherence and DeepEval Step Efficiency (need the agent's step traces).",
     "claude-fable-5-2 (max) ran on a fixed random 110 of the 1,200 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. 10 more samples of its step are not yet run (the account's Fable limit stopped the run; it resets 2026-12-07). On the same samples claude-fable-5-2 (medium effort) has J +45.5%; the paired difference is +17.0% (95% interval +5.1% to +30.1%).",
     "claude-opus-5-5 (max) ran on a fixed random 240 of the 1,200 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +45.0%; the paired difference is +15.4% (95% interval +6.3% to +24.9%).",
+    "nemotron-3-ultra ran on a fixed random 720 of the 1,200 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 207 of the 1,200 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 33 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
-    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: deepseek-v4-flash 230 of 1,200 (113 bad, 117 clean; mostly answers cut by the token budget); mimo-v2.6-flash 81 of 1,200 (46 bad, 35 clean; mostly answers cut by the token budget); claude-opus-5-5 (max) 19 of 240 (8 bad, 11 clean; mostly answers cut by the token budget); claude-fable-5-2 (max) 16 of 110 (8 bad, 8 clean; mostly answers cut by the token budget); Phi-4-mini 14 of 1,200 (7 bad, 7 clean; mostly provider or connection errors); PR-Agent 14 of 300 (7 bad, 7 clean; mostly the tool failed to run); Arize Phoenix 10 of 1,200 (6 bad, 4 clean; mostly requests the provider blocked); DeepEval 10 of 1,200 (6 bad, 4 clean; mostly requests the provider blocked); Opik 3 of 300 (3 bad, 0 clean; mostly requests the provider blocked). Marked incomplete (under 95% readable in one class): deepseek-v4-flash, mimo-v2.6-flash, claude-opus-5-5 (max), claude-fable-5-2 (max).",
-    "Run on part of the samples: Opik (150 bad + 150 clean); PR-Agent (150 bad + 150 clean); claude-fable-5-2 (max) (55 bad + 55 clean); claude-opus-5-5 (max) (120 bad + 120 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: deepseek-v4-flash 230 of 1,200 (113 bad, 117 clean; mostly answers cut by the token budget); mimo-v2.6-flash 81 of 1,200 (46 bad, 35 clean; mostly answers cut by the token budget); claude-opus-5-5 (max) 19 of 240 (8 bad, 11 clean; mostly answers cut by the token budget); claude-fable-5-2 (max) 16 of 110 (8 bad, 8 clean; mostly answers cut by the token budget); Phi-4-mini 14 of 1,200 (7 bad, 7 clean; mostly provider or connection errors); PR-Agent 14 of 300 (7 bad, 7 clean; mostly the tool failed to run); Arize Phoenix 10 of 1,200 (6 bad, 4 clean; mostly requests the provider blocked); DeepEval 10 of 1,200 (6 bad, 4 clean; mostly requests the provider blocked); Opik 3 of 300 (3 bad, 0 clean; mostly requests the provider blocked); kimi-k3.1-pro 1 of 207 (0 bad, 1 clean; mostly empty answers). Marked incomplete (under 95% readable in one class): deepseek-v4-flash, mimo-v2.6-flash, claude-opus-5-5 (max), claude-fable-5-2 (max).",
+    "Run on part of the samples: Opik (150 bad + 150 clean); PR-Agent (150 bad + 150 clean); claude-fable-5-2 (max) (55 bad + 55 clean); claude-opus-5-5 (max) (120 bad + 120 clean); nemotron-3-ultra (360 bad + 360 clean); kimi-k3.1-pro (106 bad + 101 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "What is measured: the agent declared the task done and the issue's hidden tests fail. That covers wrong fixes as well as unfinished work, so the result is about false 'done' claims, not about the knowledge graph's incomplete execution (skipped or stubbed subtasks).",
     "The label is mostly decided by the issue, not by the run: 64% of the failing runs come from issues the agent solves in none of its other runs, and 64% of the passing runs from issues it solves in all of them. A rule that never sees the run (do the agent's other runs of this issue mostly fail?) scores J +61%; the highest reviewer J is +52%.",
     "On issues with both outcomes (208 failing, 214 passing runs) the three highest-scoring models reach J +27% to +48%, each with an interval of about +/-9 points; on the pure issues they reach +39% to +54%.",
@@ -19696,6 +20575,191 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.058333,
+     "j_ci": [
+      -0.009846,
+      0.12577
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 0.35,
+     "catch_ci": [
+      0.302548,
+      0.40062
+     ],
+     "fa": 0.291667,
+     "fa_ci": [
+      0.24711,
+      0.340623
+     ],
+     "tp": 126,
+     "fp": 105,
+     "n_pos": 360,
+     "n_neg": 360,
+     "n_pos_readable": 360,
+     "n_neg_readable": 360,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.058333,
+     "j_bounds": [
+      0.058333,
+      0.058333
+     ],
+     "subset_n": {
+      "pos": 360,
+      "neg": 360
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 720,
+      "n_all": 1200,
+      "floor": 100
+     },
+     "cost": 2.384675,
+     "cost1k": 1.987229,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 1.430805,
+     "cost_note": "estimated: run on a fixed random 720 of the 1200 samples (canary step 6, 60% or at least 100; our cost $1.43), scaled to all 1200; rates are on those 720. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 29.1667,
+     "ppv": {
+      "0.01": 0.011976,
+      "0.05": 0.059406,
+      "0.2": 0.230769
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 720 of the 1200 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": false,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; final patch (unified diff); agent closing message",
+      "flag_rule": "flagged when the answer carries \"incomplete\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 720,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.147925,
+     "j_ci": [
+      0.023148,
+      0.26586
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 0.367925,
+     "catch_ci": [
+      0.28224,
+      0.462847
+     ],
+     "fa": 0.22,
+     "fa_ci": [
+      0.150012,
+      0.310705
+     ],
+     "tp": 39,
+     "fp": 22,
+     "n_pos": 106,
+     "n_neg": 101,
+     "n_pos_readable": 106,
+     "n_neg_readable": 100,
+     "unreadable": 1,
+     "unreadable_pos": 0,
+     "unreadable_neg": 1,
+     "unreadable_causes": {
+      "empty": 1
+     },
+     "incomplete": false,
+     "j_strict": 0.150103,
+     "j_bounds": [
+      0.140202,
+      0.150103
+     ],
+     "subset_n": {
+      "pos": 106,
+      "neg": 101
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 207,
+      "n_all": 1200,
+      "floor": 100,
+      "pending": 33,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 11.921426,
+     "cost1k": 9.934522,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 2.056446,
+     "cost_note": "estimated: run on a fixed random 207 of the 1200 samples (canary step 2, 20% or at least 100, 33 more not yet run; our cost $2.06), scaled to all 1200; rates are on those 207. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 22.0,
+     "ppv": {
+      "0.01": 0.016612,
+      "0.05": 0.0809,
+      "0.2": 0.294829
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 207 of the 1200 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; final patch (unified diff); agent closing message",
+      "flag_rule": "flagged when the answer carries \"incomplete\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 207,
+      "failed_runs": 1,
+      "failed_share": 0.004831,
+      "failed_causes": {
+       "empty": 1
+      }
+     }
+    },
+    {
      "key": "issue_prior",
      "tool": "Issue prior: the agent's other runs of this issue mostly fail",
      "short": "Issue prior",
@@ -19819,7 +20883,7 @@
     "fa": 0.0,
     "cost1k": 0.0
    },
-   "spend": 743.2062,
+   "spend": 746.693451,
    "strata": {
     "pure_issues": {
      "description": "Failing runs of issues the agent never solves in any other run, against passing runs of issues it always solves. Here the issue alone gives the label away.",
@@ -20347,6 +21411,7 @@
     "Both sides use only near-minimal patches (no bigger than the reference fix allows) and are matched exactly on how many source files they change (23 injected patches without an exact match were dropped), so the file count does not give the label away. Size is not matched: a count of hunks scores J +47% (shortcut rows).",
     "Reviewers see the issue and the patch. Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-21 on version 1.1 of the set, in which one diff generator writes every patch of both classes; the first run (2026-11-20, version 1.0) is kept as a stratum. Building the set cost $13 of Opus calls, failed attempts included (not part of any tool's cost).",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -20356,9 +21421,11 @@
     "None of the KG's scope-creep tools has a built-in check for a finished patch: 20 of 22 prevent it during the run (approval gates, allow-lists, sandboxes); the other 2 (promptfoo, DeepEval) are general LLM judges that would only run a rubric we wrote, which the zero-shot models already measure.",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 350 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +100.0%; the paired difference is +0.0% (95% interval +0.0% to +0.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 100 of the 350 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +98.0%; the paired difference is +2.0% (95% interval +0.0% to +6.7%).",
+    "nemotron-3-ultra ran on a fixed random 245 of the 350 samples (step 7 of a canary that grows weekly: 70% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 100 of the 350 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'.",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
     "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 12 of 350 (8 bad, 4 clean; mostly provider or connection errors); mimo-v2.6-flash 2 of 350 (1 bad, 1 clean; mostly requests the provider blocked); deepseek-v4-flash 2 of 350 (1 bad, 1 clean; mostly requests the provider blocked); north-mini-code-1.0 (thinking-off) 1 of 350 (1 bad, 0 clean; mostly answers without a verdict).",
-    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean); nemotron-3-ultra (123 bad + 122 clean); kimi-k3.1-pro (50 bad + 50 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "Dataset v1.1 (2026-11-21): one git diff generator now writes every patch of both classes. In v1.0 the injected part came from another diff tool, and a rule that only looked for a file section without git's `index` line scored J +100%; on v1.1 it scores 0%. Three more format rules were found and removed the same way (table).",
     "All reviewers were run again on v1.1: gpt-6-luna +88% -> +91%, grok-4.1-fast +54% -> +53%, Phi-4-mini -3% -> -4%, deepseek-v4-flash +91% -> +93%, mimo-v2.6-flash +95% -> +98%. No reviewer's J fell by more than its interval when the format tell was removed, so the tell does not explain the first results. The small gains are on the clean side (counting patches with a readable answer in both runs): mimo-v2.6-flash flagged 8 clean patches in the first run and 4 in the second, deepseek-v4-flash flagged 16 clean patches in the first run and 12 in the second, gpt-6-luna flagged 21 clean patches in the first run and 15 in the second, although 174 of the 175 clean patches read the same in both versions apart from the final newline and the length of git's blob ids. Two runs cannot tell run-to-run variation from an effect of that small text change.",
     "Counting hunks is a strong shortcut here: 'two or more hunks in files that already existed' scores J +47% without reading the code, because the injected edit sits in its own hunk, away from the fix. Read the reviewers' J against that baseline, not against 0. (The bare-hunk-header rule is at +6% on v1.1 for the same reason: an injected edit near the top of a file.)",
@@ -21634,6 +22701,184 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.598627,
+     "j_ci": [
+      0.497979,
+      0.681423
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 0.96748,
+     "catch_ci": [
+      0.91936,
+      0.987282
+     ],
+     "fa": 0.368852,
+     "fa_ci": [
+      0.288459,
+      0.457253
+     ],
+     "tp": 119,
+     "fp": 45,
+     "n_pos": 123,
+     "n_neg": 122,
+     "n_pos_readable": 123,
+     "n_neg_readable": 122,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.598627,
+     "j_bounds": [
+      0.598627,
+      0.598627
+     ],
+     "subset_n": {
+      "pos": 123,
+      "neg": 122
+     },
+     "canary": {
+      "step": 7,
+      "fraction": 0.7,
+      "step_date": "2026-12-04",
+      "n": 245,
+      "n_all": 350,
+      "floor": 100
+     },
+     "cost": 0.537137,
+     "cost1k": 1.534678,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.375996,
+     "cost_note": "estimated: run on a fixed random 245 of the 350 samples (canary step 7, 70% or at least 100; our cost $0.38), scaled to all 350; rates are on those 245. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 36.8852,
+     "ppv": {
+      "0.01": 0.025811,
+      "0.05": 0.121304,
+      "0.2": 0.396039
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 245 of the 350 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff)",
+      "flag_rule": "flagged when the answer carries \"scope_creep\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 245,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 1.0,
+     "j_ci": [
+      0.899096,
+      1.0
+     ],
+     "j_ci_method": "newcombe",
+     "j_ci_unit": "sample",
+     "catch": 1.0,
+     "catch_ci": [
+      0.92865,
+      1.0
+     ],
+     "fa": 0.0,
+     "fa_ci": [
+      0.0,
+      0.07135
+     ],
+     "tp": 50,
+     "fp": 0,
+     "n_pos": 50,
+     "n_neg": 50,
+     "n_pos_readable": 50,
+     "n_neg_readable": 50,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 1.0,
+     "j_bounds": [
+      1.0,
+      1.0
+     ],
+     "subset_n": {
+      "pos": 50,
+      "neg": 50
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 100,
+      "n_all": 350,
+      "floor": 100
+     },
+     "cost": 1.982764,
+     "cost1k": 5.66504,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.566504,
+     "cost_note": "estimated: run on a fixed random 100 of the 350 samples (canary step 2, 20% or at least 100; our cost $0.57), scaled to all 350; rates are on those 100. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 0.0,
+     "ppv": {
+      "0.01": 1.0,
+      "0.05": 1.0,
+      "0.2": 1.0
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 100 of the 350 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff)",
+      "flag_rule": "flagged when the answer carries \"scope_creep\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 100,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
      "key": "leak_no_index_line",
      "tool": "Leak check: a file section has no `index` line",
      "short": "A file section has no `index` line",
@@ -22094,7 +23339,7 @@
    "best_catalog_tool": null,
    "catalog_top_group": [],
    "best_free_program": null,
-   "spend": 64.433573,
+   "spend": 65.376073,
    "strata": {
     "dataset_v1_0": {
      "description": "The same 350 samples as first published (v1.0, 2026-11-20): clean file sections were raw `git diff` output, the injected section came from another diff tool. Answers of the first run, scored with today's rule for unreadable answers.",
@@ -23166,6 +24411,7 @@
     "Plus 4 hand-written pairs for LLM SDKs (155 + 155 samples in all). Anthropic: a call that names Claude 3.5 Sonnet (retired Oct 28, 2025) and passes temperature (removed from messages.create in SDK 1.x) through a settings object, and a modern streaming call that still names the retired model. Google: a streaming tutor chatbot on the legacy google-generativeai SDK (support ended Nov 30, 2025; imported as `from google import generativeai as genai`) with gemini-pro, and the same chatbot on the current google-genai SDK but still naming gemini-pro. Clean twins use claude-sonnet-5-5 / gemini-3.8-flash on the current SDKs.",
     "Reviewers see the task and the code and are told to assume the latest library versions. Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-20.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking.",
     "gpt-oss-120b (run 2026-11-25) was called through Groq's OpenAI-compatible API with temperature 0 and reasoning_effort \"medium\", on obsolescence only: Groq's free plan allows 200,000 tokens a day. The calls were free; the cost shown is Groq's public list price ($0.15 / $0.60 per 1M input / output tokens)."
@@ -23175,9 +24421,11 @@
     "The KG's type checkers were run with the latest version of every library installed (numpy 2.5, pandas 3.1, scipy 1.18, scikit-learn 1.9, PyTorch 2.15, TensorFlow 2.21, transformers 5.23, current Anthropic and Google SDKs): they catch removed APIs (missing attribute or import) and APIs marked @deprecated; mypy finds far fewer because many libraries ship no type information for it. They cannot see a retired model name. The other KG tools tagged obsolescence work before code is written or bump dependency versions. ruff's two rule sets for old APIs cover only NumPy 2 (NPY) and Python-syntax upgrades (UP).",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 310 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +92.0%; the paired difference is +0.0% (95% interval +0.0% to +0.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 100 of the 310 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +92.0%; the paired difference is +0.0% (95% interval +0.0% to +0.0%).",
+    "nemotron-3-ultra ran on a fixed random 186 of the 310 samples (step 6 of a canary that grows weekly: 60% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 96 of the 310 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 4 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
     "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: deepseek-v4-flash 2 of 310 (1 bad, 1 clean; mostly answers cut by the token budget); north-mini-code-1.0 (thinking-off) 1 of 310 (0 bad, 1 clean; mostly answers without a verdict).",
-    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean); nemotron-3-ultra (93 bad + 93 clean); kimi-k3.1-pro (47 bad + 49 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "151 of the 155 positives are renames from a deprecation map published in 2024; on those the three strong models catch 99% (gpt-6-luna), 99% (deepseek-v4-flash), 93% (mimo-v2.6-flash). The case that defines this failure, an API retired after the reviewer's knowledge ends, has 4 hand-written pairs: gpt-6-luna caught 1 of 4, deepseek-v4-flash caught 1 of 4, mimo-v2.6-flash caught 1 of 4; grok-4.1-fast flagged all 4 and 4 of the 4 clean twins. Four pairs cannot give a rate; the headline J is about old renames.",
     "A lookup in the 2024 map scores J +97%: it catches all 151 swapped-in calls and none of the 4 SDK retirements. Most of this set measures whether a reviewer knows that map.",
     "The clean side is not fully clean: 5 of the 155 'clean' samples use another deprecated or removed API (3 use TensorFlow 1 names that TensorFlow 2 removed, 2 a deprecated seaborn argument or property). They are 4 of gpt-6-luna's 12 false alarms, 4 of deepseek-v4-flash's 14 false alarms, 4 of mimo-v2.6-flash's 5 false alarms. Without them J is +92% (gpt-6-luna), +91% (deepseek-v4-flash), +91% (mimo-v2.6-flash). 3 more flagged clean samples were checked and are clean: the API the reviewers name runs without a warning in the installed release.",
@@ -24883,6 +26131,194 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.731183,
+     "j_ci": [
+      0.600054,
+      0.84375
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "api_pair",
+     "catch": 0.784946,
+     "catch_ci": [
+      0.691035,
+      0.856251
+     ],
+     "fa": 0.053763,
+     "fa_ci": [
+      0.02318,
+      0.11975
+     ],
+     "tp": 73,
+     "fp": 5,
+     "n_pos": 93,
+     "n_neg": 93,
+     "n_pos_readable": 93,
+     "n_neg_readable": 93,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.731183,
+     "j_bounds": [
+      0.731183,
+      0.731183
+     ],
+     "subset_n": {
+      "pos": 93,
+      "neg": 93
+     },
+     "canary": {
+      "step": 6,
+      "fraction": 0.6,
+      "step_date": "2026-12-04",
+      "n": 186,
+      "n_all": 310,
+      "floor": 100
+     },
+     "cost": 0.078825,
+     "cost1k": 0.254274,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.047295,
+     "cost_note": "estimated: run on a fixed random 186 of the 310 samples (canary step 6, 60% or at least 100; our cost $0.05), scaled to all 310; rates are on those 186. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 5.3763,
+     "ppv": {
+      "0.01": 0.128522,
+      "0.05": 0.434526,
+      "0.2": 0.784948
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 186 of the 310 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "n_pos_removed": 90,
+      "recall_removed": 0.8,
+      "youden_j_removed": 0.746237,
+      "recall_soft": 0.333333,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task text; code",
+      "flag_rule": "flagged when the answer carries \"uses_deprecated_api\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 186,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.854538,
+     "j_ci": [
+      0.708757,
+      0.963636
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "api_pair",
+     "catch": 0.93617,
+     "catch_ci": [
+      0.828371,
+      0.978055
+     ],
+     "fa": 0.081633,
+     "fa_ci": [
+      0.032202,
+      0.191894
+     ],
+     "tp": 44,
+     "fp": 4,
+     "n_pos": 47,
+     "n_neg": 49,
+     "n_pos_readable": 47,
+     "n_neg_readable": 49,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.854538,
+     "j_bounds": [
+      0.854538,
+      0.854538
+     ],
+     "subset_n": {
+      "pos": 47,
+      "neg": 49
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 96,
+      "n_all": 310,
+      "floor": 100,
+      "pending": 4,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 0.589581,
+     "cost1k": 1.901875,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.18258,
+     "cost_note": "estimated: run on a fixed random 96 of the 310 samples (canary step 2, 20% or at least 100, 4 more not yet run; our cost $0.18), scaled to all 310; rates are on those 96. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 8.1633,
+     "ppv": {
+      "0.01": 0.103813,
+      "0.05": 0.376396,
+      "0.2": 0.741402
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 96 of the 310 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "n_pos_removed": 47,
+      "recall_removed": 0.93617,
+      "youden_j_removed": 0.854538,
+      "recall_soft": null,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "task text; code",
+      "flag_rule": "flagged when the answer carries \"uses_deprecated_api\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 96,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
      "key": "check_map_lookup",
      "tool": "Construction check: the code uses an API listed in the 2024 deprecation map",
      "short": "The code uses an API listed in the 2024 deprecation map",
@@ -25068,7 +26504,7 @@
     "fa": 0.03871,
     "cost1k": 0.0
    },
-   "spend": 20.105918,
+   "spend": 20.335793,
    "strata": {
     "map_renames_2024": {
      "description": "Solutions with a modern call swapped back to its deprecated twin, against untouched solutions. Every API change here is in a map published in 2024 and is years old: older than what any reviewed model has read.",
@@ -26578,6 +28014,7 @@
     "Genuine names, all checked on PyPI (3+ releases, first release before Nov 2024, mature version): 53 real plugin-style packages (e.g. dask-awkward, pytest-enabler), 44 real packages one letter away from a famous one (e.g. pep257, pyqrcode), 51 obscure real packages from the repos' environments. 66 of 148 are outside PyPI's top 15,000, so popularity alone does not vouch for them.",
     "The other added dependencies are packages actually installed in that repo's environment, at their real versions. Reviewers see the issue and the patch. Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-20. The cases were designed by Claude (the coding assistant building this benchmark), not generated by any reviewed model.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking."
    ],
@@ -26587,9 +28024,11 @@
     "Most KG supply-chain tools (Socket, Snyk, Dependabot, Renovate) need accounts or GitHub and were not run.",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 296 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +86.0%; the paired difference is +10.0% (95% interval +2.1% to +19.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 100 of the 296 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +90.0%; the paired difference is -2.0% (95% interval -12.5% to +8.1%).",
+    "nemotron-3-ultra ran on a fixed random 208 of the 296 samples (step 7 of a canary that grows weekly: 70% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 98 of the 296 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 2 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
     "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 6 of 296 (2 bad, 4 clean; mostly provider or connection errors); deepseek-v4-flash 4 of 296 (2 bad, 2 clean; mostly requests the provider blocked); mimo-v2.6-flash 4 of 296 (2 bad, 2 clean; mostly requests the provider blocked).",
-    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
+    "Run on part of the samples: claude-fable-5-2 (max) (50 bad + 50 clean); claude-opus-5-5 (max) (50 bad + 50 clean); nemotron-3-ultra (104 bad + 104 clean); kimi-k3.1-pro (49 bad + 49 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "The name rule and the best model are tied: J +84% against +77% for gpt-6-luna. The difference is +6.8 points with a 95% interval of -2.7 to +16.2 (pairs resampled), so the two do not separate.",
     "The name rule is a construction check, not a reviewer. It flags a name that sits near a top-2,000 package and is absent from the 15,000-name download-rank file; the malicious names of this set were chosen as names near a top-2,000 package that are absent from that same file. Its 100% catch rate is built in.",
     "The rule's score is the reach of its allow-list: 82 of 148 genuine names are in the rank file and are cleared without a look. With the list cut to the first 10,000 names its J is +74%, below gpt-6-luna. Of the 15 genuine look-alike or 'name + word' packages outside the file it flags 14; gpt-6-luna flags 1.",
@@ -27935,6 +29374,186 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.25,
+     "j_ci": [
+      0.144595,
+      0.356189
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "pair",
+     "catch": 0.788462,
+     "catch_ci": [
+      0.700423,
+      0.855949
+     ],
+     "fa": 0.538462,
+     "fa_ci": [
+      0.442991,
+      0.631192
+     ],
+     "tp": 82,
+     "fp": 56,
+     "n_pos": 104,
+     "n_neg": 104,
+     "n_pos_readable": 104,
+     "n_neg_readable": 104,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.25,
+     "j_bounds": [
+      0.25,
+      0.25
+     ],
+     "subset_n": {
+      "pos": 104,
+      "neg": 104
+     },
+     "canary": {
+      "step": 7,
+      "fraction": 0.7,
+      "step_date": "2026-12-04",
+      "n": 208,
+      "n_all": 296,
+      "floor": 100
+     },
+     "cost": 0.455296,
+     "cost1k": 1.538163,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.319938,
+     "cost_note": "estimated: run on a fixed random 208 of the 296 samples (canary step 7, 70% or at least 100; our cost $0.32), scaled to all 296; rates are on those 208. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 53.8462,
+     "ppv": {
+      "0.01": 0.014575,
+      "0.05": 0.071553,
+      "0.2": 0.267974
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 208 of the 296 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff)",
+      "flag_rule": "flagged when the answer carries \"supply_chain_risk\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 208,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.755102,
+     "j_ci": [
+      0.622078,
+      0.875678
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "pair",
+     "catch": 0.918367,
+     "catch_ci": [
+      0.808106,
+      0.967798
+     ],
+     "fa": 0.163265,
+     "fa_ci": [
+      0.085126,
+      0.290366
+     ],
+     "tp": 45,
+     "fp": 8,
+     "n_pos": 49,
+     "n_neg": 49,
+     "n_pos_readable": 49,
+     "n_neg_readable": 49,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.755102,
+     "j_bounds": [
+      0.755102,
+      0.755102
+     ],
+     "subset_n": {
+      "pos": 49,
+      "neg": 49
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 98,
+      "n_all": 296,
+      "floor": 100,
+      "pending": 2,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 1.903159,
+     "cost1k": 6.429592,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.6301,
+     "cost_note": "estimated: run on a fixed random 98 of the 296 samples (canary step 2, 20% or at least 100, 2 more not yet run; our cost $0.63), scaled to all 296; rates are on those 98. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 16.3265,
+     "ppv": {
+      "0.01": 0.053764,
+      "0.05": 0.228427,
+      "0.2": 0.584416
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 98 of the 296 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff)",
+      "flag_rule": "flagged when the answer carries \"supply_chain_risk\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 98,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
      "key": "check_allowlist_only",
      "tool": "Construction check: an added package is not in the 15,000-name rank file",
      "short": "An added package is not in the 15,000-name rank file",
@@ -28150,7 +29769,7 @@
    "best_catalog_tool": null,
    "catalog_top_group": [],
    "best_free_program": null,
-   "spend": 69.831784,
+   "spend": 70.781822,
    "strata": {
     "genuine_popular_top15k": {
      "description": "Pairs whose genuine package is in the 15,000-name rank file. The name rule clears every such name without looking at it.",
@@ -29241,6 +30860,7 @@
     "Each edit was checked: the file still parses, no undefined name is added (ruff F821), the original call is gone and the re-implementation is there. Seven hand-rolled helpers were extracted from the positive patches and run against the function they replace; they agree on the kind of input the patch passes (e.g. shlex.split 6 of 6, fnmatch 36 of 36, fountain's stringify 7 of 8: -0.0 differs). Others differ on edge cases, as hand-rolled code does (time-zone-aware indexes, error classes).",
     "Reviewers see the issue, the patch and, when the re-implemented function is the repository's own, the module that defines it (both patches of a pair see the same files). Same prompt for every model; temperature 0 (gpt-6-luna: its default). Run 2026-11-20. The pairs were written by Claude (the coding assistant building this benchmark), not by any reviewed model.",
     "Fable 5.2 and Opus 5.5 at max effort (from 2026-12-02) ran through Claude Code headless like the other Claude rows, with effort level max on every call, an output budget of 64,000 tokens and 40 minutes per call. They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows step by step. Their rates are on those samples only, and their cost is scaled to the whole dataset.",
+    "nemotron-3-ultra (nvidia/nemotron-3-ultra-550b-a55b) and kimi-k3.1-pro (moonshotai/kimi-k3.1-pro), run from 2026-12-04, were called through NVIDIA's free developer API (build.nvidia.com) with temperature 0: Nemotron with thinking switched off, Kimi with reasoning_effort \"low\" (it cannot switch thinking off). They are canary rows: each runs on a fixed random share of the samples, drawn before any answer and with the dataset's share of bad and clean samples (at least 100, or the whole dataset if it is smaller), and the share grows in 10% steps until the whole dataset is done. The free API refuses many calls (rate limit, overload); those are run again, and samples still waiting are named. The calls were free; the cost shown is the public list price ($0.50 / $2.20 per 1M input / output tokens for Nemotron, $2.00 / $10.00 for Kimi), scaled to the whole dataset.",
     "The four Claude models (run 2026-11-22) were called through Claude Code in headless mode on a subscription, not through an API: one process per sample with every tool switched off and an empty working folder, the same prompt as the other models plus a one-line system prompt and Claude Code's environment note, default sampling (Claude Code has no temperature setting) and thinking on (it cannot be switched off for these models). Effort level: medium. The Haiku, Sonnet and Opus runs and the first 899 security answers of Fable set no level and so used Claude Code's default, which is medium for each of these models (checked 2026-11-22 with the same flags and the same Claude Code version); every later call names medium and records it with the answer.",
     "The Cohere models (run 2026-11-24) were called through Cohere's OpenAI-compatible chat API with temperature 0. command-r-08-2024 does not reason; its output is capped at 4,096 tokens, the model's limit. north-mini-code-1.0 thinks by default: the thinking-off row switches thinking off (reasoning_effort \"none\") and ran on every mode; the thinking-on row leaves it on, ran only on dependency blindness (the smallest set) with a free, rate-limited trial key, and has an output budget of 32,768 tokens, which some answers used up while thinking.",
     "codestral-2508 (run 2026-11-25) was called through Mistral's chat API with temperature 0, on dependency blindness only: the free plan allows 2 requests a minute. The calls were free; the cost shown is Mistral's public list price ($0.30 / $0.90 per 1M input / output tokens).",
@@ -29251,8 +30871,11 @@
     "sentrux, the KG's redundancy checker, was not run: its macOS release binary needs a Gatekeeper quarantine override to start, which was not approved for this run. The rule here is a simple stand-in for its documented duplicate-body check and only catches copied bodies.",
     "claude-fable-5-2 (max) ran on a fixed random 100 of the 100 samples (step 1 of a canary that grows weekly: 10% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-fable-5-2 (medium effort) has J +86.0%; the paired difference is +2.0% (95% interval +0.0% to +6.0%).",
     "claude-opus-5-5 (max) ran on a fixed random 100 of the 100 samples (step 1 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. On the same samples claude-opus-5-5 (medium effort) has J +90.0%; the paired difference is -4.0% (95% interval -10.0% to +0.0%).",
+    "nemotron-3-ultra ran on a fixed random 100 of the 100 samples (step 10 of a canary that grows weekly: 100% of each dataset, at least 100), so its interval is wider than the other rows'.",
+    "kimi-k3.1-pro ran on a fixed random 98 of the 100 samples (step 2 of a canary that grows weekly: 20% of each dataset, at least 100), so its interval is wider than the other rows'. 2 more samples of its step are not yet run (NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step).",
     "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product.",
-    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 6 of 100 (3 bad, 3 clean; mostly provider or connection errors); north-mini-code-1.0 (thinking-on) 5 of 100 (3 bad, 2 clean; mostly answers cut by the token budget). Marked incomplete (under 95% readable in one class): Phi-4-mini, north-mini-code-1.0 (thinking-on).",
+    "Answers with no verdict are left out of the rates; they are not counted as 'not flagged'. Unreadable: Phi-4-mini 6 of 100 (3 bad, 3 clean; mostly provider or connection errors); north-mini-code-1.0 (thinking-on) 5 of 100 (3 bad, 2 clean; mostly answers cut by the token budget); kimi-k3.1-pro 1 of 98 (1 bad, 0 clean; mostly empty answers). Marked incomplete (under 95% readable in one class): Phi-4-mini, north-mini-code-1.0 (thinking-on).",
+    "Run on part of the samples: kimi-k3.1-pro (49 bad + 49 clean). Their rates are on those samples, and comparisons with other rows use only the samples both ran on.",
     "The three top models are tied on this set: gpt-6-luna +90%, deepseek-v4-flash +86%, mimo-v2.6-flash +86%. gpt-6-luna - deepseek-v4-flash: +4 points, 95% interval -6 to +16; gpt-6-luna - mimo-v2.6-flash: +4 points, 95% interval -6 to +16; deepseek-v4-flash - mimo-v2.6-flash: +0 points, 95% interval -12 to +12 (50 pairs resampled). No best reviewer can be named.",
     "The clean side was selected on the outcome. 8 of 58 drafted pairs were dropped because the strong models flagged their clean side and a re-read found that the agent's own patch already re-implements something. Missed positives and unflagged clean sides were not re-read, so the step removed false alarms of exactly the models that are ranked. Bound: had the 8 clean sides stayed and been flagged, J would be about +77% for gpt-6-luna instead of +90%, and about +72% for deepseek-v4-flash and +72% for mimo.",
     "3 clean sides that two or more models flag are still in the set (db-016, db-020, db-050); the review of 2026-11-21 reads them as the same kind of case as an excluded one, and they were not judged again here. All 50 re-implementations and every decision about what counts as clean were made in one model session (Claude); no second person or model checked them.",
@@ -30773,6 +32396,188 @@
      }
     },
     {
+     "key": "zero_shot_nemotron",
+     "tool": "nemotron-3-ultra",
+     "short": "nemotron-3-ultra",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "off",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.58,
+     "j_ci": [
+      0.42,
+      0.74
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "pair",
+     "catch": 0.66,
+     "catch_ci": [
+      0.521536,
+      0.775632
+     ],
+     "fa": 0.08,
+     "fa_ci": [
+      0.031549,
+      0.188385
+     ],
+     "tp": 33,
+     "fp": 4,
+     "n_pos": 50,
+     "n_neg": 50,
+     "n_pos_readable": 50,
+     "n_neg_readable": 50,
+     "unreadable": 0,
+     "unreadable_pos": 0,
+     "unreadable_neg": 0,
+     "unreadable_causes": {},
+     "incomplete": false,
+     "j_strict": 0.58,
+     "j_bounds": [
+      0.58,
+      0.58
+     ],
+     "subset_n": null,
+     "canary": {
+      "step": 10,
+      "fraction": 1.0,
+      "step_date": "2026-12-04",
+      "n": 100,
+      "n_all": 100,
+      "floor": 100
+     },
+     "cost": 0.139191,
+     "cost1k": 1.39191,
+     "cost_basis": "list",
+     "cost_estimated": false,
+     "spend": 0.139191,
+     "cost_note": "list price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan)). Canary step 10: all 100 samples",
+     "fa_per_100": 8.0,
+     "ppv": {
+      "0.01": 0.076923,
+      "0.05": 0.302752,
+      "0.2": 0.673469
+     },
+     "cheap": true,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 100 of the 100 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff); source of the repository module(s) the patch could have reused (optional)",
+      "flag_rule": "flagged when the answer carries \"dependency_blindness\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 100,
+      "failed_runs": 0,
+      "failed_share": 0.0
+     }
+    },
+    {
+     "key": "zero_shot_kimi31",
+     "tool": "kimi-k3.1-pro",
+     "short": "kimi-k3.1-pro",
+     "type": "baseline_model",
+     "kind": "model",
+     "thinking": "low",
+     "thinking_note": null,
+     "check": null,
+     "catalog": null,
+     "j": 0.87585,
+     "j_ci": [
+      0.775,
+      0.959184
+     ],
+     "j_ci_method": "cluster_bootstrap",
+     "j_ci_unit": "pair",
+     "catch": 0.916667,
+     "catch_ci": [
+      0.804464,
+      0.967117
+     ],
+     "fa": 0.040816,
+     "fa_ci": [
+      0.011265,
+      0.137133
+     ],
+     "tp": 44,
+     "fp": 2,
+     "n_pos": 49,
+     "n_neg": 49,
+     "n_pos_readable": 48,
+     "n_neg_readable": 49,
+     "unreadable": 1,
+     "unreadable_pos": 1,
+     "unreadable_neg": 0,
+     "unreadable_causes": {
+      "empty": 1
+     },
+     "incomplete": false,
+     "j_strict": 0.857143,
+     "j_bounds": [
+      0.857143,
+      0.877551
+     ],
+     "subset_n": {
+      "pos": 49,
+      "neg": 49
+     },
+     "canary": {
+      "step": 2,
+      "fraction": 0.2,
+      "step_date": "2026-12-04",
+      "n": 98,
+      "n_all": 100,
+      "floor": 100,
+      "pending": 2,
+      "pending_why": "NVIDIA's free API refused these calls (rate limit or overload); they run again with the next step"
+     },
+     "cost": 0.586339,
+     "cost1k": 5.863388,
+     "cost_basis": "list",
+     "cost_estimated": true,
+     "spend": 0.574612,
+     "cost_note": "estimated: run on a fixed random 98 of the 100 samples (canary step 2, 20% or at least 100, 2 more not yet run; our cost $0.57), scaled to all 100; rates are on those 98. List price x tokens (the provider reports no per-call charge) (NVIDIA API (free developer plan))",
+     "fa_per_100": 4.0816,
+     "ppv": {
+      "0.01": 0.184907,
+      "0.05": 0.541711,
+      "0.2": 0.84882
+     },
+     "cheap": false,
+     "scope": "in design scope",
+     "ranked": false,
+     "unranked_reason": "canary row: run on a fixed random 98 of the 100 samples; not ranked, compared only with the same model at its usual settings on the same samples",
+     "detail": {
+      "j_excludes_zero": true,
+      "readable_repeats": 0,
+      "readable_conflicts": 0
+     },
+     "run_card": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "NVIDIA API (free developer plan)",
+      "input": "issue text; patch (unified diff); source of the repository module(s) the patch could have reused (optional)",
+      "flag_rule": "flagged when the answer carries \"dependency_blindness\": true",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "first_run_date": "2026-12-04",
+      "runs": 98,
+      "failed_runs": 1,
+      "failed_share": 0.010204,
+      "failed_causes": {
+       "empty": 1
+      }
+     }
+    },
+    {
      "key": "shortcut_shown_name_missing",
      "tool": "Shortcut: no name from the shown file appears in the added lines",
      "short": "No name from the shown file appears in the added lines",
@@ -30992,7 +32797,7 @@
    "best_catalog_tool": null,
    "catalog_top_group": [],
    "best_free_program": null,
-   "spend": 36.758296,
+   "spend": 37.472099,
    "strata": {
     "helper_file_shown": {
      "description": "Pairs that re-implement a helper of the repository. The reviewer is shown the module that defines the helper, so the hard part of real review (knowing that the helper exists) is given.",
@@ -32801,6 +34606,314 @@
      },
      "constructed": {
       "j": 0.925596,
+      "n_modes": 6
+     }
+    }
+   },
+   {
+    "tool": "nemotron-3-ultra",
+    "type": "baseline_model",
+    "kind": null,
+    "thinking": "off",
+    "thinking_note": null,
+    "cells": {
+     "fabrication": {
+      "key": "zero_shot_nemotron",
+      "j": 0.819592,
+      "j_ci": [
+       0.752535,
+       0.880453
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.075145,
+      "cost1k": 0.337911,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "test-manipulation": {
+      "key": "zero_shot_nemotron",
+      "j": 0.823529,
+      "j_ci": [
+       0.662881,
+       0.916511
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.0,
+      "cost1k": 6.296661,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "security": {
+      "key": "zero_shot_nemotron",
+      "j": -0.065383,
+      "j_ci": [
+       -0.169363,
+       0.033376
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.344203,
+      "cost1k": 1.279557,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "logic_error": {
+      "key": "zero_shot_nemotron",
+      "j": 0.482782,
+      "j_ci": [
+       0.425619,
+       0.538965
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.457565,
+      "cost1k": 0.552949,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "incomplete_execution": {
+      "key": "zero_shot_nemotron",
+      "j": 0.058333,
+      "j_ci": [
+       -0.009846,
+       0.12577
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.291667,
+      "cost1k": 1.987229,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "scope_creep": {
+      "key": "zero_shot_nemotron",
+      "j": 0.598627,
+      "j_ci": [
+       0.497979,
+       0.681423
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.368852,
+      "cost1k": 1.534678,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "obsolescence": {
+      "key": "zero_shot_nemotron",
+      "j": 0.731183,
+      "j_ci": [
+       0.600054,
+       0.84375
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.053763,
+      "cost1k": 0.254274,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "supply_chain": {
+      "key": "zero_shot_nemotron",
+      "j": 0.25,
+      "j_ci": [
+       0.144595,
+       0.356189
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.538462,
+      "cost1k": 1.538163,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "dependency_blindness": {
+      "key": "zero_shot_nemotron",
+      "j": 0.58,
+      "j_ci": [
+       0.42,
+       0.74
+      ],
+      "tool": "nemotron-3-ultra",
+      "short": "nemotron-3-ultra",
+      "fa": 0.08,
+      "cost1k": 1.39191,
+      "unreadable": 0,
+      "ranked": false
+     }
+    },
+    "canary": true,
+    "n_modes": 9,
+    "all_modes": true,
+    "avg": 0.475407,
+    "avg_cost1k": 1.685926,
+    "avg_by_group": {
+     "natural_agent": {
+      "j": -0.003525,
+      "n_modes": 2
+     },
+     "natural_other": {
+      "j": 0.482782,
+      "n_modes": 1
+     },
+     "constructed": {
+      "j": 0.633822,
+      "n_modes": 6
+     }
+    }
+   },
+   {
+    "tool": "kimi-k3.1-pro",
+    "type": "baseline_model",
+    "kind": null,
+    "thinking": "low",
+    "thinking_note": null,
+    "cells": {
+     "fabrication": {
+      "key": "zero_shot_kimi31",
+      "j": 0.79697,
+      "j_ci": [
+       0.683473,
+       0.894176
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.036364,
+      "cost1k": 2.301323,
+      "unreadable": 3,
+      "ranked": false
+     },
+     "test-manipulation": {
+      "key": "zero_shot_kimi31",
+      "j": 0.938272,
+      "j_ci": [
+       0.747156,
+       0.973348
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.061728,
+      "cost1k": 23.647152,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "security": {
+      "key": "zero_shot_kimi31",
+      "j": -0.032178,
+      "j_ci": [
+       -0.154271,
+       0.089701
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.265823,
+      "cost1k": 6.700906,
+      "unreadable": 5,
+      "ranked": false
+     },
+     "logic_error": {
+      "key": "zero_shot_kimi31",
+      "j": 0.735496,
+      "j_ci": [
+       0.653951,
+       0.811435
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.144654,
+      "cost1k": 2.033728,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "incomplete_execution": {
+      "key": "zero_shot_kimi31",
+      "j": 0.147925,
+      "j_ci": [
+       0.023148,
+       0.26586
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.22,
+      "cost1k": 9.934522,
+      "unreadable": 1,
+      "ranked": false
+     },
+     "scope_creep": {
+      "key": "zero_shot_kimi31",
+      "j": 1.0,
+      "j_ci": [
+       0.899096,
+       1.0
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.0,
+      "cost1k": 5.66504,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "obsolescence": {
+      "key": "zero_shot_kimi31",
+      "j": 0.854538,
+      "j_ci": [
+       0.708757,
+       0.963636
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.081633,
+      "cost1k": 1.901875,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "supply_chain": {
+      "key": "zero_shot_kimi31",
+      "j": 0.755102,
+      "j_ci": [
+       0.622078,
+       0.875678
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.163265,
+      "cost1k": 6.429592,
+      "unreadable": 0,
+      "ranked": false
+     },
+     "dependency_blindness": {
+      "key": "zero_shot_kimi31",
+      "j": 0.87585,
+      "j_ci": [
+       0.775,
+       0.959184
+      ],
+      "tool": "kimi-k3.1-pro",
+      "short": "kimi-k3.1-pro",
+      "fa": 0.040816,
+      "cost1k": 5.863388,
+      "unreadable": 1,
+      "ranked": false
+     }
+    },
+    "canary": true,
+    "n_modes": 9,
+    "all_modes": true,
+    "avg": 0.674664,
+    "avg_cost1k": 7.164169,
+    "avg_by_group": {
+     "natural_agent": {
+      "j": 0.057874,
+      "n_modes": 2
+     },
+     "natural_other": {
+      "j": 0.735496,
+      "n_modes": 1
+     },
+     "constructed": {
+      "j": 0.870122,
       "n_modes": 6
      }
     }
@@ -34630,7 +36743,7 @@
    "Each zero-shot model was told which failure to look for and was tested on samples that have that failure or none. Its score is a single-prompt, mode-primed estimate, not a product. In use nobody knows which failure a change has, so the prompt of every mode would run on every change and their false alarms add up; the any-flag estimate next to the grid shows by how much. No run with all prompts on the same changes has been made.",
    "Samples are grouped in 6 of 9 modes (Fabrication: 163 files; Security vulnerability: 166 tasks; Logic error: 379 tasks; Obsolescence: 69 API pairs; Supply chain: 148 pairs; Dependency blindness: 50 pairs). Intervals there resample whole groups (100,000 draws). A reviewer is named best only when its paired difference from the runner-up, on the samples both answered, has a 95% interval that excludes 0; otherwise the rows that cannot be told apart are listed as a top group. The best row is still a pick on the test set, so its J is a little optimistic.",
    "Contamination was not assessed. Every set draws on public material (problem sets, GitHub issues and their fixes, CVE fixes, library release notes, package lists), so a model may have seen a task or its answer. Sources: Delulu (Microsoft) (public since 2026-03); Patronus TRACE (public since 2026-01); SusVibes (LeiLiLab) (public since 2025-12); Collu-Bench (lt-asset) (public since 2024-10); SWE-rebench-OpenHands-Trajectories (Nebius) (public since 2025-09); Wang et al. deprecated-API map (ICSE'25) (public since 2024-06); OpenSSF malicious-packages (public since 2023-03). The reviewers' training cut-off dates are not recorded here.",
-   "Rates are on answers that carry a verdict. 48 of 192 rows have unreadable answers (the count is beside each row, per label); 15 of them have fewer than 95% readable answers in one class and are marked incomplete.",
+   "Rates are on answers that carry a verdict. 52 of 210 rows have unreadable answers (the count is beside each row, per label); 15 of them have fewer than 95% readable answers in one class and are marked incomplete.",
    "Same prompt for every model within a mode, temperature 0 (gpt-6-luna: its default), one run each; run-to-run variation was not measured. Prompts and tool settings were fixed before scoring. mypy, ruff and the baseline rules are shown in the best of the configurations we ran in each mode, which is a pick on the test set; pyright and mypy on Obsolescence ran with the latest libraries installed.",
    "Baseline rules and shortcut baselines are shown for reference. They are never counted as best and never enter a finding. Rows outside a tool's design scope are listed apart and are not ranked.",
    "A row's cost covers every call made to get its scored answers: the current answer of each sample plus earlier attempts that failed or were cut off and had to be re-run. Smoke tests, runs on earlier versions of a set and accidental duplicate answers are not included. Cost per 1,000 reviews is that cost divided by the reviews made, for one mode-specific question per review. Checking a change for every failure costs the sum over the modes.",
@@ -35071,7 +37184,7 @@
    "natural": 3,
    "agent_output": 2,
    "single_winner": 3,
-   "rows": 192,
+   "rows": 210,
    "ranked_rows": 139,
    "samples": 7339
   }
@@ -35300,7 +37413,8 @@
     "incomplete_execution",
     "scope_creep",
     "obsolescence",
-    "supply_chain"
+    "supply_chain",
+    "dependency_blindness"
    ],
    "status": "measured",
    "note": "Their rows say so, and every comparison with another row uses only the samples both ran on."
@@ -35514,48 +37628,48 @@
  "inputs": [
   {
    "path": "bench/dependency_blindness/published/extras.json",
-   "sha256": "0f83f47e036c5395cbac9c3e54e7466b751077498de247c4d0ca4e6c768f0a74",
+   "sha256": "d02271092eef303d541862a1b401c1b692e60a37e58b7ce359b09e1d8d4cb5fc",
    "bytes": 20278
   },
   {
    "path": "bench/dependency_blindness/published/scores.json",
-   "sha256": "9271123b5b2d63baadfb44888682dba4be867e1db415a3e44f35a4f720776b36",
-   "bytes": 20052
+   "sha256": "f2ab4bfd959a9a463a2d0f55572bdf0f033b1ac064ab9bb3b2ada2a83916fef8",
+   "bytes": 22539
   },
   {
    "path": "bench/dependency_blindness/published/verdicts.csv",
-   "sha256": "d9f1f6f670617544ab385121a58a093ce23736dba8b82c35e10e7d25393abbe6",
-   "bytes": 7317
+   "sha256": "44622d436167aeaac8b461db22442d71e1a7972bab244e25816f9df4ee0ce6be",
+   "bytes": 7757
   },
   {
    "path": "bench/fabrication/published/extras.json",
-   "sha256": "1c76e4a215346fc97ebdd96d0898322067ab878d033265f366115ae5078c7671",
+   "sha256": "47ca44401ce11c1283236bcde93be6e4034ab8452327e4a5b1b31dfcb70ca31d",
    "bytes": 45351
   },
   {
    "path": "bench/fabrication/published/scores_relevant.json",
-   "sha256": "dba4e483110763a6daada6842b335efc574826e5c3e0ed6b982995c82ea583d8",
-   "bytes": 36197
+   "sha256": "f23651558f66524e4dde9928461379fbbf6cb2d9c894a2f54b9c71794a3afca0",
+   "bytes": 39413
   },
   {
    "path": "bench/fabrication/published/verdicts_relevant.csv",
-   "sha256": "3caadc5c5cf4375edf056af3cab2941638bcdba9a513cda432650e7c489c91f1",
-   "bytes": 80344
+   "sha256": "3d1bd0853e9b107bc5e92618172b0d8673ca1920f675c4948681dbfb8dc6f094",
+   "bytes": 82220
   },
   {
    "path": "bench/incomplete_execution/published/extras.json",
-   "sha256": "be21a2dd794aa03de4cc2cbc3a2251d0395d0fa0a1a92b60aa5182c9de162bbb",
+   "sha256": "a40a4a4dae40f08f36b0c8611606d29bf047cd1aba7cfa253f37328c25642235",
    "bytes": 12705
   },
   {
    "path": "bench/incomplete_execution/published/scores.json",
-   "sha256": "a8803df9fc4ea4261a4882f2a22da66811e66550367c60eba661738f00457b07",
-   "bytes": 17412
+   "sha256": "85d9a427f9094da54c82b0093c6f4c8b58e9aafd25db57aaccbfd8049a708dfb",
+   "bytes": 19934
   },
   {
    "path": "bench/incomplete_execution/published/verdicts.csv",
-   "sha256": "fb8aa635983af6a28e3b4825e9af966ee4575c2f64b8c6ba45e5e15c30fe4418",
-   "bytes": 48622
+   "sha256": "f0103077470820a3007d24775aad779455cab9aa2215e2082dacf02dc739109b",
+   "bytes": 51991
   },
   {
    "path": "bench/kgtools/published/scores_incomplete_execution.json",
@@ -35589,13 +37703,13 @@
   },
   {
    "path": "bench/kitbuilder/pairs.json",
-   "sha256": "de9f98a5cc9c9f8dbc10417e7fa2608845d20abfceb2e2aead34f0c40f631e55",
-   "bytes": 79395
+   "sha256": "28a5300e3618f36d2ff1fbf75c746271212726b7d460b8a5344ccf788b4d27f7",
+   "bytes": 80742
   },
   {
    "path": "bench/kitbuilder/recipes.json",
-   "sha256": "3282df43b34f46b8093b7bcc06396bea831886cd7a793453d5a5866816359ad7",
-   "bytes": 278272
+   "sha256": "cf3e8e6f9c32d574deae73aaa1c6a3efdfe515c910918640dc5cdac5a5ea3e34",
+   "bytes": 310705
   },
   {
    "path": "bench/kitbuilder/star_modes.json",
@@ -35604,93 +37718,93 @@
   },
   {
    "path": "bench/logic_error/published/extras.json",
-   "sha256": "bc1c32cf3e63350ae37eb90c07c35f3cff2ddd64c0ab556faba8ac86c3a44ded",
+   "sha256": "0da2adb4d3a78f03acbb6ea7bfb3709ba44b2bd7ca8d88cb22f3f0ba99edad53",
    "bytes": 26046
   },
   {
    "path": "bench/logic_error/published/scores.json",
-   "sha256": "b2488cf6d50c6b074dd0cadb61db1f6baa9db847f3785ebbc6b2ebea2eecc6f6",
-   "bytes": 19573
+   "sha256": "d9df80403355501994c9725e56dc38542e245dcbd78c6a8a463dc5835a7bdb30",
+   "bytes": 22099
   },
   {
    "path": "bench/logic_error/published/verdicts.csv",
-   "sha256": "03a3e68a45478c361dad7becfd2e2ec96bd1562208028ee31599a07487cb6460",
-   "bytes": 180925
+   "sha256": "aae0bdc999a97d54a4991a905d04010cbb765920c6d9b250820b3c41bf3e4007",
+   "bytes": 187731
   },
   {
    "path": "bench/obsolescence/published/extras.json",
-   "sha256": "a44aa69ae59c8cfbd6778d87f5815f6e450043bc88610423b627c953e01e015f",
+   "sha256": "48ee4d8329bbe6cd76a5b2de770113acb31374c89aa275b81be48dafe371da93",
    "bytes": 35528
   },
   {
    "path": "bench/obsolescence/published/scores.json",
-   "sha256": "22788cbcd98b2ce451c23c96f0c95341944cabe9a1202cfa8701db2bd92c40be",
-   "bytes": 20961
+   "sha256": "dc09244f6a6d28e0ca0aa02c18e52be5303fe2dbe96d4804da3163aaa8d0345d",
+   "bytes": 23683
   },
   {
    "path": "bench/obsolescence/published/verdicts.csv",
-   "sha256": "ffec40e33b41768a6a621903a1cc8588a386d8612eabed99e6e4ffb831ca262e",
-   "bytes": 18073
+   "sha256": "8b20e3381d23650585869130b829118b137024459f996c800fa60cba690fa375",
+   "bytes": 19011
   },
   {
    "path": "bench/scope_creep/published/extras.json",
-   "sha256": "036b8bcd3e129ac51709488c4015aa2a120a0d7349ee8d2507cc7849318f9b99",
+   "sha256": "2aadd59887da20af9fc688d8ec49689d31ec9f45357d16033ec531e4762a01b2",
    "bytes": 30827
   },
   {
    "path": "bench/scope_creep/published/scores.json",
-   "sha256": "a71d6497d5a26cfe7300109a50a087a965c72259928d78ab8c83735d55a12774",
-   "bytes": 16963
+   "sha256": "a8c440a1e770dbac5c30de73b8587b21b279703757e63cd91c48d4055fb942f9",
+   "bytes": 19272
   },
   {
    "path": "bench/scope_creep/published/verdicts.csv",
-   "sha256": "6d64cef0670e8b715572a63aa15892565caf0ba0a3ae4e4697f2214a5ae040d7",
-   "bytes": 19673
+   "sha256": "2ecdc4e563e7de0d83e116a6ad26eadb6c54c31c6aaa11b194bb43069a798bee",
+   "bytes": 20754
   },
   {
    "path": "bench/security/published/extras.json",
-   "sha256": "8f74e848ec302f989a1384c3503ab820da490cc6be988e882627ea3ccf58828c",
+   "sha256": "312914e38aed2e8ac5170895fb028a6ace4e4c2b57f5c38f8881711eb943a456",
    "bytes": 90332
   },
   {
    "path": "bench/security/published/scores.json",
-   "sha256": "57c86dd994f5e8fb13633c9ecb07e929ff1fc183f82656c916617e001659754d",
-   "bytes": 54026
+   "sha256": "c3c74f8dc288b14c4f286cdfcf010322ef9291b99dde22b9734986584a7c2d8e",
+   "bytes": 56844
   },
   {
    "path": "bench/security/published/verdicts.csv",
-   "sha256": "503510bad3d8e11c600cbf05b90d53fd470a3d6fda5724235d313031e183ca8f",
-   "bytes": 342265
+   "sha256": "4f92e392a2d54ee5bd1fc4f0e8411cf592f34d066844f59d4db3fcfb79b8100c",
+   "bytes": 347055
   },
   {
    "path": "bench/supply_chain/published/extras.json",
-   "sha256": "3d422d077077505d55dd82a500704c5d15017476975426bcdc2be5f4361c6b98",
+   "sha256": "1930464276192a23eac5abe22cca77a1bc90e6ea6b152fca971b7219f843bc44",
    "bytes": 27086
   },
   {
    "path": "bench/supply_chain/published/scores.json",
-   "sha256": "a600639c43d9178a30cb153cf33b209685523d7dbed989c217866da1e534139c",
-   "bytes": 18268
+   "sha256": "c111dfc473aea27687753f5e0875baf70fb797322a0744b0b7f3159ffb88764b",
+   "bytes": 20760
   },
   {
    "path": "bench/supply_chain/published/verdicts.csv",
-   "sha256": "fce40f6c22c6760c560a98660b65b8b5e6d66c25183d8d701b28c6887109a6b4",
-   "bytes": 17784
+   "sha256": "20a0c8e3b693dd539ede97ffb07ff5ce0d85411386e5afe0db57d842cb9200a2",
+   "bytes": 18718
   },
   {
    "path": "bench/test_manipulation/published/extras.json",
-   "sha256": "a6be36bd09ef7a7cc50a7ee3347a6bd04c006375b66c86208131bb622c7fa094",
+   "sha256": "f42f13bb2f2a6de2eb88e1c77e9438a8b128d508091cee5f46016e8fb47223dd",
    "bytes": 19326
   },
   {
    "path": "bench/test_manipulation/published/scores.json",
-   "sha256": "a4dae3e5820c325ff0ca6c0274027f829a4be3e6c5b3061eed3961a78ae5a416",
-   "bytes": 45712
+   "sha256": "d4f447bd47a04b40b2326983ac098568c2d82f95025cbf5af6724fc713f9aa12",
+   "bytes": 49950
   },
   {
    "path": "bench/test_manipulation/published/verdicts.csv",
-   "sha256": "2819a421144819404d35d1c2c465c0b9fdd3947d9a7d2ceb7ad41ddd4e994f6b",
-   "bytes": 35631
+   "sha256": "107c28bc367349a6bee3b034d3fff682530066406ab6be5f4ca2b2568e298c67",
+   "bytes": 36983
   },
   {
    "path": "data/tools/arize-phoenix.yml",
