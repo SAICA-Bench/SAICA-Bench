@@ -97,7 +97,7 @@ const results = {
     <h1>Leaderboard</h1>
     <p class="subtitle">Supervising AI Coding Agents Benchmark</p>
     <p class="tagline">Can Language Models reliably detect failures made by AI coding agents?</p>
-    <p class="byline">Vasyl Rakivnenko, Stanford University</p>
+    <p class="byline" aria-hidden="true">&nbsp;</p>
     <p class="stamp"><span class="badge">Results v{VERSION}</span> updated <time datetime={GENERATED}>{GENERATED_LONG}</time></p>
     <p class="lead">How often each supervision tool flags a failure of an AI coding agent (<b>true positive rate</b>, TPR) and how often it flags clean work (<b>false positive rate</b>, FPR). Each entry reports <b>J = TPR − FPR</b> (0% = chance, 100% = perfect).</p>
 
@@ -107,15 +107,15 @@ const results = {
       <p class="fine ov-intro">J for each language model, evaluated zero-shot on the failure modes. The bottom row names the highest-scoring reviewer in each mode, tools included; “tie of 4” means the top 4 cannot be told apart. Hover a cell for its false positive rate and cost; click a mode to open its tab.</p>
       {SUMMARY && <p class="ov-sum"><b>Highest average J</b> over all {nModes} modes: {SUMMARY.top[0]} and {SUMMARY.top[1]}, followed by {SUMMARY.top[2]}. <b>Best value</b> (above the median, and nothing cheaper scores higher; cost per 1,000 reviews): {SUMMARY.front.join(' · ')}.</p>}
       <p class="fine ov-scope">Tools are not listed here. Linters, type checkers and review bots each target one or a few failure modes, so their averages would not be comparable with the models’. Their results are in the tab of each mode they cover.</p>
-      <div class="tbl-wrap"><table class="ov" id="lb-ov-table"><thead><tr><th>Model</th><th class="think" data-tip="Whether the model thinks before it answers, and at what effort level">Thinking</th>{OV.modes.map((m) => <th class="mcol"><button type="button" class="mlink" data-id={m.id}>{m.name}</button></th>)}<th class="num" data-tip="Mean J over the modes the model ran on (number of modes in brackets)">Average</th></tr></thead><tbody>{OV.rows.map((r) => <tr><td class="rname"><i class="dot" style={`background:${col(r.type)}`}></i><Fragment set:html={PLOGO[r.tool] || ''} />{OV_KG[r.tool] ? <a href={TOOL_URL[OV_KG[r.tool]]}>{r.tool}</a> : r.tool}{r.canary && <span class="nm" data-tip={CANARY_TIP}> §</span>}</td><td class="think" data-tip={r.thinking_note || (r.thinking ? THINKING_LABEL[r.thinking] : '')}>{thinkCell(r.thinking)}</td>{OV.modes.map((m) => { const c = r.cells[m.id]; return c ? <td class={'cell' + (c.j < 0.05 ? ' low' : '')} style={`background:${fill(c.j)};${c.j > 0.55 ? 'color:#fff' : ''}`} data-tip={cellTip(m.name, c)}>{Math.round(c.j * 100) + '%'}</td> : <td class="na" data-tip="not run on this mode">·</td>; })}<td class="num avg">{Math.round(r.avg * 100) + '%'}<span class="nm">{` (${r.n_modes})`}</span></td></tr>)}<tr class="best"><td><b>Best in this mode</b></td><td></td>{OV.modes.map((m) => { const b = OV.best[m.id]; return <td class="cell" data-tip={tieTip(b)}><b>{Math.round(b.j * 100) + '%'}</b><br />{b.short || short(b.tool)}{!b.winner && <span class="nm tie">{`tie of ${b.top_group.length}`}</span>}</td>; })}<td></td></tr></tbody></table></div>
-      <div class="legend" id="lb-ov-legend">{ovTypes.map((t) => <span><i style={`background:${col(t)}`}></i>{TYPE_LABEL[t]}</span>)}<span>Darker cell = higher J · “·” = not run{OV.rows.some((r) => r.canary) && ' · § = run on a fixed random share of the samples, not ranked'}</span></div>
+      <div class="tbl-wrap"><table class="ov" id="lb-ov-table"><thead><tr><th>Model</th><th class="think" data-tip="Whether the model thinks before it answers, and at what effort level">Thinking</th>{OV.modes.map((m) => <th class="mcol"><button type="button" class="mlink" data-id={m.id}>{m.name}</button></th>)}<th class="num" data-tip="Mean J over the modes the model ran on (number of modes in brackets)">Average</th></tr></thead><tbody>{OV.rows.map((r) => <tr><td class="rname"><i class="dot" style={`background:${col(r.type)}`}></i><Fragment set:html={PLOGO[r.tool] || ''} />{OV_KG[r.tool] ? <a href={TOOL_URL[OV_KG[r.tool]]}>{r.tool}</a> : r.tool}</td><td class="think" data-tip={r.thinking_note || (r.thinking ? THINKING_LABEL[r.thinking] : '')}>{thinkCell(r.thinking)}</td>{OV.modes.map((m) => { const c = r.cells[m.id]; return c ? <td class={'cell' + (c.j < 0.05 ? ' low' : '')} style={`background:${fill(c.j)};${c.j > 0.55 ? 'color:#fff' : ''}`} data-tip={cellTip(m.name, c)}>{Math.round(c.j * 100) + '%'}</td> : <td class="na" data-tip="not run on this mode">·</td>; })}<td class="num avg">{Math.round(r.avg * 100) + '%'}<span class="nm">{` (${r.n_modes})`}</span></td></tr>)}<tr class="best"><td><b>Best in this mode</b></td><td></td>{OV.modes.map((m) => { const b = OV.best[m.id]; return <td class="cell" data-tip={tieTip(b)}><b>{Math.round(b.j * 100) + '%'}</b><br />{b.short || short(b.tool)}{!b.winner && <span class="nm tie">{`tie of ${b.top_group.length}`}</span>}</td>; })}<td></td></tr></tbody></table></div>
+      <div class="legend" id="lb-ov-legend">{ovTypes.map((t) => <span><i style={`background:${col(t)}`}></i>{TYPE_LABEL[t]}</span>)}<span>Darker cell = higher J · “·” = not run</span></div>
       <h2>Average quality vs average cost</h2>
       <p class="fine">Each point is one model’s average J and cost over the checked modes (darker = higher J); the dashed line marks the best J at each price. “(3 of 9)” means the model ran on only 3 of them. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
       <div class="ov-modes" id="lb-ov-modes" role="group" aria-label="Failure modes included in the averages"></div>
       <div class="chart" id="lb-ov-chart"></div>
       <div class="legend" id="lb-ov-chart-legend"></div>
-      <h2>What the grid says</h2>
-      <ul class="findings" id="lb-ov-findings">{OV.findings.map(([lead, rest]) => <li><b>{lead}</b>{rest}</li>)}</ul>
+      <h2 hidden>What the grid says</h2>
+      <ul class="findings" id="lb-ov-findings" hidden>{OV.findings.map(([lead, rest]) => <li><b>{lead}</b>{rest}</li>)}</ul>
       <h2>Read before citing</h2>
       <ul class="ov-caveats" id="lb-ov-caveats">{OV.caveats.map((c) => <li>{c}</li>)}</ul>
     </section>
@@ -236,9 +236,9 @@ const savedTypes = load('types', null); if (Array.isArray(savedTypes) && savedTy
 function rowsFor(m) { return m.rows.filter((r) => state.types.has(r.type)); }
 function pareto(rows) { return rows.filter((r) => !rows.some((o) => o !== r && o.cost <= r.cost && o.j > r.j)).sort((a, b) => a.cost - b.cost); }
 
-// Point labels: try right of the dot, above-right, below-right, then the same on the left, then a step or two further;
-// a spot is taken when it overlaps another label, another dot or the dashed frontier (which leaves every frontier point
-// horizontally to the right, so a frontier label lands above its segment instead of on it).
+// Point labels, placed as close to their dot as possible: right of it, left of it, centred above, centred below, then the
+// four corners, then a step or two further. A spot is taken when it overlaps another label, another dot or the dashed
+// frontier (which leaves every frontier point horizontally to the right, so a frontier label lands above or left of it).
 function placeLabels(svg, items, segs, X0, W, H) {
   const boxes = items.map((it, i) => ({ a: it.x - it.r - 1, b: it.x + it.r + 1, top: it.y - it.r - 1, bot: it.y + it.r + 1, own: i })).concat(segs);
   // frontier labels first (always drawn), then the rest wherever there is still room
@@ -246,20 +246,22 @@ function placeLabels(svg, items, segs, X0, W, H) {
   order.forEach((i) => { const it = items[i]; if (!it.text) return;
     // a label wider than 60% of the plot is cut with an ellipsis (the dot's tooltip has the full name)
     const maxc = Math.min(44, Math.floor((W - X0) * 0.6 / 6.3)), text = it.text.length > maxc ? it.text.slice(0, maxc - 1).trimEnd() + '…' : it.text;
-    const w = text.length * 6.3, g = it.r + 3;
-    const cands = [];
-    for (const side of [1, -1]) for (const by of [it.y + 4, it.y - it.r - 2, it.y + it.r + 12]) cands.push([side, by]);
-    for (let k = 2; k <= 3; k++) for (const side of [1, -1]) cands.push([side, it.y + 4 + 13 * k], [side, it.y + 4 - 13 * k]); // stay near the dot
-    const box = ([side, by]) => { const lx = it.x + side * g; return { lx, side, by, a: side > 0 ? lx : lx - w, b: side > 0 ? lx + w : lx, top: by - 10, bot: by + 3 }; };
+    const label = svgEl('text', { class: 'lbl' }); label.textContent = text; svg.append(label);
+    const w = label.getComputedTextLength() || text.length * 6.3, g = it.r + 3, r = it.r;
+    // [x, baseline, anchor]: anchor 1 = text starts at x, -1 = ends at x, 0 = centred on x
+    const cands = [[it.x + g, it.y + 4, 1], [it.x - g, it.y + 4, -1], [it.x, it.y - r - 4, 0], [it.x, it.y + r + 12, 0],
+      [it.x + r * 0.6, it.y - r - 3, 1], [it.x + r * 0.6, it.y + r + 11, 1], [it.x - r * 0.6, it.y - r - 3, -1], [it.x - r * 0.6, it.y + r + 11, -1]];
+    for (let k = 1; k <= 2; k++) for (const s of [0, 1, -1]) cands.push([it.x + s * r * 0.6, it.y - r - 3 - 13 * k, s], [it.x + s * r * 0.6, it.y + r + 11 + 13 * k, s]);
+    const box = ([lx, by, an]) => ({ lx, by, an, a: an > 0 ? lx : an < 0 ? lx - w : lx - w / 2, b: an > 0 ? lx + w : an < 0 ? lx : lx + w / 2, top: by - 10, bot: by + 3 });
     const inside = (c) => c.a >= X0 && c.b <= W - 2 && c.top >= 0 && c.bot <= H;
     // overlap cost: another label 4, a dot 2, a frontier segment 1 (a thin dashed line under text still reads)
     const hits = (c) => boxes.reduce((n, p) => n + (p.own !== i && c.a < p.b && c.b > p.a && c.top < p.bot && c.bot > p.top ? (p.lx !== undefined ? 4 : p.own !== undefined ? 2 : 1) : 0), 0);
     // first free spot; if none is free (a dense cluster, a long label crossing a frontier step), the cheapest in-bounds one
     const fit = cands.map(box).filter(inside).map((c) => [c, hits(c)]);
     const free = fit.find(([, h]) => h === 0);
-    if (!free && !it.must) return; // no room near the dot: leave it unlabelled (hover / focus shows the name) rather than overprint
+    if (!free && !it.must) { label.remove(); return; } // no room near the dot: leave it unlabelled (hover shows the name)
     const c = (free || fit.sort((x, y) => x[1] - y[1])[0] || [box(cands[0])])[0];
-    const label = svgEl('text', { class: 'lbl', x: c.lx, y: c.by, 'text-anchor': c.side > 0 ? 'start' : 'end' }); label.textContent = text; svg.append(label);
+    label.setAttribute('x', c.lx); label.setAttribute('y', c.by); label.setAttribute('text-anchor', c.an > 0 ? 'start' : c.an < 0 ? 'end' : 'middle');
     boxes.push(c); });
 }
 // Boxes covering the dashed frontier path (H then V between consecutive frontier points), for placeLabels.
@@ -273,13 +275,13 @@ function renderTable(m) {
   const rows = [...rowsFor(m)].sort((a, b) => {
     const av = a[state.key] ?? -1, bv = b[state.key] ?? -1; return asc ? av - bv : bv - av; });
   const tb = document.querySelector('#lb-table tbody');
-  let pos = 0; // a canary row (§) has no number: it is not ranked
+  let pos = 0; // a canary row has no number: it is not ranked
   tb.replaceChildren(...rows.map((r) => el('tr', { class: isBaseline(r) ? 'baseline' : '' },
     el('td', { class: 'num rank', text: r.canary ? '·' : String(++pos) }),
     el('td', { class: 'tname' }, r.type === 'baseline_model' ? logo(r.tool) : null, toolLink(r.kg_id, r.repository_url, r.tool), starsTag(r.stars, r.repository_url, r.stars_updated_at)),
     el('td', {}, el('span', { class: 'pill', style: `color:${col(r.type)}`, text: TYPE_LABEL[r.type] })),
     thinkCell(r.thinking, r.thinking_note),
-    el('td', { class: 'num j', 'data-tip': `95% interval ${pct(r.j_ci[0])} to ${pct(r.j_ci[1])}` + (r.incomplete ? `. † ${r.unreadable} of ${r.n_read} answers had no readable verdict and are left out` : '') + (r.canary ? `. § run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples; not ranked` : '') }, el('span', { class: 'bar', style: `width:${Math.max(2, r.j * 56)}px` }), pct(r.j) + (r.incomplete ? ' †' : '') + (r.canary ? ' §' : '')),
+    el('td', { class: 'num j', 'data-tip': `95% interval ${pct(r.j_ci[0])} to ${pct(r.j_ci[1])}` + (r.incomplete ? `. † ${r.unreadable} of ${r.n_read} answers had no readable verdict and are left out` : '') + (r.canary ? `. Run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples; not ranked` : '') }, el('span', { class: 'bar', style: `width:${Math.max(2, r.j * 56)}px` }), pct(r.j) + (r.incomplete ? ' †' : '')),
     el('td', { class: 'num', 'data-tip': `95% CI ${Math.round(r.catch_ci[0] * 100)}–${Math.round(r.catch_ci[1] * 100)}%`, text: pct(r.catch) }),
     el('td', { class: 'num', 'data-tip': `95% CI ${Math.round(r.fa_ci[0] * 100)}–${Math.round(r.fa_ci[1] * 100)}%`, text: pct(r.fa) }),
     el('td', { class: 'num', 'data-tip': `${money(r.cost)} for this run` + (r.cost_note ? `. ${r.cost_note}` : ''), text: (r.cost_estimated ? '~' : '') + money(r.cost1k) }))));
@@ -288,7 +290,7 @@ function renderTable(m) {
   const ref = [];
   if (m.shortcut) ref.push(`For reference: a rule that understands nothing about the failure (${m.shortcut.short.replace(/^./, (c) => c.toLowerCase())}) scores J ${pct(m.shortcut.j)} on this dataset.`);
   if (rows.some((r) => r.incomplete)) ref.push('† fewer than 95% of the answers had a readable verdict; the rates are on the readable ones.');
-  for (const r of rows.filter((x) => x.canary)) ref.push(`§ ${r.label}: a canary row, run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples that grows step by step${r.canary.pending ? ` (${r.canary.pending} more not yet run)` : ''}; not ranked.`);
+  for (const r of rows.filter((x) => x.canary)) ref.push(`${r.label}: a canary row, run on a fixed random ${r.canary.n} of the ${r.canary.n_all} samples that grows step by step${r.canary.pending ? ` (${r.canary.pending} more not yet run)` : ''}; not ranked.`);
   document.getElementById('lb-ref').textContent = ref.join(' ');
 }
 
@@ -345,7 +347,7 @@ function renderOverview() {
     OV.modes.map((m) => el('th', { class: 'mcol' }, el('button', { type: 'button', class: 'mlink', text: m.name, 'data-id': m.id }))),
     el('th', { class: 'num', 'data-tip': 'Mean J over the modes the model ran on (number of modes in brackets)' }, 'Average')));
   const body = OV.rows.map((r) => el('tr', {},
-    el('td', { class: 'rname' }, el('i', { class: 'dot', style: `background:${col(r.type)}` }), logo(r.tool), OV_KG[r.tool] ? el('a', { href: TOOL_URL[OV_KG[r.tool]], text: r.tool }) : r.tool, r.canary ? el('span', { class: 'nm', 'data-tip': CANARY_TIP, text: ' §' }) : null),
+    el('td', { class: 'rname' }, el('i', { class: 'dot', style: `background:${col(r.type)}` }), logo(r.tool), OV_KG[r.tool] ? el('a', { href: TOOL_URL[OV_KG[r.tool]], text: r.tool }) : r.tool),
     thinkCell(r.thinking, r.thinking_note),
     OV.modes.map((m) => { const c = r.cells[m.id];
       if (!c) return el('td', { class: 'na', 'data-tip': 'not run on this mode', text: '·' });
@@ -360,7 +362,7 @@ function renderOverview() {
   document.querySelectorAll('#lb-ov-table .mlink').forEach((b) => b.addEventListener('click', () => { go(b.dataset.id); tabs.scrollIntoView({ block: 'start' }); }));
   document.getElementById('lb-ov-legend').replaceChildren(
     ...[...new Set(OV.rows.map((r) => r.type))].map((t) => el('span', {}, el('i', { style: `background:${col(t)}` }), TYPE_LABEL[t])),
-    el('span', { text: 'Darker cell = higher J · “·” = not run' + (OV.rows.some((r) => r.canary) ? ' · § = run on a fixed random share of the samples, not ranked' : '') }));
+    el('span', { text: 'Darker cell = higher J · “·” = not run' }));
   document.getElementById('lb-ov-findings').replaceChildren(...OV.findings.map(([lead, rest]) => el('li', {}, el('b', { text: lead }), rest)));
   document.getElementById('lb-ov-caveats').replaceChildren(...OV.caveats.map((c) => el('li', { text: c })));
 }
@@ -413,12 +415,12 @@ function renderOvChart() {
     const x = xs(r), y = ys(r.j), onF = front.includes(r);
     const c = svgEl('circle', { cx: x, cy: y, r: onF ? 7 : 5.5, tabindex: 0, style: `fill:${shade(r.j)};stroke:${BLUE};stroke-width:${onF ? 2.5 : 1.25};cursor:pointer` });
     const show = () => { tip.hidden = false; tip.replaceChildren(el('b', {}, logo(r.tool), r.tool), r.thinking ? ` · thinking ${r.thinking}` : '', el('br'), `Average J ${pct(r.j)} over ${r.n} of the ${sel.length} checked mode${sel.length === 1 ? '' : 's'}`, el('br'),
-        r.c === 0 ? 'Free: $0' : `Average cost: ${money(r.c)} per 1,000 reviews`, el('br'), onF ? 'On the frontier' : '', r.canary ? el('br') : '', r.canary ? '§ ' + CANARY_TIP : '');
+        r.c === 0 ? 'Free: $0' : `Average cost: ${money(r.c)} per 1,000 reviews`, el('br'), onF ? 'On the frontier' : '', r.canary ? el('br') : '', r.canary ? CANARY_TIP : '');
       const s = box.clientWidth / W; let left = x * s + 12; if (left + 230 > box.clientWidth) left = x * s - 242; tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, y * s - 10) + 'px'; };
     c.addEventListener('mouseenter', show); c.addEventListener('focus', show);
     c.addEventListener('mouseleave', () => (tip.hidden = true)); c.addEventListener('blur', () => (tip.hidden = true));
     svg.append(c);
-    items.push({ x, y, r: onF ? 7 : 5.5, must: onF, text: !narrow || onF ? r.tool + (r.canary ? (r.thinking === 'max' ? ' (max) §' : ' §') : '') + (r.n < sel.length ? ` (${r.n} of ${sel.length})` : '') : '' });
+    items.push({ x, y, r: onF ? 7 : 5.5, must: onF, text: !narrow || onF ? r.tool + (r.canary && r.thinking === 'max' ? ' (max)' : '') + (r.n < sel.length ? ` (${r.n} of ${sel.length})` : '') : '' });
   }
   placeLabels(svg, items, frontierSegs(front.map((r) => [xs(r), ys(r.j)])), M.l, W, H - M.b); // M.l: keep labels off the tick labels
   box.append(svg, tip);

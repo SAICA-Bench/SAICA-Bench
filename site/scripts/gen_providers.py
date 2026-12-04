@@ -25,6 +25,7 @@ P = [
     ("microsoft", "Microsoft", "microsoft", r"^phi"),
     ("qwen", "Qwen (Alibaba)", "qwen", r"^qwen"),
     ("moonshot", "Moonshot AI", "moonshot", r"^kimi"),
+    ("nvidia", "NVIDIA", "nvidia", r"^nemotron"),
     ("fireworks", "Fireworks AI", "fireworks", r"^ultramarine"),
 ]
 logos = {}
