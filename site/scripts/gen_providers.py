@@ -27,6 +27,7 @@ P = [
     ("moonshot", "Moonshot AI", "moonshot", r"^kimi"),
     ("nvidia", "NVIDIA", "nvidia", r"^nemotron"),
     ("cloudflare", "Cloudflare", "cloudflare", r"^clef"),
+    ("google", "Google", "gemma", r"^gemma"),
     ("fireworks", "Fireworks AI", "fireworks", r"^ultramarine"),
 ]
 logos = {}
