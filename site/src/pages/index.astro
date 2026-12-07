@@ -5,7 +5,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { OVERVIEW as OV, MODES, CLASSIC as SUMMARIES, STAR_MODES, TYPE_LABEL, TYPE_VAR, THINKING_LABEL as OV_THINKING_LABEL, AUTHOR, FILE_ORDER, VERSION, GENERATED, GENERATED_LONG, pct, money, toolPage } from '../components/home/bench';
 import { SITE_NAME, abs, fmUrl } from '../lib/seo';
-import { logoSvg } from '../lib/providers';
+import { logoSvg, providerOf, PROVIDER_LOGOS } from '../lib/providers';
 
 // SEO: the Overview tab (grid, legend, findings, caveats) is rendered here at build time,
 // so the page has its results in static HTML; the inline script below re-renders them identically and adds the rest.
@@ -47,10 +47,11 @@ const ovTypes = [...new Set(OV.rows.map((r) => r.type))];
 const CANARY_TIP = 'A canary row: run on a fixed random share of each dataset (at least 100 samples). Not ranked, and left out of the findings.';
 
 // Model maker's logo before each language model's name (site/src/lib/providers.ts); the script gets the markup by name.
+// Hovering a logo shows the provider's name (data-pname on the wrapper, styled as a small tooltip).
 const PLOGO: Record<string, string> = {};
 for (const n of [...OV.rows.map((r) => r.tool), ...MODES.flatMap((m) => m.rows.filter((r) => r.type === 'baseline_model').map((r) => r.tool))]) {
-  const s = logoSvg(n);
-  if (s) PLOGO[n] = s;
+  const id = providerOf(n);
+  if (id) PLOGO[n] = `<span class="plogo-w" data-pname="${PROVIDER_LOGOS[id].name}">${logoSvg(n)}</span>`;
 }
 
 // One-sentence summary above the grid, from the data (models that ran on every mode, so the averages compare):
@@ -109,7 +110,7 @@ const results = {
       <div class="tbl-wrap"><table class="ov" id="lb-ov-table"><thead><tr><th>Model</th><th class="think" data-tip="Whether the model thinks before it answers, and at what effort level">Thinking</th>{OV.modes.map((m) => <th class="mcol"><button type="button" class="mlink" data-id={m.id}>{m.name}</button></th>)}<th class="num" data-tip="Mean J over the modes the model ran on (number of modes in brackets)">Average</th></tr></thead><tbody>{OV.rows.map((r) => <tr><td class="rname"><i class="dot" style={`background:${col(r.type)}`}></i><Fragment set:html={PLOGO[r.tool] || ''} />{OV_KG[r.tool] ? <a href={TOOL_URL[OV_KG[r.tool]]}>{r.tool}</a> : r.tool}</td><td class="think" data-tip={r.thinking_note || (r.thinking ? THINKING_LABEL[r.thinking] : '')}>{thinkCell(r.thinking)}</td>{OV.modes.map((m) => { const c = r.cells[m.id]; return c ? <td class={'cell' + (c.j < 0.05 ? ' low' : '')} style={`background:${fill(c.j)};${c.j > 0.55 ? 'color:#fff' : ''}`} data-tip={cellTip(m.name, c)}>{Math.round(c.j * 100) + '%'}</td> : <td class="na" data-tip="not run on this mode">·</td>; })}<td class="num avg">{Math.round(r.avg * 100) + '%'}<span class="nm">{` (${r.n_modes})`}</span></td></tr>)}<tr class="best"><td><b>Best in this mode</b></td><td></td>{OV.modes.map((m) => { const b = OV.best[m.id]; return <td class="cell" data-tip={tieTip(b)}><b>{Math.round(b.j * 100) + '%'}</b><br />{b.short || short(b.tool)}{!b.winner && <span class="nm tie">{`tie of ${b.top_group.length}`}</span>}</td>; })}<td></td></tr></tbody></table></div>
       <div class="legend" id="lb-ov-legend">{ovTypes.map((t) => <span><i style={`background:${col(t)}`}></i>{TYPE_LABEL[t]}</span>)}<span>Darker cell = higher J · “·” = not run</span></div>
       <h2>Average quality vs average cost</h2>
-      <p class="fine wide">Each point is one model’s average J and cost over the checked modes (darker = higher J); the dashed line marks the best J at each price. “(3 of 9)” means the model ran on only 3 of them. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
+      <p class="fine wide">Each point is one model’s average J and cost over the checked modes; the dashed line marks the best J at each price (its points are shaded darker for higher J; points off it are pale). “(3 of 9)” means the model ran on only 3 of them. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
       <div class="ov-modes" id="lb-ov-modes" role="group" aria-label="Failure modes included in the averages"></div>
       <div class="chart" id="lb-ov-chart"></div>
       <div class="legend" id="lb-ov-chart-legend"></div>
@@ -186,7 +187,7 @@ const starsShort = (n) => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ?
 const starsTag = (n, repo, asOf) => { if (!n) return null; const a = { class: 'stars', text: starsShort(n), 'data-tip': `${n.toLocaleString('en-US')} GitHub stars` + (asOf ? `, as of ${asOf}` : '') };
   return repo ? el('a', { ...a, href: repo, rel: 'noopener' }) : el('span', a); };
 // Model maker's logo (inline SVG built at build time from site/src/lib/providers.ts), before a language model's name
-const logo = (name) => { if (!PLOGO[name]) return null; const s = el('span', { class: 'plogo-w' }); s.innerHTML = PLOGO[name]; return s; };
+const logo = (name) => { if (!PLOGO[name]) return null; const t = document.createElement('template'); t.innerHTML = PLOGO[name]; return t.content.firstElementChild; };
 // Most attractive quadrant of a quality-vs-cost chart, as on artificialanalysis.ai: the upper-left quarter of the plot
 // (left of the middle of the cost axis, above the middle of the J axis). A visual guide, not a statistical cut.
 function bestArea(svg, M, xr, yb) {
@@ -322,7 +323,7 @@ function renderChart(m) {
   const tip = el('div', { class: 'tip', hidden: '' }); const items = [];
   for (const r of [...rows].sort((a, b) => b.j - a.j)) {
     const x = xs(r), y = ys(r.j), onF = front.includes(r);
-    const c = svgEl('circle', { cx: x, cy: y, r: onF ? 6 : 4.5, tabindex: 0, style: `fill:${col(r.type)};stroke:${onF ? 'var(--frontier)' : '#fff'};stroke-width:${onF ? 2 : 1.5};cursor:pointer` });
+    const c = svgEl('circle', { cx: x, cy: y, r: onF ? 6 : 4.5, tabindex: 0, style: `fill:${onF ? col(r.type) : `color-mix(in srgb, ${col(r.type)} 12%, #fff)`};stroke:${onF ? 'var(--frontier)' : col(r.type)};stroke-width:${onF ? 2 : 1.25};cursor:pointer` });
     const show = () => { tip.hidden = false; tip.replaceChildren(el('b', {}, logo(r.tool), r.tool), r.thinking ? ` · thinking ${r.thinking}` : '', el('br'), `J ${pct(r.j)} · TPR ${pct(r.catch)} · FPR ${pct(r.fa)}`, el('br'), r.cost === 0 ? 'Free: $0' : `Cost: ${money(r.cost1k)} per 1,000 reviews`, el('br'), r.cost === 0 ? '' : `(our run: ${money(r.cost)})`);
       const s = box.clientWidth / W; let left = x * s + 12; if (left + 230 > box.clientWidth) left = x * s - 242; tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, y * s - 10) + 'px'; };
     c.addEventListener('mouseenter', show); c.addEventListener('focus', show);
@@ -412,7 +413,7 @@ function renderOvChart() {
   const tip = el('div', { class: 'tip', hidden: '' }); const items = [];
   for (const r of [...rows].sort((a, b) => b.j - a.j)) {
     const x = xs(r), y = ys(r.j), onF = front.includes(r);
-    const c = svgEl('circle', { cx: x, cy: y, r: onF ? 7 : 5.5, tabindex: 0, style: `fill:${shade(r.j)};stroke:${BLUE};stroke-width:${onF ? 2.5 : 1.25};cursor:pointer` });
+    const c = svgEl('circle', { cx: x, cy: y, r: onF ? 7 : 5.5, tabindex: 0, style: `fill:${onF ? shade(r.j) : `color-mix(in srgb, ${BLUE} 10%, #fff)`};stroke:${BLUE};stroke-width:${onF ? 2.5 : 1.25};cursor:pointer` });
     const show = () => { tip.hidden = false; tip.replaceChildren(el('b', {}, logo(r.tool), r.tool), r.thinking ? ` · thinking ${r.thinking}` : '', el('br'), `Average J ${pct(r.j)} over ${r.n} of the ${sel.length} checked mode${sel.length === 1 ? '' : 's'}`, el('br'),
         r.c === 0 ? 'Free: $0' : `Average cost: ${money(r.c)} per 1,000 reviews`, el('br'), onF ? 'On the frontier' : '', r.canary ? el('br') : '', r.canary ? CANARY_TIP : '');
       const s = box.clientWidth / W; let left = x * s + 12; if (left + 230 > box.clientWidth) left = x * s - 242; tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, y * s - 10) + 'px'; };
@@ -580,6 +581,10 @@ syncTypes();
   .lb .legend .dl { margin-left: auto; background: none; border: 1px solid rgb(17 20 24 / .15); border-radius: 6px; padding: 2px 9px; font: 12.5px ui-sans-serif, system-ui, sans-serif; color: #4a5160; cursor: pointer; }
   .lb .legend .dl:hover, .lb .legend .dl:focus-visible { color: #1f3a93; border-color: #1f3a93; }
   .lb .plogo-w { display: inline-flex; vertical-align: -2px; margin-right: 6px; color: #2b3038; }
+  .lb .plogo-w[data-pname] { position: relative; cursor: help; }
+  .lb .plogo-w[data-pname]:hover::after { content: attr(data-pname); position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); z-index: 30; white-space: nowrap; pointer-events: none;
+    font: 500 12px/1.3 ui-sans-serif, system-ui, sans-serif; color: #fff; background: #2b3038; border-radius: 4px; padding: 3px 7px; box-shadow: 0 4px 12px rgb(0 0 0 / .15); }
+  .lb .tip .plogo-w[data-pname]:hover::after { content: none; }
   .lb .plogo-w svg, .lb .plogo { width: 14px; height: 14px; flex: none; }
   .lb td.rname > .plogo { vertical-align: -2px; margin-right: 6px; color: #2b3038; }
   .lb .tip b .plogo-w { vertical-align: -2px; }
