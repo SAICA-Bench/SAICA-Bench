@@ -5,6 +5,7 @@
 // Helpers live in ../lib/seo.ts; the sitemap is written after the build by scripts/gen-sitemap.mjs.
 import '../styles/global.css';
 import { SITE_NAME, OG_IMAGE, abs, clip, jsonLd } from '../lib/seo';
+import { VERSION, GENERATED, GENERATED_LONG } from '../components/home/bench';
 
 interface Props {
   title: string;
@@ -82,7 +83,7 @@ const isActive = (href: string) => {
       >Skip to main content</a
     >
     <!-- md+: full-height light-blue rail fixed to the left edge; content and footer start to its right (md:ml-48) -->
-    <aside class="bg-accent-soft border-b border-accent/15 px-5 py-4 md:fixed md:inset-y-0 md:left-0 md:z-30 md:w-48 md:border-b-0 md:border-r md:px-6 md:py-10 md:overflow-y-auto font-sans">
+    <aside class="bg-accent-soft border-b border-accent/15 px-5 py-4 md:fixed md:inset-y-0 md:left-0 md:z-30 md:w-48 md:border-b-0 md:border-r md:px-6 md:py-10 md:overflow-y-auto md:flex md:flex-col font-sans">
         <a href="/" class="no-underline text-ink hover:text-accent font-semibold tracking-tight text-lg">SAICA-Bench</a>
         <nav aria-label="Primary" class="mt-5 md:mt-6 text-sm">
           <ul class="flex flex-wrap md:flex-col gap-x-5 gap-y-1 md:gap-y-2">
@@ -100,6 +101,11 @@ const isActive = (href: string) => {
             </li>
           </ul>
         </nav>
+        <!-- results version: pinned to the bottom of the rail (md+), after the links on phones -->
+        <p class="mt-4 md:mt-auto md:pt-6 text-xs leading-snug text-ink-muted">
+          <span class="inline-block font-semibold text-accent bg-white/70 rounded-full px-2 py-px">Results v{VERSION}</span>
+          <span class="block mt-1">updated <time datetime={GENERATED}>{GENERATED_LONG}</time></span>
+        </p>
     </aside>
 
     <!-- flex-1: on short pages the footer sits at the bottom of the window instead of mid-screen -->

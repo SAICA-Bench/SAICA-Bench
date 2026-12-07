@@ -6,8 +6,12 @@ import { BAND_COLORS, activityBand, measuredFor } from '../../lib/catalog.ts';
 import BestPerMode from '../../components/home/BestPerMode.astro';
 import { CITE_AS, GENERATED_LONG, METHOD } from '../../components/home/bench';
 
-// Default render order: by stars desc (tools without stars last), then by name.
+// Default render order: by first letter (A, B, C...), within a letter by stars desc (tools without stars last), then
+// by name. The client-side sort "letter" below must match.
+const firstLetter = (name: string) => name.trim().charAt(0).toLowerCase();
 const tools = Object.values(graph.tools).slice().sort((a, b) => {
+  const al = firstLetter(a.name), bl = firstLetter(b.name);
+  if (al !== bl) return al.localeCompare(bl);
   const as = typeof a.stars === 'number' ? a.stars : -1;
   const bs = typeof b.stars === 'number' ? b.stars : -1;
   if (bs !== as) return bs - as;
@@ -126,6 +130,7 @@ function formatStars(n: number | undefined): string {
         Sort by
       </label>
       <select id="f-sort" name="sort" class="mt-1 w-full rounded border border-ink/15 bg-white px-2 py-1 text-sm">
+        <option value="letter">A–Z, then stars</option>
         <option value="stars">Stars (desc)</option>
         <option value="name">Name (A–Z)</option>
         <option value="recency">Recency (last updated)</option>
@@ -240,7 +245,7 @@ function formatStars(n: number | undefined): string {
       const al = (form.elements.namedItem('al') as HTMLSelectElement).value;
       const impl = (form.elements.namedItem('impl') as HTMLSelectElement).value;
       const fm = (form.elements.namedItem('fm') as HTMLSelectElement).value;
-      const sort = (form.elements.namedItem('sort') as HTMLSelectElement).value || 'stars';
+      const sort = (form.elements.namedItem('sort') as HTMLSelectElement).value || 'letter';
       const minStarsRaw = (form.elements.namedItem('min_stars') as HTMLInputElement).value.trim();
       const minStars = minStarsRaw === '' ? null : Number(minStarsRaw);
       const minStarsActive = minStars !== null && Number.isFinite(minStars);
@@ -277,6 +282,10 @@ function formatStars(n: number | undefined): string {
           if (au === '') return 1;
           if (bu === '') return -1;
           return bu.localeCompare(au);
+        }
+        if (sort === 'letter') {
+          const al = (a.dataset.name ?? '').trim().charAt(0), bl = (b.dataset.name ?? '').trim().charAt(0);
+          if (al !== bl) return al.localeCompare(bl);
         }
         // stars desc; tools without stars go last.
         const as = starsOf(a);
