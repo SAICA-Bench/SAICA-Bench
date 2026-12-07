@@ -1,8 +1,8 @@
 {
  "version": "3.6.0",
  "generated": "2026-12-07",
- "generated_at": "2026-12-07T23:15:49Z",
- "commit": "968022dd465a4a39910e488315e9b66b6ebc873b",
+ "generated_at": "2026-12-07T23:57:03Z",
+ "commit": "9d71b764a1a274b7f9afd13e480a0f91109ddf10",
  "inputs_match_commit": true,
  "cite_as": "SAICA-Bench results v3.6.0",
  "changelog": "bench/CHANGELOG_RESULTS.md",
@@ -45839,8 +45839,8 @@
   },
   {
    "path": "bench/kitbuilder/recipes.json",
-   "sha256": "d5d34cee8ab7c9c25e763dee6d5066b3a586b74b551b58d07a79a8b7df46ce7d",
-   "bytes": 421177
+   "sha256": "401d4003d0f061ae03ce530f43a3787a75faf1d599a430c16e7161c666977f43",
+   "bytes": 421181
   },
   {
    "path": "bench/kitbuilder/star_modes.json",
