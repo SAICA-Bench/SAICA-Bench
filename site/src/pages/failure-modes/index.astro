@@ -89,7 +89,7 @@ const th = 'py-2 px-2 font-semibold';
   </nav>
   <h1 class="mt-2">AI Coding Agent Failure Modes</h1>
 
-  <div class="max-w-3xl">
+  <div>
     <p class="mt-4 text-lg leading-8">
       An AI coding agent failure mode is a recurring way an agent’s work goes wrong that a reviewer, a program or a
       test could catch: code that calls APIs that don’t exist, tests edited until they pass, changes nobody asked for,
@@ -161,7 +161,7 @@ const th = 'py-2 px-2 font-semibold';
       </tbody>
     </table>
   </div>
-  <p class="mt-2 font-sans text-xs text-ink-faint leading-5 max-w-3xl">
+  <p class="mt-2 font-sans text-xs text-ink-faint leading-5">
     J = TPR − FPR: the share of bad samples a tool flags minus the share of clean samples it flags (0% = chance, 100% =
     perfect). “Best free option” covers free tools (type checkers, linters, scanners) and baseline rules written for the
     benchmark, all at $0. Samples = bad plus clean samples scored. Results from {GENERATED}; per-tool tables are on each
@@ -169,7 +169,7 @@ const th = 'py-2 px-2 font-semibold';
   </p>
 
   <h2>Which failures can be caught today</h2>
-  <div class="mt-3 grid gap-4 sm:grid-cols-2 max-w-4xl">
+  <div class="mt-3 grid gap-4 sm:grid-cols-2">
     {tiers.map((t) => {
       const list = modes.filter((x) => x.tier === t);
       return list.length === 0 ? null : (
@@ -191,7 +191,7 @@ const th = 'py-2 px-2 font-semibold';
       );
     })}
   </div>
-  <p class="mt-3 text-sm text-ink-muted max-w-3xl">
+  <p class="mt-3 text-sm text-ink-muted">
     J compares tools within a mode. Across modes it only roughly reflects difficulty: each dataset was built
     differently (real agent runs, execution-checked model code, synthetic injections, hand-built pairs), so a high J on
     a synthetic mode is not as hard-won as a low one on real agent runs. The tier lines ({pct0(FLOOR)} and {pct0(WELL)})
@@ -201,7 +201,7 @@ const th = 'py-2 px-2 font-semibold';
   {XTAX.length > 0 && (
     <>
       <h2>How these map to other taxonomies</h2>
-      <p class="max-w-3xl text-ink-muted">
+      <p class="text-ink-muted">
         Each mode is cross-walked to published agent-failure taxonomies. Bold = the same failure (exact match), plain =
         partial overlap; looser “related” links are on each mode’s page and on the <a href="/taxonomies/">taxonomy pages</a>.
       </p>
@@ -242,7 +242,7 @@ const th = 'py-2 px-2 font-semibold';
   )}
 
   <h2>Where to go next</h2>
-  <ul class="list-disc pl-5 leading-7 max-w-3xl">
+  <ul class="list-disc pl-5 leading-7">
     <li><a href="/">Leaderboard</a>: every tool and model on every measured mode, with cost per 1,000 reviews.</li>
     <li><a href="/benchmark/">Benchmark method</a>: datasets, labels and scoring for each mode.</li>
     <li><a href="/glossary/">Glossary</a>: the failure modes, their other names and the metrics used here.</li>

@@ -119,9 +119,9 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
     <span aria-hidden="true"> › </span>
     <span aria-current="page">{fm.name}</span>
   </nav>
-  <h1 class="mt-2 max-w-4xl">{c.h1}</h1>
+  <h1 class="mt-2">{c.h1}</h1>
 
-  <div class="max-w-3xl">
+  <div>
     <p class="mt-4 text-lg leading-8"><Fragment set:html={html(c.definition)} /> <Fragment set:html={html(c.detail)} /></p>
     <p class="mt-3 leading-7"><Fragment set:html={html(c.why)} /></p>
     <p class="mt-3 font-sans text-sm text-ink-muted">
@@ -142,7 +142,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
   {m ? <MeasuredResults m={m} subject={c.subject} /> : <NotMeasured s={s} subject={c.subject} fmId={fm.id} />}
 
   {fm.detection_signals.length > 0 && (
-    <section aria-labelledby="detect" class="max-w-3xl">
+    <section aria-labelledby="detect">
       <h2 id="detect">How to detect it</h2>
       <p class="text-ink-muted">Signals that point to {fm.name.toLowerCase()}, from the SAICA knowledge graph:</p>
       <ul class="mt-2 list-disc pl-5 leading-7">
@@ -152,7 +152,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
   )}
 
   {incidents.length > 0 && (
-    <section aria-labelledby="incidents" class="max-w-3xl">
+    <section aria-labelledby="incidents">
       <h2 id="incidents">Real-world incidents</h2>
       <ul class="mt-2 space-y-3">
         {incidents.map((i) => (
@@ -166,7 +166,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
     </section>
   )}
 
-  <section aria-labelledby="tools" class="max-w-3xl">
+  <section aria-labelledby="tools">
     <h2 id="tools">Tools in the catalog that address it</h2>
     {tools.length === 0 ? (
       <p class="text-ink-muted">No tool in the catalog is tagged with this failure mode yet.</p>
@@ -191,7 +191,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
   </section>
 
   {taxa.length > 0 && (
-    <section aria-labelledby="taxonomies" class="max-w-3xl">
+    <section aria-labelledby="taxonomies">
       <h2 id="taxonomies">In other taxonomies</h2>
       <p class="text-sm text-ink-muted">
         How {fm.name.toLowerCase()} maps to other failure taxonomies. “Exact” means the same failure, “partial” an
@@ -225,7 +225,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
   )}
 
   {related.length > 0 && (
-    <section aria-labelledby="related" class="max-w-3xl">
+    <section aria-labelledby="related">
       <h2 id="related">Related failure modes</h2>
       <ul class="mt-2 space-y-2">
         {related.map((r) => (
@@ -241,7 +241,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
   )}
 
   {priorWork.length > 0 && (
-    <section aria-labelledby="research" class="max-w-3xl">
+    <section aria-labelledby="research">
       <h2 id="research">Research</h2>
       <ul class="list-disc pl-5 leading-7">
         {priorWork.map((p) => <li><a href={`/papers/${p.id}/`}>{paperLabel(p.id)}</a></li>)}
@@ -249,7 +249,7 @@ const conf = (x: string) => (x === 'exact' ? 'chip-accent' : 'chip');
     </section>
   )}
 
-  <section aria-labelledby="faq" class="max-w-3xl">
+  <section aria-labelledby="faq">
     <h2 id="faq">Questions and answers</h2>
     <div class="mt-2 space-y-5">
       {faq.map((x) => (

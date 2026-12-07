@@ -59,7 +59,7 @@ const jsonld = [dataset, breadcrumbs([['SAICA-Bench', '/'], ['Benchmark', '/benc
   <h1>SAICA-Bench</h1>
 
   <h2 class="mt-6">Overview</h2>
-  <p class="mt-2 max-w-4xl">
+  <p class="mt-2">
     SAICA-Bench measures how well supervision tools and LLMs catch the typical failures of AI coding agents. Each sample is a task plus what an agent produced for it (a patch, a function or a whole session), labelled bad if it contains the failure and clean if it does not. Labels come from public datasets confirmed by execution or expert review, or from matched pairs we build in which the two versions differ only in the failure. Every tool reviews the same samples without seeing the labels: free tools such as type checkers and linters, LLM-based tools that wrap a model (PR-Agent, promptfoo, DeepEval), and zero-shot LLMs with one fixed prompt per mode. Each verdict is compared with the label: the true positive rate (TPR) is the share of bad samples a tool flags, the false positive rate (FPR) the share of clean samples it flags, and the headline score is <strong>J = TPR − FPR</strong>, reported with the cost per 1,000 reviews.
   </p>
   <BenchSchema />
@@ -67,13 +67,13 @@ const jsonld = [dataset, breadcrumbs([['SAICA-Bench', '/'], ['Benchmark', '/benc
   {sharedSetup.length > 0 && (
     <>
       <h2 class="mt-10">Setup common to all modes</h2>
-      <ul class="mt-2 max-w-4xl list-disc pl-5 text-sm leading-6">{sharedSetup.map((s) => <li>{s}</li>)}</ul>
+      <ul class="mt-2 list-disc pl-5 text-sm leading-6">{sharedSetup.map((s) => <li>{s}</li>)}</ul>
     </>
   )}
 
   <h2 class="mt-10">Failure modes</h2>
 
-  <div class="mt-4 grid gap-5 max-w-4xl">
+  <div class="mt-4 grid gap-5">
     {modes.map((m) => (
       <section class="card p-5 border border-ink/10 rounded-lg bg-white" id={m.id}>
         <div class="font-sans text-xs uppercase tracking-wide text-ink-faint">{m.n_pos} {m.pos_label} · {m.n_neg} clean · {m.rows.filter((r) => r.kind !== 'shortcut_baseline').length} entries · best J {Math.round(best[m.id] * 100)}%</div>
@@ -92,12 +92,12 @@ const jsonld = [dataset, breadcrumbs([['SAICA-Bench', '/'], ['Benchmark', '/benc
     ))}
   </div>
 
-  <details class="mt-8 max-w-4xl" id="threats">
+  <details class="mt-8" id="threats">
     <summary class="font-sans text-sm cursor-pointer">Threats to validity: what could make a score mean something else than it seems</summary>
     <Threats />
   </details>
 
-  <p class="mt-8 text-sm text-ink-muted max-w-4xl">
+  <p class="mt-8 text-sm text-ink-muted">
     Not benchmarked yet: {STAR_MODES.map((m, i) => <>{i > 0 && (i === STAR_MODES.length - 1 ? ' and ' : ', ')}<a href={fmUrl(m.id)}>{m.name}</a></>)}, for which no dataset with confirmed labels exists; the leaderboard lists their catalog tools by GitHub stars instead. Several sets are synthetic or hand-built pairs; each mode's setup and caveats say how its samples were made. A summary of what the results show is in the <a href="/findings/">findings report</a>.
   </p>
 </BaseLayout>

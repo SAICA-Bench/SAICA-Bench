@@ -45,20 +45,20 @@ const jsonld = breadcrumbs([
 <BaseLayout title={title} description={description} jsonld={jsonld}>
   <section class="mb-4">
     <h1>Semantic map of failures, tools and papers</h1>
-    <p class="text-sm text-ink-muted max-w-3xl">
+    <p class="text-sm text-ink-muted">
       This map places the catalog's <a href="/failure-modes/">AI coding agent failure modes</a>,
       <a href="/tools/">supervision tools</a>, <a href="/taxonomies/">failure taxonomies</a> and
       <a href="/papers/">research papers</a> by how similar their descriptions are, so tools that talk about
       the same failures sit near them. For the explicit links between them (which tool addresses which failure,
       which paper defines it) see the <a href="/graph/">knowledge graph</a>.
     </p>
-    <p class="mt-2 text-sm text-ink-muted max-w-3xl">
+    <p class="mt-2 text-sm text-ink-muted">
       Each dot is a KG node projected from a 384-dim sentence-transformer
       embedding down to 2D via UMAP. Nearby points share vocabulary — not
       necessarily facet labels. Hover to identify, click to open. With a keyboard, Tab into the map, move between
       dots with the arrow keys and press Enter to open one.
     </p>
-    <p class="mt-2 text-sm text-ink-muted max-w-3xl" id="ex-coverage">
+    <p class="mt-2 text-sm text-ink-muted" id="ex-coverage">
       On the map: {onMap.size} of the catalog's {total} nodes ({andList(perKind.map((k) => `${k.placed} of ${count(k.total, k)}`))}).
       {notPlaced.length > 0 && (
         <>

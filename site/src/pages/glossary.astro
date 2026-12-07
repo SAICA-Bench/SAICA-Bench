@@ -251,7 +251,7 @@ const jsonld = [
     <span aria-current="page">Glossary</span>
   </nav>
   <h1 class="mt-2">Glossary: AI coding agent failures and benchmark terms</h1>
-  <p class="mt-4 max-w-3xl text-lg leading-8">
+  <p class="mt-4 text-lg leading-8">
     Short definitions of the failure modes on this site, the other names they go by and the terms used to score
     detectors. Each entry has its own link; failure modes point to their full pages on the
     <a href="/failure-modes/">AI coding agent failure modes</a> hub.
@@ -261,7 +261,7 @@ const jsonld = [
   </ul>
 
   {groups.map((g) => (
-    <section aria-labelledby={g.id} class="max-w-3xl">
+    <section aria-labelledby={g.id}>
       <h2 id={g.id}>{g.title}</h2>
       <p class="text-sm text-ink-muted">{g.intro}</p>
       <dl class="mt-4 space-y-5">
