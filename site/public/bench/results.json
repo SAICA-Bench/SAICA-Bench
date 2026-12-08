@@ -1,9 +1,9 @@
 {
  "version": "3.6.0",
- "generated": "2026-12-07",
- "generated_at": "2026-12-07T23:57:03Z",
- "commit": "9d71b764a1a274b7f9afd13e480a0f91109ddf10",
- "inputs_match_commit": true,
+ "generated": "2026-12-08",
+ "generated_at": "2026-12-08T06:42:07Z",
+ "commit": "ed12bf98df01d898c6ae3f04ad7f0f7201dbf8a8",
+ "inputs_match_commit": false,
  "cite_as": "SAICA-Bench results v3.6.0",
  "changelog": "bench/CHANGELOG_RESULTS.md",
  "partial": false,
@@ -45575,26 +45575,8 @@
    "name": "Cascading failure",
    "benchmarked": false,
    "description": "The agent detects an error and attempts a fix that introduces NEW errors; repeated iterations spiral further from the working state.",
-   "note": "No dedicated tool yet. The KG's only tag is borderline: agent-governance-toolkit's circuit breakers stop error-rate runaways, not fix-spirals, and it is an experimental template.",
-   "tools": [
-    {
-     "id": "agent-governance-toolkit",
-     "name": "agent-governance-toolkit",
-     "stars": 1177,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/microsoft/agent-governance-toolkit",
-     "documentation_url": null,
-     "implementation": "deterministic",
-     "mechanism": "prevents",
-     "how": "Its Agent SRE layer ships a kill switch, SLO/error-budget monitoring and circuit breakers that halt a runaway failing agent loop; aimed at generic error-rate runaways, not fix-spirals specifically.",
-     "evidence_url": "https://github.com/microsoft/agent-governance-toolkit",
-     "runs_on_finished_change": false,
-     "integration_surfaces": [
-      "library",
-      "cli"
-     ]
-    }
-   ]
+   "note": "No dedicated tool yet. No tool in the catalog is tagged for it.",
+   "tools": []
   },
   {
    "id": "context_pollution",
@@ -45602,95 +45584,13 @@
    "name": "Context pollution",
    "benchmarked": false,
    "description": "The agent's working context degrades over a session \u2014 relevant prior information is dropped, irrelevant material accumulates, or hallucinations from earlier turns are treated as ground truth in later turns.",
-   "note": "No dedicated detector for coding agents yet. The three that detect it are LLM-judge knowledge-retention scores built for chat assistants; several others only work on agents built with them.",
+   "note": "No dedicated detector for coding agents yet. The two that detect it are LLM-judge knowledge-retention scores built for chat assistants; the other two only record traces for a person to read.",
    "tools": [
-    {
-     "id": "autogen",
-     "name": "AutoGen",
-     "stars": 57354,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/microsoft/autogen",
-     "documentation_url": "https://microsoft.github.io/autogen/",
-     "implementation": "hybrid",
-     "mechanism": "records",
-     "how": "Built-in OpenTelemetry tracing lets a human inspect drift; its buffered/head-tail contexts are token budgeting, not an anti-degradation mechanism.",
-     "evidence_url": "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tracing.html",
-     "runs_on_finished_change": false,
-     "integration_surfaces": [
-      "library"
-     ]
-    },
-    {
-     "id": "agno",
-     "name": "agno",
-     "stars": 39620,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/agno-agi/agno",
-     "documentation_url": null,
-     "implementation": "hybrid",
-     "mechanism": "records",
-     "how": "Traces runs and tool calls so a human can diagnose drift; no built-in context-pollution check.",
-     "evidence_url": "https://github.com/agno-agi/agno",
-     "runs_on_finished_change": false,
-     "integration_surfaces": [
-      "library"
-     ]
-    },
-    {
-     "id": "langgraph",
-     "name": "LangGraph",
-     "stars": 30108,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/langchain-ai/langgraph",
-     "documentation_url": "https://langchain-ai.github.io/langgraph/",
-     "implementation": "deterministic",
-     "mechanism": "prevents",
-     "how": "Memory docs name stale or off-topic context as a failure and ship trim/remove/summarize message utilities that the developer must apply; no detection.",
-     "evidence_url": "https://docs.langchain.com/oss/python/langgraph/memory",
-     "runs_on_finished_change": false,
-     "integration_surfaces": [
-      "library"
-     ]
-    },
-    {
-     "id": "mlflow",
-     "name": "mlflow",
-     "stars": 25505,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/mlflow/mlflow",
-     "documentation_url": null,
-     "implementation": "hybrid",
-     "mechanism": "detects",
-     "how": "Built-in multi-turn KnowledgeRetention LLM judge (experimental) checks whether the assistant retains information from earlier user inputs.",
-     "evidence_url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/predefined/",
-     "runs_on_finished_change": true,
-     "integration_surfaces": [
-      "http_service",
-      "library",
-      "cli"
-     ]
-    },
-    {
-     "id": "mastra",
-     "name": "mastra",
-     "stars": 23247,
-     "stars_updated_at": "2026-04-23",
-     "repository_url": "https://github.com/mastra-ai/mastra",
-     "documentation_url": null,
-     "implementation": "hybrid",
-     "mechanism": "prevents",
-     "how": "Observational Memory compresses old messages into observations so the agent reads what matters instead of stale tool output over long sessions.",
-     "evidence_url": "https://mastra.ai/docs/memory/observational-memory",
-     "runs_on_finished_change": false,
-     "integration_surfaces": [
-      "library"
-     ]
-    },
     {
      "id": "opik",
      "name": "opik",
-     "stars": 18988,
-     "stars_updated_at": "2026-04-23",
+     "stars": 23482,
+     "stars_updated_at": "2026-11-21",
      "repository_url": "https://github.com/comet-ml/opik",
      "documentation_url": null,
      "implementation": "hybrid",
@@ -45706,8 +45606,8 @@
     {
      "id": "deepeval",
      "name": "DeepEval",
-     "stars": 14938,
-     "stars_updated_at": "2026-04-23",
+     "stars": 19587,
+     "stars_updated_at": "2026-11-21",
      "repository_url": "https://github.com/confident-ai/deepeval",
      "documentation_url": null,
      "implementation": "llm_based",
@@ -45723,8 +45623,8 @@
     {
      "id": "arize-phoenix",
      "name": "Arize Phoenix",
-     "stars": 9394,
-     "stars_updated_at": "2026-04-23",
+     "stars": 12368,
+     "stars_updated_at": "2026-11-21",
      "repository_url": "https://github.com/Arize-ai/phoenix",
      "documentation_url": "https://arize.com/docs/phoenix",
      "implementation": "hybrid",
@@ -45740,8 +45640,8 @@
     {
      "id": "trulens",
      "name": "TruLens",
-     "stars": 3266,
-     "stars_updated_at": "2026-04-23",
+     "stars": 3665,
+     "stars_updated_at": "2026-11-21",
      "repository_url": "https://github.com/truera/trulens",
      "documentation_url": null,
      "implementation": "llm_based",
@@ -45844,8 +45744,8 @@
   },
   {
    "path": "bench/kitbuilder/star_modes.json",
-   "sha256": "95009397dc168ad11eeb31c25965e00b9faa4628b63f884fb0a135b20bd67e9a",
-   "bytes": 7441
+   "sha256": "e13520f185f36ecf0ed644ed00d38c0698ff0f731b7330a4af84e41069269add",
+   "bytes": 3284
   },
   {
    "path": "bench/logic_error/published/extras.json",

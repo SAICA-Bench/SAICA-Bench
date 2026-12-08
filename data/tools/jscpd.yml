@@ -1,0 +1,71 @@
+id: jscpd
+name: jscpd
+tagline: Duplicate code detector for 220+ languages, with a duplication threshold and a clone baseline that can fail CI.
+description: >
+  jscpd finds copy-pasted code. It tokenises each of its 224 supported
+  formats by that language's own rules and finds repeated token sequences
+  across files with a rolling Rabin-Karp hash; opt-in passes find copies
+  with renamed identifiers or a few edited lines, and an experimental one
+  uses a code embedding model to find functions that do the same thing
+  written differently. A duplication `--threshold` or a clone baseline
+  (`--fail-on-new-clones`) fails the run, so it can gate CI. Ships as a
+  self-contained binary (npm, PyPI, Cargo, Homebrew, Docker), a GitHub
+  Action that uploads SARIF, pre-commit hooks and an MCP server. Free and
+  open source (MIT), maintained by Andrey Kucherenko.
+
+first_released: 2013-06-03
+upstream_pushed_at: 2026-12-08
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: kucherenko
+repository_url: https://github.com/kucherenko/jscpd
+documentation_url: https://jscpd.dev
+license: MIT
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - dependency_blindness
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+  - mcp_server
+implements_techniques:
+  - clone-detection
+  - ci-gating
+
+security_notes: >
+  Runs locally. The experimental `--semantic` pass embeds functions either
+  with a model jscpd runs itself (after `jscpd --semantic-download`) or by
+  sending them to an OpenAI-compatible API that you configure.
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous for
+  dependency_blindness: code an agent copies instead of reusing shows up as
+  a clone. The README calls it a "Duplicate code detector for 220+
+  languages" that "finds duplicated token sequences across files", and its
+  clone baseline "fails the build on regressions"
+  (https://github.com/kucherenko/jscpd). This is the basis on which the
+  2026-11-20 tag audit kept dependency_blindness for sentrux (duplicate
+  function bodies). Like sentrux it finds copies inside the scanned code,
+  not re-implementations of a library function.
+stars: 6668
+stars_updated_at: '2026-12-07'
+
+editorial_notes: >
+  first_released is the first npm release, 0.1.1 (2013-06-03); the latest
+  release checked was v5.4.3 (2026-11-08). Version 5 is a Rust engine
+  shipped as a self-contained binary.
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

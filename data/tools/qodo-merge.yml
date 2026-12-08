@@ -1,0 +1,81 @@
+id: qodo-merge
+name: Qodo Code Review
+tagline: Qodo's multi-agent pull-request reviewer (formerly Qodo Merge), with requirement checks against linked tickets.
+description: >
+  Qodo Code Review, formerly Qodo Merge, reviews each pull request with
+  several agents and posts findings by type: bugs, security issues,
+  violations of the organisation's Review Standards, requirement gaps
+  against a linked ticket or spec, and changes that break related
+  repositories. It is installed on GitHub, GitLab, Bitbucket, Azure DevOps
+  or Gerrit, as multi-tenant SaaS, single-tenant or on-premises. Pricing
+  (qodo.ai/pricing, 2026-12-07): usage-based, not per seat; Pro Team $30 a
+  month for 2,000 credits ($0.015 per credit, pooled across the team, "~19
+  PR reviews"); Enterprise custom pricing; a 14-day free trial; free access
+  for qualified open-source projects.
+
+first_released: 2023-11-16
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: qodo-ai
+documentation_url: https://docs.qodo.ai/code-review
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: full_hitl
+implementation: llm_based
+
+addresses_failure_modes:
+  - logic_error
+  - security_vulnerability
+  - incomplete_execution
+  - scope_creep
+
+locus_of_control:
+  - environment
+  - human
+
+integration_surfaces:
+  - ci_app
+implements_techniques:
+  - pr-review
+
+security_notes: >
+  Deployment models per Qodo's documentation: multi-tenant, single-tenant
+  and on-premises.
+
+inclusion_rationale: >
+  Occupies detection × post_generation × full_hitl as a hosted AI reviewer:
+  it comments and people decide. Tags rest on Qodo's documentation; the
+  finding types are defined in the analytics reference
+  (https://docs.qodo.ai/governance/code-review-analytics).
+  logic_error: "Bug: Logic errors, edge cases, and anti-patterns in the
+  change."
+  security_vulnerability: "Security: A vulnerability in the change, such as
+  an OWASP or CWE-class issue."
+  incomplete_execution: "Requirement gap: The pull request does not fully
+  implement a requirement from its linked ticket or specification."
+  Requirement gaps come from the Spec Agent, a research preview
+  (https://docs.qodo.ai/code-review/view-requirement-gaps-in-findings);
+  with a ticketing integration the review also reports "Missing or
+  incomplete requirements", on by default
+  (https://docs.qodo.ai/integrations/ticketing-integrations).
+  scope_creep: the option `check_pr_additional_content`: "When enabled, Qodo
+  flags changes that appear unrelated to the stated intent and notes them
+  in the review. This setting is disabled by default." (same page).
+  The last two tags need a linked ticket or spec.
+
+editorial_notes: >
+  The id keeps the name the product had when it was proposed for the
+  catalogue; Qodo's documentation lists Qodo Merge and PR-Agent among its
+  historical names and calls the current product Qodo Review (v2), shown
+  as Qodo Code Review on GitHub. The open-source PR-Agent is a separate
+  record (pr-agent). No public repository. first_released is the creation
+  date of the Qodo Code Review GitHub App (GitHub API,
+  apps/qodo-code-review, 2023-11-16).
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

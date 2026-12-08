@@ -1,0 +1,72 @@
+id: pip-audit
+name: pip-audit
+tagline: Scans Python environments, requirements files and projects for packages with known vulnerabilities.
+description: >
+  pip-audit checks a Python environment, a requirements file or a local
+  project (pyproject.toml or pylock files) for packages with known
+  vulnerabilities, using the Python Packaging Advisory Database through the
+  PyPI JSON API, or OSV. It reports each advisory with the versions that fix
+  it, can upgrade vulnerable packages (`--fix`) and can emit a CycloneDX
+  SBOM. Runs as a CLI, an official GitHub Action and a pre-commit hook.
+  Created by Trail of Bits with support from Google and maintained under
+  the Python Packaging Authority; free and open source (Apache-2.0).
+
+first_released: 2021-10-28
+upstream_pushed_at: 2026-12-01
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: pypa
+repository_url: https://github.com/pypa/pip-audit
+documentation_url: https://github.com/pypa/pip-audit#readme
+license: Apache-2.0
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - security_vulnerability
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+implements_techniques:
+  - dependency-cve-scan
+  - cve-advisory-matching
+  - sbom-generation
+
+security_notes: >
+  Auditing a requirements file runs a dependency resolution like an
+  install: the README says `pip-audit -r INPUT` "is functionally equivalent
+  to `pip install -r INPUT`, with a small amount of non-security
+  isolation", and advises "If you wouldn't `pip install` it, you should not
+  `pip audit` it."
+
+supervises_targets:
+  - pypi
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous for
+  security_vulnerability in Python dependencies, the check that earned
+  dependabot the same tag in the 2026-11-20 tag audit (dependency-CVE
+  alerts). The README: "pip-audit is a tool for scanning Python
+  environments for packages with known vulnerabilities."
+  (https://github.com/pypa/pip-audit). Not tagged supply_chain_attack, on
+  the README's own words: "you must not assume that pip-audit will defend
+  you against malicious packages."
+stars: 1423
+stars_updated_at: '2026-12-07'
+
+editorial_notes: >
+  first_released is v0.0.1 (2021-10-28; a release candidate came out on
+  2021-09-16); the latest release checked was v2.10.1 (2026-06-10).
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

@@ -260,7 +260,7 @@ def test_real_corpus_distribution_is_not_pathological() -> None:
         counts[compute_maturity(doc, as_of=as_of).band] += 1
 
     total = sum(counts.values())
-    # 49 tools after the 2026-11 tag audit; keep a floor so the skew check
+    # 34 tools since 2026-12-07; keep a floor so the skew check
     # below stays statistically meaningful.
     assert total >= 30, "expected >= 30 tools in corpus"
     assert all(

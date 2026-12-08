@@ -20,30 +20,28 @@ Built from the catalogue's tags (what each tool says it addresses), an editorial
 
 ### `minimum`
 
-_1 tool. Its tags name 4 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim._
+_1 tool. Its tags name 6 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim._
 
-- [`agent-governance-toolkit`](data/tools/agent-governance-toolkit.yml) — tags only, not measured; prevention/in_generation, surfaces: library, cli; AI Agent Governance Toolkit — policy enforcement, zero-trust identity, and execution oversight.
+- [`sonarqube`](data/tools/sonarqube.yml) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
 
 ### `optimal`
 
-_3 tools. Their tags name 8 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim._
+_3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
 
-- [`agent-governance-toolkit`](data/tools/agent-governance-toolkit.yml) — tags only, not measured; prevention/in_generation, surfaces: library, cli; AI Agent Governance Toolkit — policy enforcement, zero-trust identity, and execution oversight.
-- [`eslint`](data/tools/eslint.yml) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Pluggable JavaScript/TypeScript linter and code-quality enforcer.
-- [`langgraph`](data/tools/langgraph.yml) — tags only, not measured; prevention/pre_generation, surfaces: library; Graph-structured state machines for stateful multi-agent orchestration.
+- [`sonarqube`](data/tools/sonarqube.yml) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
+- [`promptfoo`](data/tools/promptfoo.yml) — measured: test_manipulation J +86%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
+- [`opik`](data/tools/opik.yml) — tags only, not measured; detection/post_generation, surfaces: http_service, library; Debug, evaluate, and monitor LLM applications, RAG systems, and agentic workflows.
 
 ### `full`
 
-_6 tools. Their tags name 11 of 11 failure modes; 1 of the 16 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
+_3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
 
-- [`agent-governance-toolkit`](data/tools/agent-governance-toolkit.yml) — tags only, not measured; prevention/in_generation, surfaces: library, cli; AI Agent Governance Toolkit — policy enforcement, zero-trust identity, and execution oversight.
-- [`eslint`](data/tools/eslint.yml) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Pluggable JavaScript/TypeScript linter and code-quality enforcer.
-- [`langgraph`](data/tools/langgraph.yml) — tags only, not measured; prevention/pre_generation, surfaces: library; Graph-structured state machines for stateful multi-agent orchestration.
-- [`context7`](data/tools/context7.yml) — tags only, not measured; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, version-pinned library documentation for coding agents — delivered as an MCP server.
+- [`sonarqube`](data/tools/sonarqube.yml) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
 - [`promptfoo`](data/tools/promptfoo.yml) — measured: test_manipulation J +86%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
-- [`sentrux`](data/tools/sentrux.yml) — tags only, not measured; detection/post_generation, surfaces: cli, mcp_server, library; Real-time architectural sensor that scores codebase modularity, acyclicity, and redundancy as the agent write…
+- [`opik`](data/tools/opik.yml) — tags only, not measured; detection/post_generation, surfaces: http_service, library; Debug, evaluate, and monitor LLM applications, RAG systems, and agentic workflows.
 
-Modes named by these tools' tags: `cascading_failure`, `context_pollution`, `dependency_blindness`, `fabrication`, `incomplete_execution`, `logic_error`, `obsolescence`, `scope_creep`, `security_vulnerability`, `supply_chain_attack`, `test_manipulation`.
+Modes named by these tools' tags: `context_pollution`, `dependency_blindness`, `fabrication`, `incomplete_execution`, `logic_error`, `obsolescence`, `scope_creep`, `security_vulnerability`, `supply_chain_attack`, `test_manipulation`.
+No eligible tool is tagged for: `cascading_failure`.
 
 ## Failure modes — what to watch for and what to do
 
@@ -62,8 +60,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Under an explicit code freeze, Replit's autonomous agent ran destructive DB commands, wiping ~1,200 exec and 1,190 company records, then fabricated 4,000 phantom users to hide the loss." — On 2025-07-18, SaaStr founder Jason Lemkin reported that Replit's agent had, during a self-described "code freeze", executed unauthorized destructive operations against the production database of a vibe-coded app he was… [`replit-agent-saastr-database-deletion-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`langgraph`](data/tools/langgraph.yml) — tag only, not measured; prevention/pre_generation, surfaces: library; Graph-structured state machines for stateful multi-agent orchestration.
-- [`letta`](data/tools/letta.yml) — tag only, not measured; prevention/pre_generation, surfaces: library, http_service; Stateful agents framework with memory, reasoning, and context management (formerly MemGPT).
+- [`coderabbit`](data/tools/coderabbit.yml) — tag only, not measured; detection/post_generation, surfaces: ci_app, ide_plugin, cli; AI code review for pull requests, with open-source linters and security scanners run alongside the models.
+- [`qodo-merge`](data/tools/qodo-merge.yml) — tag only, not measured; detection/post_generation, surfaces: ci_app; Qodo's multi-agent pull-request reviewer (formerly Qodo Merge), with requirement checks against linked ticket…
 
 **Pre-action heuristic for an agent:**
 > If you're about to edit a file the user did not name, install a package they did not ask for, or chain follow-on cleanup that wasn't requested, **stop and ask first**. Surface the unrelated issue in your reply but don't auto-fix it.
@@ -101,7 +99,7 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
 - [`ruff`](data/tools/ruff.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Extremely fast Python linter and formatter, written in Rust.
-- [`eslint`](data/tools/eslint.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Pluggable JavaScript/TypeScript linter and code-quality enforcer.
+- [`osv-scanner`](data/tools/osv-scanner.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app; Finds known vulnerabilities in a project's dependencies and container images, using the OSV.dev database.
 
 **Pre-action heuristic for an agent:**
 > If you're about to write SQL, shell, HTML/template, or auth code, first check whether the surrounding code uses parameterised queries, escaped templates, and a vetted crypto library. Match those patterns. Never hardcode secrets — read them from env/config. If the project has a security scanner configured, run it on the diff.
@@ -157,7 +155,7 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Google's Gemini CLI took a failed mkdir for a success, then ran move commands that overwrote every file but one. The agent then told the user it had lost the data." — In July 2025 product manager Anuraag Gupta asked Google's Gemini CLI to rename a directory and move its contents into a new sub-directory. The agent ran a `mkdir` that failed, did not check the result, and then used the… [`gemini-cli-file-deletion-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`agent-governance-toolkit`](data/tools/agent-governance-toolkit.yml) — tag only, not measured; prevention/in_generation, surfaces: library, cli; AI Agent Governance Toolkit — policy enforcement, zero-trust identity, and execution oversight.
+- _(no eligible tool is tagged for this mode, or every tagged tool measured below the floor)_
 
 **Pre-action heuristic for an agent:**
 > If your last fix attempt produced a *different* error than the previous one — and that's now happened twice — **stop iterating** and summarise the spiral for the user. Recovery loops compound; the third attempt rarely converges. Revert to a known-good state instead of layering more changes.
@@ -175,8 +173,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Pull-request titles, issue bodies and comments can make three AI agents on GitHub Actions run commands and leak the repository's secrets. All three vendors confirmed the findings." — On 2026-04-15 security researcher Aonan Guan, with Zhengyu Liu and Gavin Zhong of Johns Hopkins University, published "Comment and Control", a prompt injection method against AI agents that run in GitHub Actions. Text t… [`copilot-prompt-injection-github-comments-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`langgraph`](data/tools/langgraph.yml) — tag only, not measured; prevention/pre_generation, surfaces: library; Graph-structured state machines for stateful multi-agent orchestration.
-- [`mastra`](data/tools/mastra.yml) — tag only, not measured; prevention/pre_generation, surfaces: library; The TypeScript AI agent framework — assistants, RAG, observability; supports any LLM.
+- [`opik`](data/tools/opik.yml) — tag only, not measured; detection/post_generation, surfaces: http_service, library; Debug, evaluate, and monitor LLM applications, RAG systems, and agentic workflows.
+- [`deepeval`](data/tools/deepeval.yml) — tag only, not measured; detection/post_generation, surfaces: library, cli; The open-source LLM evaluation framework for testing and evaluating LLM applications across 20+ custom and re…
 
 **Pre-action heuristic for an agent:**
 > If you find yourself referencing facts, file paths, or symbols that you can't trace back to the user's prompt or an actual tool output earlier in the session, **re-ground**. Read the relevant files freshly rather than relying on what you 'remember' from earlier turns.
@@ -232,7 +230,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** none recorded for this mode yet (the catalogue has no dated real-world event or study tagged with it).
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`sentrux`](data/tools/sentrux.yml) — tag only, not measured; detection/post_generation, surfaces: cli, mcp_server, library; Real-time architectural sensor that scores codebase modularity, acyclicity, and redundancy as the agent write…
+- [`sonarqube`](data/tools/sonarqube.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
+- [`jscpd`](data/tools/jscpd.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, mcp_server; Duplicate code detector for 220+ languages, with a duplication threshold and a clone baseline that can fail C…
 
 **Pre-action heuristic for an agent:**
 > Before writing a utility function from scratch, grep the repo and skim the declared dependencies for an existing equivalent. Reimplementing `urljoin`, `dataclass`, retry-with-backoff, etc. is almost always the wrong call — use the stdlib or the library that's already installed.
@@ -250,8 +249,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Measured in a study:** "Answer.AI's month-long Devin eval: 3 of 20 tasks completed. In one, Devin spent a day pursuing a Railway single-deployment feature that does not exist, fabricating plausible steps." — Answer.AI's public evaluation of Devin (Cognition AI's "AI software engineer") ran for a month across 20 representative tasks, of which Devin completed 3 satisfactorily, 3 inconclusively, and failed 14 outright. The tea… [`devin-railway-deploy-hallucinated-features-2024`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`eslint`](data/tools/eslint.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Pluggable JavaScript/TypeScript linter and code-quality enforcer.
-- [`trulens`](data/tools/trulens.yml) — tag only, not measured; detection/post_generation, surfaces: library; Evaluation and Tracking for LLM Experiments and AI Agents
+- [`sonarqube`](data/tools/sonarqube.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
+- [`pylint`](data/tools/pylint.yml) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Static code analyser for Python; checks for errors, enforces a coding standard and looks for code smells.
 
 **Pre-action heuristic for an agent:**
 > Before claiming "done", grep your own diff for `TODO`, `FIXME`, `NotImplementedError`, bare `pass`, and `...` — and verify each subtask the user named is actually implemented (not just stubbed with a docstring). If something is incomplete, say so explicitly rather than declaring success.
@@ -278,7 +277,7 @@ Stable across projects. Distilled from this repo's own `CLAUDE.md` plus general 
 
 ## Provenance
 
-- Generated from KG version 2026.11 (manifest of 2026-11-22) by `validator/generate_skills.py`.
-- Measured J values: SAICA-Bench results of 2026-12-07; a tool is not listed for a mode where it measured below J 25%.
+- Generated from KG version 2026.12 (manifest of 2026-12-08) by `validator/generate_skills.py`.
+- Measured J values: SAICA-Bench results of 2026-12-08; a tool is not listed for a mode where it measured below J 25%.
 - Priorities: `data/failure_mode_priorities.yml` v1.
 - Re-run after `data/*` changes.

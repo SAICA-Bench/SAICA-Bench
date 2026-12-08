@@ -31,7 +31,6 @@ documented_by: []
 
 mitigated_by:
 - guardrails-ai
-- nemo-guardrails
 
 notes: >
   A scenario described by its own source as one possible attack; nothing
@@ -41,4 +40,5 @@ notes: >
   blog post Microsoft published with the paper; the quoted instruction was
   reworded to match the paper; `harm_class` was "security_breach". A
   demonstrated case of the same kind is
-  copilot-prompt-injection-github-comments-2025.
+  copilot-prompt-injection-github-comments-2025. nemo-guardrails was
+  removed from `mitigated_by` on 2026-12-07, when it left the catalogue.

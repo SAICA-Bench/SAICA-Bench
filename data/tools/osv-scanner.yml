@@ -1,0 +1,79 @@
+id: osv-scanner
+name: OSV-Scanner
+tagline: Finds known vulnerabilities in a project's dependencies and container images, using the OSV.dev database.
+description: >
+  OSV-Scanner, from Google, reads lockfiles and manifests (19+ lockfile
+  types in 11+ ecosystems, among them Python, JavaScript, Go, Java and
+  Rust) and container images, and matches each package version against
+  OSV.dev, the open-source vulnerability database. Optional call analysis
+  checks whether a vulnerable function is actually used; guided
+  remediation (experimental) suggests version upgrades; it can also check
+  licences and scan offline against a downloaded database. Free and open
+  source (Apache-2.0). Runs as a CLI and as reusable GitHub Actions
+  workflows, which fail when vulnerabilities are found.
+
+first_released: 2022-12-13
+upstream_pushed_at: 2026-12-08
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: google
+repository_url: https://github.com/google/osv-scanner
+documentation_url: https://google.github.io/osv-scanner/
+license: Apache-2.0
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - security_vulnerability
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+implements_techniques:
+  - dependency-manifest-scan
+  - dependency-cve-scan
+  - cve-advisory-matching
+  - container-scan
+
+security_notes: >
+  By default it queries the OSV.dev API; per the README, "Data sent
+  includes package names, versions, ecosystems, and file hashes." The
+  `--offline` mode disables network requests and scans against a local
+  database.
+
+supervises_targets:
+  - pypi
+  - npm
+  - go-modules
+  - maven
+  - cargo
+  - container-images
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous for
+  security_vulnerability in dependencies, the check that earned dependabot
+  the same tag in the 2026-11-20 tag audit (dependency-CVE alerts). The
+  README: "Use OSV-Scanner to find existing vulnerabilities affecting your
+  project's dependencies." (https://github.com/google/osv-scanner). Unlike
+  dependabot and renovate it opens no pull requests and runs on any
+  checkout, so it can check a finished change in CI. Not tagged
+  supply_chain_attack: its documentation describes matching published
+  vulnerabilities, not detecting malicious or made-up packages.
+stars: 11733
+stars_updated_at: '2026-12-07'
+
+editorial_notes: >
+  first_released is v1.0.0 (2022-12-13); the latest release checked was
+  v2.7.1 (2026-11-09).
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

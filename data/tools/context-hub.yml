@@ -43,10 +43,6 @@ security_notes: >
 signed_manifest: false
 openssf_scorecard_score:
 
-composes_with:
-  - pydantic-ai
-  - e2b
-
 inclusion_rationale: >
   Occupies a previously unfilled cell in the grid (prevention ×
   pre_generation × fully_autonomous, targeting obsolescence). Directly

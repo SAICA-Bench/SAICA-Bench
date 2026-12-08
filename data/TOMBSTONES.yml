@@ -939,3 +939,257 @@ tombstones:
       Duplicate record of the same paper (arXiv 2504.12608); references were
       pointed at the kept record.
     successor: liu-2025-code-copycat-conundrum-demystifying
+
+  # --- 2026-12-07: catalog narrowed to tools that can check a finished change ---
+
+  - id: agent-governance-toolkit
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a policy enforcement toolkit for agents at run time, cannot.
+    successor: null
+
+  - id: agno
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a multi-agent framework, cannot.
+    successor: null
+
+  - id: ai-infra-guard
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an AI red-teaming platform, cannot.
+    successor: null
+
+  - id: autogen
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a multi-agent framework, cannot.
+    successor: null
+
+  - id: bifrost
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an AI gateway with guardrails, cannot.
+    successor: null
+
+  - id: browser-use
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a browser automation library for agents, cannot.
+    successor: null
+
+  - id: copilotkit
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an agent UI framework, cannot.
+    successor: null
+
+  - id: daytona
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a sandboxed development environment, cannot.
+    successor: null
+
+  - id: e2b
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a code execution sandbox, cannot.
+    successor: null
+
+  - id: flowise
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a visual agent builder, cannot.
+    successor: null
+
+  - id: garak
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an LLM vulnerability scanner, cannot.
+    successor: null
+
+  - id: langgraph
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an agent orchestration framework, cannot.
+    successor: null
+
+  - id: letta
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a stateful agent framework, cannot.
+    successor: null
+
+  - id: litellm
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an LLM proxy and SDK, cannot.
+    successor: null
+
+  - id: mastra
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a TypeScript agent framework, cannot.
+    successor: null
+
+  - id: mcp-toolbox
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a database MCP server, cannot.
+    successor: null
+
+  - id: mlflow
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an ML and LLM evaluation platform, cannot.
+    successor: null
+
+  - id: modal
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a serverless code sandbox, cannot.
+    successor: null
+
+  - id: nemo-guardrails
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a programmable guardrails framework for LLM applications, cannot.
+    successor: null
+
+  - id: nono
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, an agent sandbox, cannot.
+    successor: null
+
+  - id: playwright-mcp
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a browser automation MCP server, cannot.
+    successor: null
+
+  - id: pydantic-ai
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a typed agent framework, cannot.
+    successor: null
+
+  - id: pyrit
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a generative-AI risk-testing tool, cannot.
+    successor: null
+
+  - id: smolagents
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a code-agent library, cannot.
+    successor: null
+
+  - id: superagent
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: the catalog keeps only tools
+      that can check finished code (a change after the agent has
+      stopped). This one, a security layer for AI applications, cannot.
+    successor: null
+
+  - id: eslint
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: ESLint, a JavaScript and
+      TypeScript linter, does not fit the samples SAICA-Bench uses.
+    successor: null
+
+  - id: pytest
+    kind: tool
+    removed_on: 2026-12-07
+    reason: >
+      Maintainer's decision of 2026-12-07: pytest, a Python test
+      framework, does not fit the samples SAICA-Bench uses.
+    successor: null
+
+  - id: fabrication-resistant-python-agent
+    kind: recipe
+    removed_on: 2026-12-07
+    reason: >
+      Its stack was context-hub, pydantic-ai, e2b and pytest. The last
+      three left the catalog on 2026-12-07, and a recipe needs at least
+      two catalog tools (context-hub alone also does not address
+      logic_error, which the recipe targeted). It was not rebuilt from
+      other tools: choosing a replacement is an editorial decision.
+    successor: null

@@ -1,0 +1,77 @@
+id: claude-code-review
+name: Claude Code Review
+tagline: Anthropic's managed reviewer for GitHub pull requests; several agents look for bugs and a verification step checks each finding.
+description: >
+  Code Review, part of Claude Code, reviews pull requests in GitHub
+  repositories, including GitHub Enterprise Server, on Anthropic
+  infrastructure: several agents read the diff and the surrounding code, a
+  verification step filters out false positives, and the findings are
+  posted as inline comments ranked by severity, with a "Claude Code Review"
+  check run. A review does not approve or block a pull request by itself.
+  An Owner turns it on by installing the Claude GitHub App; it needs a Team
+  or Enterprise plan. Billing: no flat per-review price; reviews are billed
+  on token usage through usage credits, separately from the plan's included
+  usage, and an organization can set a monthly spend limit. Claude Code's
+  `/code-review` command runs a review in a developer's own session, on any
+  plan.
+
+first_released: 2026-03-09
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: anthropic
+documentation_url: https://code.claude.com/docs/en/code-review
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: full_hitl
+implementation: llm_based
+
+addresses_failure_modes:
+  - logic_error
+  - security_vulnerability
+
+locus_of_control:
+  - environment
+  - human
+
+integration_surfaces:
+  - ci_app
+  - cli
+implements_techniques:
+  - pr-review
+
+security_notes: >
+  Runs on Anthropic infrastructure. Inside a review, access to the
+  repository is read-only and a review does not push commits; it reads the
+  diff and the surrounding code without building or running it. It follows
+  `REVIEW.md` from the base or default branch, never from the pull
+  request's own changes. Not available to organizations with Zero Data
+  Retention or the HIPAA configuration.
+
+inclusion_rationale: >
+  Occupies detection × post_generation × full_hitl as a hosted AI reviewer:
+  it comments and people decide. Tags rest on the Code Review
+  documentation (https://code.claude.com/docs/en/code-review): "Several
+  agents read each change alongside the surrounding code, looking for
+  issues such as logic errors, security vulnerabilities, or broken edge
+  cases." By default it "focuses on correctness: bugs that would break
+  production"; `REVIEW.md` and `CLAUDE.md` files change what it flags. The
+  same page warns: "A review with no findings doesn't mean your code is
+  error-free or secure." The local `/code-review` command "looks for
+  correctness bugs" (https://code.claude.com/docs/en/code-review-local).
+
+editorial_notes: >
+  No public repository: the review runs as a managed service. Launched as a
+  research preview for Team and Enterprise plans on 2026-03-09
+  (https://claude.com/resources/articles/code-review); generally available
+  since 2026-10-15
+  (https://claude.com/changelog/code-review-generally-available). The
+  local `/code-review` command, a skill bundled with Claude Code, is
+  described in this record rather than in a separate one.
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

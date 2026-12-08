@@ -1,0 +1,105 @@
+id: sonarqube
+name: SonarQube Community Build
+tagline: The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with a quality gate.
+description: >
+  SonarQube Community Build is "the free, open-source edition of the
+  SonarQube platform". A scanner run in CI analyses the code against a
+  quality profile such as the built-in "Sonar way", and the self-managed
+  server tracks issues, duplication and coverage per project. The built-in
+  quality gate fails when new code introduces issues or more than 3.0%
+  duplication (among other conditions), and its status can fail the CI
+  pipeline. The Community Build covers a subset of the 40+ languages of
+  the paid editions (SonarQube Server, SonarQube Cloud), which add branch
+  and pull-request analysis, taint analysis and dependency (SCA) scanning.
+  Free: the server is LGPL-3.0 and its language analyzers are
+  source-available.
+
+first_released: 2024-12-02
+upstream_pushed_at: 2026-12-07
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: sonarsource
+repository_url: https://github.com/SonarSource/sonarqube
+documentation_url: https://docs.sonarsource.com/sonarqube-community-build/
+license: LGPL-3.0
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - fabrication
+  - logic_error
+  - security_vulnerability
+  - incomplete_execution
+  - obsolescence
+  - dependency_blindness
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+  - http_service
+implements_techniques:
+  - static-analysis
+  - lint-rule-engine
+  - clone-detection
+  - ci-gating
+
+security_notes: >
+  Self-managed: the scanner runs on your CI machines and sends its results
+  to your own SonarQube server.
+
+supervises_targets:
+  - python
+  - java
+  - javascript
+  - typescript
+  - csharp
+  - go
+  - php
+  - kotlin
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous with a gate: the
+  quality gate turns findings in new code into pass or fail. Tags rest on
+  rules of the Python "Sonar way" profile, quoted from the rule metadata in
+  the sonar-python repository
+  (https://github.com/SonarSource/sonar-python/tree/master/python-checks/src/main/resources/org/sonar/l10n/py/rules/python,
+  files named after the rule key), and on the quality gate.
+  fabrication: S3827 "Variables, classes and functions should be defined
+  before being used" (bug).
+  logic_error: S1764 "Identical expressions should not be used on both
+  sides of a binary operator" (bug): "Using the same value on either side
+  of a binary operator is almost always a mistake."
+  security_vulnerability: S4423 "Weak SSL/TLS protocols should not be used"
+  and S2068 "Credentials should not be hard-coded" (vulnerabilities).
+  Injection rules need taint analysis, which only the paid editions have.
+  incomplete_execution: S1135 "Track uses of "TODO" tags", because "these
+  TODO tags sometimes get overlooked or forgotten, leading to incomplete or
+  unfinished code".
+  obsolescence: S6730 "Deprecated NumPy aliases of built-in types should
+  not be used" and S9076 "Deprecated pytest.yield_fixture should be
+  replaced with pytest.fixture".
+  dependency_blindness: the "Sonar way" gate condition "Duplication in the
+  new code is less than or equal to 3.0%"
+  (https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates).
+stars: 11243
+stars_updated_at: '2026-12-07'
+
+editorial_notes: >
+  first_released is the first release under the Community Build name,
+  24.12.0.100206 (2024-12-02); the open-source platform itself is older
+  (SonarSource dates it to 2007, as Sonar). The latest release checked was
+  26.12.0.136340 (2026-12-03). `license` is that of the repository; the
+  bundled language analyzers, such as sonar-python, are under the SONAR
+  Source-Available License v1.0.
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

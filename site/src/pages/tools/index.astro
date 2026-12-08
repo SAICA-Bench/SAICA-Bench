@@ -31,7 +31,7 @@ const implValues = Object.keys(FACET_LABELS.implementation).filter((v) => tools.
 
 const measuredIds = new Set(tools.filter((t) => measuredFor(t.id).length > 0).map((t) => t.id));
 const description = clip(
-  `${tools.length} supervision tools for AI coding agents: linters, type checkers, AI code reviewers, eval frameworks, sandboxes, guardrails. ${measuredIds.size} measured on SAICA-Bench.`,
+  `${tools.length} supervision tools for AI coding agents: linters, type checkers, AI code reviewers, dependency scanners, eval frameworks, guardrails. ${measuredIds.size} measured on SAICA-Bench.`,
   155,
 );
 const jsonld = breadcrumbs([
@@ -49,7 +49,7 @@ function formatStars(n: number | undefined): string {
   <h1>Supervision tools for AI coding agents</h1>
   <p class="text-ink-muted mt-2">
     {tools.length} tools, most of them open source, that can supervise an AI coding agent: linters and type checkers, AI code
-    reviewers, LLM eval frameworks, sandboxes and guardrails. Each is classified by control paradigm (prevent, detect,
+    reviewers, dependency scanners, LLM eval frameworks and guardrails. Each is classified by control paradigm (prevent, detect,
     correct or recover), when it acts (before, during or after generation), how much human review it needs and how
     its check is carried out (a program, a model, or both), and tagged with the
     <a href="/failure-modes/">failure modes</a> it addresses. A tag is the catalog's claim, not a test result:

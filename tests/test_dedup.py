@@ -153,11 +153,11 @@ def checker_no_db() -> DupChecker:
 
 
 def test_check_url_hits_yaml_exact(checker_no_db: DupChecker):
-    hit = checker_no_db.check_url("https://github.com/pydantic/pydantic-ai")
+    hit = checker_no_db.check_url("https://github.com/microsoft/pyright")
     assert hit is not None
     assert hit.kind == "yaml"
-    assert hit.match_id == "pydantic-ai"
-    assert hit.match_url == "https://github.com/pydantic/pydantic-ai"
+    assert hit.match_id == "pyright"
+    assert hit.match_url == "https://github.com/microsoft/pyright"
     assert hit.similarity == 1.0
     assert hit.rule == "canonical_url"
 
@@ -165,10 +165,10 @@ def test_check_url_hits_yaml_exact(checker_no_db: DupChecker):
 def test_check_url_hits_yaml_after_normalization(checker_no_db: DupChecker):
     # trailing slash + uppercase + tree path all still hit the YAML entry.
     hit = checker_no_db.check_url(
-        "https://GitHub.com/Pydantic/pydantic-ai/tree/main/docs/"
+        "https://GitHub.com/Microsoft/pyright/tree/main/docs/"
     )
     assert hit is not None
-    assert hit.match_id == "pydantic-ai"
+    assert hit.match_id == "pyright"
     assert hit.rule == "canonical_url"
 
 
@@ -219,19 +219,20 @@ def test_check_url_hits_candidate(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_fuzzy_name_matches_pydantic_ai(checker_no_db: DupChecker):
-    # "PydanticAI" should fuzzy-match the YAML name "PydanticAI" trivially,
-    # and "pydantic-ai" should match at >= 90 too.
-    hit = checker_no_db.check_name("PydanticAI")
+def test_fuzzy_name_matches_guardrails_ai(checker_no_db: DupChecker):
+    # "GuardrailsAI" should fuzzy-match the YAML name "Guardrails AI", and
+    # "guardrails-ai" should match at >= 90 too. (pydantic-ai, the earlier
+    # example, left the catalog on 2026-12-07.)
+    hit = checker_no_db.check_name("GuardrailsAI")
     assert hit is not None
     assert hit.similarity >= 0.9
     assert hit.rule == "fuzzy_name"
-    assert hit.match_id == "pydantic-ai"
+    assert hit.match_id == "guardrails-ai"
 
-    hit2 = checker_no_db.check_name("pydantic-ai")
+    hit2 = checker_no_db.check_name("guardrails-ai")
     assert hit2 is not None
     assert hit2.similarity >= 0.9
-    assert hit2.match_id == "pydantic-ai"
+    assert hit2.match_id == "guardrails-ai"
 
 
 def test_fuzzy_name_returns_none_for_unrelated(checker_no_db: DupChecker):
@@ -240,10 +241,10 @@ def test_fuzzy_name_returns_none_for_unrelated(checker_no_db: DupChecker):
 
 def test_check_url_falls_back_to_fuzzy_name(checker_no_db: DupChecker):
     # Non-GitHub URL but name matches an indexed YAML.
-    hit = checker_no_db.check_url("https://example.com/whatever", name="PydanticAI")
+    hit = checker_no_db.check_url("https://example.com/whatever", name="GuardrailsAI")
     assert hit is not None
     assert hit.rule == "fuzzy_name"
-    assert hit.match_id == "pydantic-ai"
+    assert hit.match_id == "guardrails-ai"
 
 
 # ---------------------------------------------------------------------------

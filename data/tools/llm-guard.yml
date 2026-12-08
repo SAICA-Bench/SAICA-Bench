@@ -41,8 +41,7 @@ editorial_notes: >
   deprecated; no successor is named.
 inclusion_rationale: >
   Canonical runtime-guard toolkit: covers both directions (user→LLM and
-  LLM→user). Differentiated from nemo-guardrails by being library-first (no
-  DSL).
+  LLM→user), library-first (no DSL).
 provenance:
   source: bulk-curation-20260423
   ingested_at: '2026-04-23'

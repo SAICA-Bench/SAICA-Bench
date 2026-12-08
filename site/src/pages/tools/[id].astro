@@ -210,7 +210,7 @@ const urlParts = (u: string) => u.replace(/^https?:\/\//, '').split('/').map((se
       {tool.inclusion_rationale && (
         <>
           <h2>Why it's included</h2>
-          <p class="whitespace-pre-line leading-7"><InlineCode text={tool.inclusion_rationale} /></p>
+          <p class="whitespace-pre-line break-words leading-7"><InlineCode text={tool.inclusion_rationale} /></p>
         </>
       )}
 

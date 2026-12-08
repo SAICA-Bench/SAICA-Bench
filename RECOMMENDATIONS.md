@@ -7,7 +7,7 @@
 > For picks built from measured results only, use https://saica.ai/tool-coverage/.
 
 Pre-computed. Regenerate with `python -m validator.generate_recommendations`.
-Generated from KG version 2026.11 (manifest of 2026-11-22); benchmark results of 2026-12-07.
+Generated from KG version 2026.12 (manifest of 2026-12-08); benchmark results of 2026-12-08.
 
 ---
 
@@ -15,30 +15,29 @@ Generated from KG version 2026.11 (manifest of 2026-11-22); benchmark results of
 
 Tools are picked for how many weighted failure modes their tags name, times their popularity. See Method at the end.
 
-**One tool (`minimum`)** — 1 tool. Its tags name 4 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim.
+**One tool (`minimum`)** — 1 tool. Its tags name 6 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim.
 
 | Tool | Paradigm | Phase | Surfaces | Stars | Tagged for | Measured |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [agent-governance-toolkit](data/tools/agent-governance-toolkit.yml) | prevention | in_generation | library, cli | 6,590 | `security_vulnerability`, `scope_creep`, `supply_chain_attack`, `cascading_failure` | — |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | detection | post_generation | cli, ci_app, http_service | 11,243 | `fabrication`, `logic_error`, `security_vulnerability`, `incomplete_execution`, `obsolescence`, `dependency_blindness` | — |
 
-**Three tools (`optimal`)** — 3 tools. Their tags name 8 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim.
-
-| Tool | Paradigm | Phase | Surfaces | Stars | Tagged for | Measured |
-| --- | --- | --- | --- | ---: | --- | --- |
-| [agent-governance-toolkit](data/tools/agent-governance-toolkit.yml) | prevention | in_generation | library, cli | 6,590 | `security_vulnerability`, `scope_creep`, `supply_chain_attack`, `cascading_failure` | — |
-| [ESLint](data/tools/eslint.yml) | detection | post_generation | cli, ci_app, ide_plugin | 27,642 | `logic_error`, `security_vulnerability`, `fabrication`, `incomplete_execution` | — |
-| [LangGraph](data/tools/langgraph.yml) | prevention | pre_generation | library | 45,236 | `scope_creep`, `context_pollution` | — |
-
-**Widest reach of tags with the fewest tools (`full`)** — 6 tools. Their tags name 11 of 11 failure modes; 1 of the 16 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim.
+**Three tools (`optimal`)** — 3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim.
 
 | Tool | Paradigm | Phase | Surfaces | Stars | Tagged for | Measured |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [agent-governance-toolkit](data/tools/agent-governance-toolkit.yml) | prevention | in_generation | library, cli | 6,590 | `security_vulnerability`, `scope_creep`, `supply_chain_attack`, `cascading_failure` | — |
-| [ESLint](data/tools/eslint.yml) | detection | post_generation | cli, ci_app, ide_plugin | 27,642 | `logic_error`, `security_vulnerability`, `fabrication`, `incomplete_execution` | — |
-| [LangGraph](data/tools/langgraph.yml) | prevention | pre_generation | library | 45,236 | `scope_creep`, `context_pollution` | — |
-| [Context7](data/tools/context7.yml) | prevention | pre_generation | mcp_server, cli | 65,244 | `fabrication`, `obsolescence` | — |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | detection | post_generation | cli, ci_app, http_service | 11,243 | `fabrication`, `logic_error`, `security_vulnerability`, `incomplete_execution`, `obsolescence`, `dependency_blindness` | — |
 | [promptfoo](data/tools/promptfoo.yml) | detection | post_generation | cli, library, ci_app | 27,525 | `scope_creep`, `test_manipulation`, `supply_chain_attack` | test_manipulation J +86% |
-| [sentrux](data/tools/sentrux.yml) | detection | post_generation | cli, mcp_server, library | 3,344 | `dependency_blindness` | — |
+| [opik](data/tools/opik.yml) | detection | post_generation | http_service, library | 23,482 | `context_pollution` | — |
+
+**Widest reach of tags with the fewest tools (`full`)** — 3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim.
+
+| Tool | Paradigm | Phase | Surfaces | Stars | Tagged for | Measured |
+| --- | --- | --- | --- | ---: | --- | --- |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | detection | post_generation | cli, ci_app, http_service | 11,243 | `fabrication`, `logic_error`, `security_vulnerability`, `incomplete_execution`, `obsolescence`, `dependency_blindness` | — |
+| [promptfoo](data/tools/promptfoo.yml) | detection | post_generation | cli, library, ci_app | 27,525 | `scope_creep`, `test_manipulation`, `supply_chain_attack` | test_manipulation J +86% |
+| [opik](data/tools/opik.yml) | detection | post_generation | http_service, library | 23,482 | `context_pollution` | — |
+
+_No eligible tool is tagged for: `cascading_failure` (tools measured below the floor on a mode do not count for it)._
 
 ## By coding agent
 
@@ -70,7 +69,9 @@ Up to 3 tools per failure mode. Measured tools first; a row that says "tag only"
 
 | Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
 | --- | --- | --- | --- | --- | ---: | --- |
-| [sentrux](data/tools/sentrux.yml) | tag only, not measured | detection | post_generation | cli, mcp_server, library | 3,344 | Real-time architectural sensor that scores codebase modularity, acycl… |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | tag only, not measured | detection | post_generation | cli, ci_app, http_service | 11,243 | The free, self-managed edition of SonarQube; static analysis for bugs… |
+| [jscpd](data/tools/jscpd.yml) | tag only, not measured | detection | post_generation | cli, ci_app, mcp_server | 6,668 | Duplicate code detector for 220+ languages, with a duplication thresh… |
+| [Pylint](data/tools/pylint.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 5,750 | Static code analyser for Python; checks for errors, enforces a coding… |
 
 ### Logic error
 
@@ -78,31 +79,30 @@ Up to 3 tools per failure mode. Measured tools first; a row that says "tag only"
 | --- | --- | --- | --- | --- | ---: | --- |
 | [pr-agent](data/tools/pr-agent.yml) | measured J +53% | detection | post_generation | ci_app, cli | 16,537 | AI-powered tool for automated pull-request analysis, feedback, and su… |
 | [uqlm](data/tools/uqlm.yml) | measured J +52% | detection | post_generation | library | 1,215 | Uncertainty Quantification for Language Models. |
-| [ESLint](data/tools/eslint.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 27,642 | Pluggable JavaScript/TypeScript linter and code-quality enforcer. |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | tag only, not measured | detection | post_generation | cli, ci_app, http_service | 11,243 | The free, self-managed edition of SonarQube; static analysis for bugs… |
 
 ### Security vulnerability
 
 | Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
 | --- | --- | --- | --- | --- | ---: | --- |
 | [Ruff](data/tools/ruff.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 51,351 | Extremely fast Python linter and formatter, written in Rust. |
-| [ESLint](data/tools/eslint.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 27,642 | Pluggable JavaScript/TypeScript linter and code-quality enforcer. |
-| [Snyk](data/tools/snyk.yml) | tag only, not measured | detection | post_generation | cli, ci_app | 5,716 | Vulnerability scanning for code, dependencies, containers, and IaC. |
+| [OSV-Scanner](data/tools/osv-scanner.yml) | tag only, not measured | detection | post_generation | cli, ci_app | 11,733 | Finds known vulnerabilities in a project's dependencies and container… |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | tag only, not measured | detection | post_generation | cli, ci_app, http_service | 11,243 | The free, self-managed edition of SonarQube; static analysis for bugs… |
 
 ### Scope creep
 
 | Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
 | --- | --- | --- | --- | --- | ---: | --- |
-| [LangGraph](data/tools/langgraph.yml) | tag only, not measured | prevention | pre_generation | library | 45,236 | Graph-structured state machines for stateful multi-agent orchestratio… |
-| [letta](data/tools/letta.yml) | tag only, not measured | prevention | pre_generation | library, http_service | 25,510 | Stateful agents framework with memory, reasoning, and context managem… |
-| [browser-use](data/tools/browser-use.yml) | tag only, not measured | prevention | post_generation | library, web_app | 121,683 | Make websites accessible for AI agents. |
+| [CodeRabbit](data/tools/coderabbit.yml) | tag only, not measured | detection | post_generation | ci_app, ide_plugin, cli | — | AI code review for pull requests, with open-source linters and securi… |
+| [Qodo Code Review](data/tools/qodo-merge.yml) | tag only, not measured | detection | post_generation | ci_app | — | Qodo's multi-agent pull-request reviewer (formerly Qodo Merge), with… |
+| [promptfoo](data/tools/promptfoo.yml) | tag only, not measured | detection | post_generation | cli, library, ci_app | 27,525 | Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnera… |
 
 ### Context pollution
 
 | Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
 | --- | --- | --- | --- | --- | ---: | --- |
-| [LangGraph](data/tools/langgraph.yml) | tag only, not measured | prevention | pre_generation | library | 45,236 | Graph-structured state machines for stateful multi-agent orchestratio… |
-| [mastra](data/tools/mastra.yml) | tag only, not measured | prevention | pre_generation | library | 29,724 | The TypeScript AI agent framework — assistants, RAG, observability; s… |
-| [mlflow](data/tools/mlflow.yml) | tag only, not measured | detection | post_generation | http_service, library, cli | 28,924 | Open-source platform for the machine learning lifecycle — experiments… |
+| [opik](data/tools/opik.yml) | tag only, not measured | detection | post_generation | http_service, library | 23,482 | Debug, evaluate, and monitor LLM applications, RAG systems, and agent… |
+| [DeepEval](data/tools/deepeval.yml) | tag only, not measured | detection | post_generation | library, cli | 19,587 | The open-source LLM evaluation framework for testing and evaluating L… |
 
 ### Supply chain attack
 
@@ -114,16 +114,15 @@ Up to 3 tools per failure mode. Measured tools first; a row that says "tag only"
 
 ### Cascading failure
 
-| Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
-| --- | --- | --- | --- | --- | ---: | --- |
-| [agent-governance-toolkit](data/tools/agent-governance-toolkit.yml) | tag only, not measured | prevention | in_generation | library, cli | 6,590 | AI Agent Governance Toolkit — policy enforcement, zero-trust identity… |
+_(no eligible tool is tagged for this failure mode, or every tagged tool measured below the floor)_
 
 ### Incomplete execution
 
 | Tool | Evidence for this mode | Paradigm | Phase | Surfaces | Stars | What it is |
 | --- | --- | --- | --- | --- | ---: | --- |
-| [ESLint](data/tools/eslint.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 27,642 | Pluggable JavaScript/TypeScript linter and code-quality enforcer. |
-| [TruLens](data/tools/trulens.yml) | tag only, not measured | detection | post_generation | library | 3,665 | Evaluation and Tracking for LLM Experiments and AI Agents |
+| [SonarQube Community Build](data/tools/sonarqube.yml) | tag only, not measured | detection | post_generation | cli, ci_app, http_service | 11,243 | The free, self-managed edition of SonarQube; static analysis for bugs… |
+| [Pylint](data/tools/pylint.yml) | tag only, not measured | detection | post_generation | cli, ci_app, ide_plugin | 5,750 | Static code analyser for Python; checks for errors, enforces a coding… |
+| [CodeRabbit](data/tools/coderabbit.yml) | tag only, not measured | detection | post_generation | ci_app, ide_plugin, cli | — | AI code review for pull requests, with open-source linters and securi… |
 
 ### Test manipulation
 
@@ -140,13 +139,8 @@ These tools are tagged for the mode in the catalogue, but SAICA-Bench measured t
 | Tool | Failure mode | Why not listed |
 | --- | --- | --- |
 | [arize-phoenix](data/tools/arize-phoenix.yml) | `incomplete_execution` | measured J +6.6% |
-| [autogen](data/tools/autogen.yml) | `scope_creep` | upstream repository is archived |
 | [bandit](data/tools/bandit.yml) | `security_vulnerability` | measured J +1.3% |
-| [daytona](data/tools/daytona.yml) | `supply_chain_attack` | upstream repository is archived |
-| [daytona](data/tools/daytona.yml) | `security_vulnerability` | upstream repository is archived |
-| [daytona](data/tools/daytona.yml) | `scope_creep` | upstream repository is archived |
 | [deepeval](data/tools/deepeval.yml) | `incomplete_execution` | measured J +0.9% |
-| [flowise](data/tools/flowise.yml) | `scope_creep` | upstream repository is archived |
 | [llm-guard](data/tools/llm-guard.yml) | `security_vulnerability` | upstream repository is archived |
 | [llm-guard](data/tools/llm-guard.yml) | `fabrication` | upstream repository is archived |
 | [mypy](data/tools/mypy.yml) | `obsolescence` | measured J +14% |
@@ -167,7 +161,7 @@ These tools are tagged for the mode in the catalogue, but SAICA-Bench measured t
 Each failure mode has a weight (likelihood × impact) in `data/failure_mode_priorities.yml`, which describes its own numbers as: "editorial weights, no empirical calibration". They were set by hand; no likelihood comes from a count of real failures.
 
 Each tool has a **popularity** score: log10(GitHub stars + 1) plus an adjustment for the curated `maturity_status` (stable +0.5, experimental +0.2, at_risk -0.3, deprecated -1.0, abandoned -2.0). It says how widely a tool is used, not how well it works.
-Star counts in the tool files date from 2026-11-21 to 2026-11-21.
+Star counts in the tool files date from 2026-11-21 to 2026-12-07.
 
 The three stacks:
 
@@ -177,7 +171,7 @@ The three stacks:
 
 Per failure mode: tools with a measured J at or above the floor come first, highest J first. Then tools with a tag only, in the recommender's order: prevention and detection before correction and recovery, then tools whose rationale text names the mode, then stars.
 
-Measured results: `site/public/bench/results.json`, generated 2026-12-07; 11 catalogue tools have at least one measured row; floor J 25%.
+Measured results: `site/public/bench/results.json`, generated 2026-12-08; 11 catalogue tools have at least one measured row; floor J 25%.
 
 Weight per failure mode (likelihood × impact, descending):
 

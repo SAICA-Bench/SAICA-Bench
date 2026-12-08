@@ -1,0 +1,69 @@
+id: github-copilot-code-review
+name: GitHub Copilot code review
+tagline: Copilot reviews pull requests on GitHub and code in the IDE, and suggests fixes that can be applied in a couple of clicks.
+description: >
+  Copilot code review is requested like a human reviewer on a pull request,
+  or runs on every pull request through user settings or repository
+  rulesets; it also reviews code in the IDE. Effort levels Lite, Balanced
+  (default) and Max trade depth for cost. Its reviews do not count toward
+  required approvals unless Copilot approvals are turned on. Pricing
+  (2026-12-07): included in Copilot Pro ($10 per user per month) and Pro+
+  ($39 per user per month), not in Copilot Free
+  (github.com/features/copilot/plans); each review uses AI credits at $0.01
+  per credit, which GitHub's docs estimate at $0.25 (Lite), $1.50
+  (Balanced) and $10 (Max) per review on average, plus GitHub Actions
+  minutes.
+
+first_released: 2025-02-26
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: github
+documentation_url: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: full_hitl
+implementation: llm_based
+
+addresses_failure_modes:
+  - logic_error
+  - security_vulnerability
+
+locus_of_control:
+  - environment
+  - human
+
+integration_surfaces:
+  - ci_app
+  - ide_plugin
+implements_techniques:
+  - pr-review
+
+inclusion_rationale: >
+  Occupies detection × post_generation × full_hitl as an AI reviewer built
+  into GitHub. Tags rest on GitHub's documentation of Copilot code review
+  (https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review):
+  the Lite level "Provides fast, targeted feedback on common issues such as
+  bugs, security vulnerabilities, and style inconsistencies", and the
+  default Balanced level "Routes pull requests to a higher-reasoning model
+  for longer analysis of complex logic, security-sensitive code, and
+  cross-service changes". logic_error rests on the bugs and the analysis
+  of complex logic, security_vulnerability on the security
+  vulnerabilities. The same page warns: "Copilot is not guaranteed to spot
+  all problems or issues in a pull request."
+
+editorial_notes: >
+  No public repository. first_released is the public preview for all
+  Copilot subscribers, announced on 2025-02-26
+  (https://blog.github.com/changelog/2025-02-26-code-review-in-github-copilot-is-now-in-public-preview/);
+  GitHub announced general availability on 2025-04-04. Organization
+  members without a Copilot license can use it on GitHub.com when an owner
+  or enterprise administrator enables it. Business and Enterprise plan
+  prices are not on the plans page cited above.
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

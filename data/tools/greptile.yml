@@ -1,0 +1,73 @@
+id: greptile
+name: Greptile
+tagline: AI code review agent that reviews every pull request with the context of the whole codebase.
+description: >
+  Greptile reviews each pull request "with complete understanding of your
+  codebase" and posts inline comments of three types (logic, syntax,
+  style) that a team can filter. A separate Security Review flags security
+  issues in GitHub pull requests, and the Linear and Jira integrations
+  review a change against its issue. It works with GitHub, GitLab,
+  Bitbucket, Gitea and Perforce, in Greptile's cloud or self-hosted (Docker
+  Compose or Kubernetes). Pricing (greptile.com/pricing, 2026-12-07):
+  Starter free for 1 active developer with 50 credits a month; Pro $1 per
+  credit with no seat fees, a review costing 1 credit (Base), 3 (Plus) or
+  10 (Apex); Enterprise custom pricing. Free for qualified non-commercial
+  projects with an OSI-approved license.
+
+first_released: 2024-04-02
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: greptileai
+documentation_url: https://www.greptile.com/docs
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: full_hitl
+implementation: llm_based
+
+addresses_failure_modes:
+  - logic_error
+  - security_vulnerability
+  - incomplete_execution
+
+locus_of_control:
+  - environment
+  - human
+
+integration_surfaces:
+  - ci_app
+  - cli
+implements_techniques:
+  - pr-review
+
+security_notes: >
+  Runs in Greptile's cloud or self-hosted with Docker Compose or
+  Kubernetes; the self-hosting docs set out its LLM provider
+  requirements.
+
+inclusion_rationale: >
+  Occupies detection × post_generation × full_hitl as a hosted AI reviewer:
+  it comments and people decide. Tags rest on Greptile's documentation.
+  logic_error: the comment type `logic`, "Business logic issues,
+  algorithmic problems, potential bugs"
+  (https://www.greptile.com/docs/code-review/controlling-nitpickiness).
+  security_vulnerability: Security Review, "Greptile flags security issues
+  directly in your GitHub pull requests."
+  (https://www.greptile.com/docs/security-review/overview); GitHub only.
+  incomplete_execution: with Linear connected, "Greptile reviews the code
+  against the issue", so it "can point out where a change does not do what
+  the issue asked for" (https://www.greptile.com/docs/integrations/linear);
+  Jira works the same way (https://www.greptile.com/docs/integrations/jira).
+  This tag needs a pull request related to an issue.
+
+editorial_notes: >
+  No public repository. first_released is the creation date of the
+  Greptile Apps GitHub App (GitHub API, apps/greptile-apps, 2024-04-02);
+  Greptile's blog announced "The all-new Greptile PR bot!" on 2024-05-28.
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

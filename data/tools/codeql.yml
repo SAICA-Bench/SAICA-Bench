@@ -1,0 +1,100 @@
+id: codeql
+name: CodeQL
+tagline: GitHub's semantic code analysis engine; it queries code as data to find vulnerabilities and coding errors.
+description: >
+  CodeQL builds a database from a codebase and runs queries over it,
+  including data-flow (taint) queries, to find security vulnerabilities and
+  coding errors in C/C++, C#, Go, Java, Kotlin, JavaScript, TypeScript,
+  Python, Ruby, Rust, Swift and GitHub Actions workflows. On GitHub it runs
+  as code scanning (default setup, or a workflow with the CodeQL action)
+  and shows alerts on pull requests; the CodeQL CLI runs it in other CI
+  systems. "CodeQL is free for research and open source": code scanning is
+  free on public repositories, while private repositories need GitHub Code
+  Security at $30 USD per active committer per month
+  (github.com/security/plans, 2026-12-07).
+
+first_released: 2019-11-13
+upstream_pushed_at: 2026-12-07
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: github
+repository_url: https://github.com/github/codeql
+documentation_url: https://codeql.github.com/docs/
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - security_vulnerability
+  - logic_error
+  - obsolescence
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+implements_techniques:
+  - static-analysis
+  - taint-analysis
+  - custom-rule-authoring
+  - ci-gating
+
+security_notes: >
+  Analysis runs where the CLI runs: on GitHub Actions runners for code
+  scanning, or on your own CI machines.
+
+supervises_targets:
+  - c
+  - cpp
+  - csharp
+  - go
+  - java
+  - kotlin
+  - javascript
+  - typescript
+  - python
+  - ruby
+  - rust
+  - swift
+  - github-actions
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous for
+  security_vulnerability with data-flow tracking across files (semgrep's
+  Community Edition analyses one file at a time). Each tag rests on a query
+  in the standard Python packs, quoted from the CodeQL query help.
+  security_vulnerability: py/sql-injection, in the default code-scanning
+  suite, "If a database query (such as a SQL or NoSQL query) is built from
+  user-provided data without sufficient sanitization, a user may be able to
+  run malicious database queries."
+  (https://codeql.github.com/codeql-query-help/python/py-sql-injection/).
+  logic_error: py/comparison-of-identical-expressions, in the code-quality
+  and security-and-quality suites, "When two identical expressions are
+  compared it is typically an indication of a mistake, since the Boolean
+  value of the comparison will always be the same"
+  (https://codeql.github.com/codeql-query-help/python/py-comparison-of-identical-expressions/).
+  obsolescence: py/import-deprecated-module, only in the
+  security-and-quality suite, "Deprecated modules may not receive security
+  fixes or other important updates."
+  (https://codeql.github.com/codeql-query-help/python/py-import-deprecated-module/).
+stars: 10466
+stars_updated_at: '2026-12-07'
+
+editorial_notes: >
+  The repository named here, github/codeql, holds the queries and libraries
+  (MIT). The engine is the CodeQL CLI, released as binaries in
+  github/codeql-cli-binaries under the GitHub CodeQL Terms and Conditions,
+  which is why `license` is proprietary. first_released is the CLI's first
+  release, v2.0.0 (2019-11-13); the latest checked was v2.27.6
+  (2026-11-24).
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

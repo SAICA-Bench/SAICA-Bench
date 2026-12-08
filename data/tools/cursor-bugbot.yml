@@ -1,0 +1,69 @@
+id: cursor-bugbot
+name: Cursor Bugbot
+tagline: AI pull-request reviewer from Grok Build (formerly Cursor) that finds bugs, security issues and code quality problems.
+description: >
+  Bugbot reviews pull requests and "identifies bugs, security issues, and
+  code quality problems", commenting with an explanation and a suggested
+  fix; Autofix can start a cloud agent to fix what it found, and teams add
+  review rules in `.cursor/BUGBOT.md`. On GitHub, connecting turns it on
+  for the repositories granted access; on GitLab, Bitbucket and Azure
+  DevOps it is turned on per repository. Its check run is neutral on
+  findings, so it blocks a merge only if fail-on-unresolved-issues is on.
+  Billing is usage-based (docs, 2026-12-07): reviews draw on a plan's
+  included usage, then on prepaid or on-demand usage, and "The average
+  Bugbot run costs between $1.00 and $1.50". grok.com/pricing lists AI code
+  review in the Premium plan, $30 per user per month.
+
+first_released: 2025-06-04
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: spacexsi
+documentation_url: https://docs.grok.com/build/agents-window/bugbot
+license: proprietary
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: full_hitl
+implementation: llm_based
+
+addresses_failure_modes:
+  - logic_error
+  - security_vulnerability
+
+locus_of_control:
+  - environment
+  - human
+
+integration_surfaces:
+  - ci_app
+implements_techniques:
+  - pr-review
+
+security_notes: >
+  Autofix "automatically spawns a Cloud Agent to fix bugs found during PR
+  reviews", so with Autofix on the reviewer also writes code.
+
+inclusion_rationale: >
+  Occupies detection × post_generation × full_hitl as a hosted AI reviewer:
+  it comments and people decide. Tags rest on the Bugbot documentation
+  (https://docs.grok.com/build/agents-window/bugbot): "Bugbot reviews pull
+  requests and identifies bugs, security issues, and code quality
+  problems." logic_error rests on the bugs, security_vulnerability on the
+  security issues.
+
+editorial_notes: >
+  No public repository. Bugbot launched with Cursor 1.0 on 2025-06-04:
+  "Bugbot automatically reviews your PRs and catches potential bugs and
+  issues." (https://cursor.com/changelog/1-0). Its documentation now sits
+  under Grok Build on docs.grok.com, published by SpaceXSI, and
+  grok.com/pricing carries "© 2026 SpaceX Super Intelligence LLC";
+  `published_by` follows that. The GitHub App and the check run still
+  carry the Cursor name. Bugbot moved from per-seat to usage-based billing
+  (announced on May 11, 2026; existing customers move at their first
+  renewal after 2026-06-08).
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

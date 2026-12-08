@@ -255,9 +255,10 @@ function buildPrompt() {
   for (const m of sel) {
     const c = choose(m);
     if (c.kind === 'stars') {
-      lines.push(`### ${++i}. ${m.name} (not benchmarked)`, '', `No tool has been measured for this failure mode.${c.note ? ' ' + c.note : ''} The most-starred tools in the SAICA catalog that detect or prevent it:`,
-        ...(c.tools.length ? c.tools : c.records).map((t) => `- ${t.name} (${t.mechanism})${t.repository_url ? ` ${t.repository_url}` : ''}${t.how ? `: ${t.how}` : ''}${t.runs_on_finished_change === false ? ' Works only inside agents built with it or during a run.' : ''}`),
-        'Evaluate whether any of them fits this repository and propose it; do not install any of them without my approval.', '');
+      const listed = c.tools.length ? c.tools : c.records;
+      lines.push(`### ${++i}. ${m.name} (not benchmarked)`, '', `No tool has been measured for this failure mode.${c.note ? ' ' + c.note : ''}${listed.length ? ' The most-starred tools in the SAICA catalog that detect or prevent it:' : ''}`,
+        ...listed.map((t) => `- ${t.name} (${t.mechanism})${t.repository_url ? ` ${t.repository_url}` : ''}${t.how ? `: ${t.how}` : ''}${t.runs_on_finished_change === false ? ' Works only inside agents built with it or during a run.' : ''}`),
+        ...(listed.length ? ['Evaluate whether any of them fits this repository and propose it; do not install any of them without my approval.'] : []), '');
       continue;
     }
     if (c.kind !== 'pick') { lines.push(`### ${++i}. ${m.name}`, '', c.kind === 'unreliable' ? `Skip: no check we measured reaches J ${pct(kit.floor)} on our set (highest: ${pct(c.top.j)}).`

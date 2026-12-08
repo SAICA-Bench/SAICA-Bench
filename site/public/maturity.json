@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-22",
+  "as_of": "2026-12-08",
   "scale": {
     "bands": {
       "A": "score 7.0 or more",
@@ -13,24 +13,6 @@
     "name": "activity band"
   },
   "tools": {
-    "agent-governance-toolkit": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.53
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.53,
-      "tier": "D"
-    },
     "agenta": {
       "band": "D",
       "computed_band": "D",
@@ -47,42 +29,6 @@
       "notes": [],
       "override": null,
       "score": 4.48,
-      "tier": "D"
-    },
-    "agno": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.85
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.35,
-      "tier": "D"
-    },
-    "ai-infra-guard": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.55
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.05,
       "tier": "D"
     },
     "arize-phoenix": {
@@ -103,26 +49,6 @@
       "score": 6.64,
       "tier": "B"
     },
-    "autogen": {
-      "band": "F",
-      "computed_band": "F",
-      "computed_tier": "F",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 3.0,
-        "recent_push": 2.0,
-        "stars": 1.92
-      },
-      "is_override": false,
-      "notes": [
-        "capped from A to F by maturity_status='deprecated'"
-      ],
-      "override": null,
-      "score": 7.42,
-      "tier": "F"
-    },
     "bandit": {
       "band": "B",
       "computed_band": "B",
@@ -141,7 +67,25 @@
       "score": 6.57,
       "tier": "B"
     },
-    "bifrost": {
+    "claude-code-review": {
+      "band": "F",
+      "computed_band": "F",
+      "computed_tier": "F",
+      "facets": {
+        "documented_in": 0.0,
+        "evaluated_on": 0.0,
+        "integration_surfaces": 1.0,
+        "paper_citations": 0.0,
+        "recent_push": 0.0,
+        "stars": 0.0
+      },
+      "is_override": false,
+      "notes": [],
+      "override": null,
+      "score": 1.0,
+      "tier": "F"
+    },
+    "codeql": {
       "band": "D",
       "computed_band": "D",
       "computed_tier": "D",
@@ -151,31 +95,31 @@
         "integration_surfaces": 1.0,
         "paper_citations": 0.0,
         "recent_push": 2.0,
-        "stars": 1.6
+        "stars": 1.61
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.6,
+      "score": 4.61,
       "tier": "D"
     },
-    "browser-use": {
-      "band": "C",
-      "computed_band": "C",
-      "computed_tier": "C",
+    "coderabbit": {
+      "band": "F",
+      "computed_band": "F",
+      "computed_tier": "F",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
+        "integration_surfaces": 1.5,
         "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 2.0
+        "recent_push": 0.0,
+        "stars": 0.0
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 5.0,
-      "tier": "C"
+      "score": 1.5,
+      "tier": "F"
     },
     "context-hub": {
       "band": "D",
@@ -213,42 +157,22 @@
       "score": 4.93,
       "tier": "C"
     },
-    "copilotkit": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.84
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.34,
-      "tier": "D"
-    },
-    "daytona": {
+    "cursor-bugbot": {
       "band": "F",
       "computed_band": "F",
       "computed_tier": "F",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
+        "integration_surfaces": 0.5,
         "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.94
+        "recent_push": 0.0,
+        "stars": 0.0
       },
       "is_override": false,
-      "notes": [
-        "capped from C to F by maturity_status='deprecated'"
-      ],
+      "notes": [],
       "override": null,
-      "score": 4.94,
+      "score": 0.5,
       "tier": "F"
     },
     "deepeval": {
@@ -289,43 +213,7 @@
       "score": 4.01,
       "tier": "D"
     },
-    "e2b": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.67
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.67,
-      "tier": "D"
-    },
-    "eslint": {
-      "band": "C",
-      "computed_band": "C",
-      "computed_tier": "C",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.78
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 5.28,
-      "tier": "C"
-    },
-    "flowise": {
+    "github-copilot-code-review": {
       "band": "F",
       "computed_band": "F",
       "computed_tier": "F",
@@ -334,34 +222,32 @@
         "evaluated_on": 0.0,
         "integration_surfaces": 1.0,
         "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.9
+        "recent_push": 0.0,
+        "stars": 0.0
       },
       "is_override": false,
-      "notes": [
-        "capped from C to F by maturity_status='deprecated'"
-      ],
+      "notes": [],
       "override": null,
-      "score": 4.9,
+      "score": 1.0,
       "tier": "F"
     },
-    "garak": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
+    "greptile": {
+      "band": "F",
+      "computed_band": "F",
+      "computed_tier": "F",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
         "integration_surfaces": 1.0,
         "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.6
+        "recent_push": 0.0,
+        "stars": 0.0
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.6,
-      "tier": "D"
+      "score": 1.0,
+      "tier": "F"
     },
     "guardrails-ai": {
       "band": "D",
@@ -381,58 +267,22 @@
       "score": 4.05,
       "tier": "D"
     },
-    "langgraph": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.86
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.36,
-      "tier": "D"
-    },
-    "letta": {
+    "jscpd": {
       "band": "C",
       "computed_band": "C",
       "computed_tier": "C",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
+        "integration_surfaces": 1.5,
         "paper_citations": 0.0,
         "recent_push": 2.0,
-        "stars": 1.76
+        "stars": 1.53
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.76,
-      "tier": "C"
-    },
-    "litellm": {
-      "band": "C",
-      "computed_band": "C",
-      "computed_tier": "C",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.92
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.92,
+      "score": 5.03,
       "tier": "C"
     },
     "llm-guard": {
@@ -455,78 +305,6 @@
       "score": 3.9,
       "tier": "F"
     },
-    "mastra": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.79
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.29,
-      "tier": "D"
-    },
-    "mcp-toolbox": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.69
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.19,
-      "tier": "D"
-    },
-    "mlflow": {
-      "band": "C",
-      "computed_band": "C",
-      "computed_tier": "C",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.78
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 5.28,
-      "tier": "C"
-    },
-    "modal": {
-      "band": "E",
-      "computed_band": "E",
-      "computed_tier": "E",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 0.0
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 3.0,
-      "tier": "E"
-    },
     "mypy": {
       "band": "A",
       "computed_band": "A",
@@ -544,42 +322,6 @@
       "override": null,
       "score": 7.23,
       "tier": "A"
-    },
-    "nemo-guardrails": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.55
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.05,
-      "tier": "D"
-    },
-    "nono": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.48
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.48,
-      "tier": "D"
     },
     "opik": {
       "band": "B",
@@ -599,22 +341,40 @@
       "score": 6.75,
       "tier": "B"
     },
-    "playwright-mcp": {
+    "osv-scanner": {
       "band": "D",
       "computed_band": "D",
       "computed_tier": "D",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
+        "integration_surfaces": 1.0,
         "paper_citations": 0.0,
         "recent_push": 2.0,
-        "stars": 1.84
+        "stars": 1.63
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.34,
+      "score": 4.63,
+      "tier": "D"
+    },
+    "pip-audit": {
+      "band": "D",
+      "computed_band": "D",
+      "computed_tier": "D",
+      "facets": {
+        "documented_in": 0.0,
+        "evaluated_on": 0.0,
+        "integration_surfaces": 1.0,
+        "paper_citations": 0.0,
+        "recent_push": 2.0,
+        "stars": 1.26
+      },
+      "is_override": false,
+      "notes": [],
+      "override": null,
+      "score": 4.26,
       "tier": "D"
     },
     "pr-agent": {
@@ -653,23 +413,23 @@
       "score": 7.28,
       "tier": "A"
     },
-    "pydantic-ai": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
+    "pylint": {
+      "band": "C",
+      "computed_band": "C",
+      "computed_tier": "C",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
+        "integration_surfaces": 1.5,
         "paper_citations": 0.0,
         "recent_push": 2.0,
-        "stars": 1.73
+        "stars": 1.5
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.23,
-      "tier": "D"
+      "score": 5.0,
+      "tier": "C"
     },
     "pyright": {
       "band": "A",
@@ -689,41 +449,23 @@
       "score": 7.18,
       "tier": "A"
     },
-    "pyrit": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
+    "qodo-merge": {
+      "band": "F",
+      "computed_band": "F",
+      "computed_tier": "F",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
+        "integration_surfaces": 0.5,
         "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.48
+        "recent_push": 0.0,
+        "stars": 0.0
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.48,
-      "tier": "D"
-    },
-    "pytest": {
-      "band": "C",
-      "computed_band": "C",
-      "computed_tier": "C",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 1.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.67
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 5.17,
-      "tier": "C"
+      "score": 0.5,
+      "tier": "F"
     },
     "renovate": {
       "band": "C",
@@ -799,24 +541,6 @@
       "score": 4.91,
       "tier": "D"
     },
-    "smolagents": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
-      "facets": {
-        "documented_in": 0.0,
-        "evaluated_on": 0.0,
-        "integration_surfaces": 0.5,
-        "paper_citations": 0.0,
-        "recent_push": 2.0,
-        "stars": 1.79
-      },
-      "is_override": false,
-      "notes": [],
-      "override": null,
-      "score": 4.29,
-      "tier": "D"
-    },
     "snyk": {
       "band": "D",
       "computed_band": "D",
@@ -853,23 +577,23 @@
       "score": 3.5,
       "tier": "E"
     },
-    "superagent": {
-      "band": "D",
-      "computed_band": "D",
-      "computed_tier": "D",
+    "sonarqube": {
+      "band": "C",
+      "computed_band": "C",
+      "computed_tier": "C",
       "facets": {
         "documented_in": 0.0,
         "evaluated_on": 0.0,
-        "integration_surfaces": 1.0,
+        "integration_surfaces": 1.5,
         "paper_citations": 0.0,
         "recent_push": 2.0,
-        "stars": 1.54
+        "stars": 1.62
       },
       "is_override": false,
       "notes": [],
       "override": null,
-      "score": 4.54,
-      "tier": "D"
+      "score": 5.12,
+      "tier": "C"
     },
     "trulens": {
       "band": "E",

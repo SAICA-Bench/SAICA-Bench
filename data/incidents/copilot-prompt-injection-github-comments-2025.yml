@@ -41,7 +41,6 @@ documented_by: []
 
 mitigated_by:
 - guardrails-ai
-- nemo-guardrails
 
 notes: >
   A vulnerability disclosure with proofs of concept, confirmed by the
@@ -58,5 +57,6 @@ notes: >
   Copilot in Codespaces and leaks a GITHUB_TOKEN, published 2026-02-16,
   https://orca.security/resources/blog/roguepilot-github-copilot-vulnerability/).
   The id says 2025 because ids are not changed once published. The listed
-  tools would not have fully prevented the attack; prompt-injection
-  defences are partial.
+  tool would not have fully prevented the attack; prompt-injection
+  defences are partial. nemo-guardrails was removed from `mitigated_by` on
+  2026-12-07, when it left the catalogue.

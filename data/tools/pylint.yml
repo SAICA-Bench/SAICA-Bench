@@ -1,0 +1,97 @@
+id: pylint
+name: Pylint
+tagline: Static code analyser for Python; checks for errors, enforces a coding standard and looks for code smells.
+description: >
+  Pylint analyses Python code without running it. It infers types with its
+  astroid library and reports errors (undefined names, missing members,
+  failed imports), warnings, refactoring suggestions and convention
+  messages, each under an id such as E0602 that can be turned on or off.
+  It runs from the command line, in pre-commit and in CI, where its
+  bit-encoded exit status fails the job when it emits messages, and most
+  editors integrate it. Free and open source (GPL-2.0-or-later), installed
+  from PyPI and maintained by the pylint-dev community.
+
+first_released: 2003-05-19
+upstream_pushed_at: 2026-12-08
+last_reviewed: 2026-12-07
+maturity_status: stable
+
+published_by: pylint-dev
+repository_url: https://github.com/pylint-dev/pylint
+documentation_url: https://pylint.readthedocs.io/en/stable/
+license: GPL-2.0-or-later
+
+control_paradigm: detection
+temporal_phase: post_generation
+autonomy_level: fully_autonomous
+implementation: deterministic
+
+addresses_failure_modes:
+  - fabrication
+  - logic_error
+  - incomplete_execution
+  - obsolescence
+  - security_vulnerability
+  - dependency_blindness
+
+locus_of_control:
+  - environment
+
+integration_surfaces:
+  - cli
+  - ci_app
+  - ide_plugin
+implements_techniques:
+  - lint-rule-engine
+  - ast-walking
+  - type-inference
+  - clone-detection
+
+security_notes: >
+  Pylint reads source without running it, with one exception: C extension
+  modules named in `extension-pkg-allow-list` (or any, with
+  `unsafe-load-any-extension`) are imported into the interpreter and can
+  run code. Plugins loaded with `load-plugins` are ordinary Python.
+
+supervises_targets:
+  - python
+
+inclusion_rationale: >
+  Occupies detection × post_generation × fully_autonomous in the Python
+  lane next to ruff. Each tag rests on a message that is on by default,
+  quoted from the official message reference.
+  fabrication: undefined-variable (E0602), "Used when an undefined variable
+  is accessed."
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/error/undefined-variable.html),
+  and no-member (E1101), "Used when a variable is accessed for a
+  nonexistent member."
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/error/no-member.html).
+  logic_error: dangerous-default-value (W0102), "Used when a mutable value
+  as list or dictionary is detected in a default value for an argument."
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/dangerous-default-value.html).
+  incomplete_execution: fixme (W0511), "Used when a warning note as FIXME
+  or XXX is detected."; its documented example flags a `# TODO` comment
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/fixme.html).
+  obsolescence: deprecated-module (W4901), "A module marked as deprecated
+  is imported."
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/deprecated-module.html),
+  and deprecated-method (W4902).
+  security_vulnerability: eval-used (W0123), which recommends
+  `ast.literal_eval` "for safely evaluating strings containing Python
+  expressions from untrusted sources"
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/eval-used.html).
+  dependency_blindness: duplicate-code (R0801), "Indicates that a set of
+  similar lines has been detected among multiple file."
+  (https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/duplicate-code.html).
+  These follow the criteria of the 2026-11-20 tag audit
+  (research/fm_tag_audit/final_table.csv): TODO checks for
+  incomplete_execution, undefined names for fabrication, deprecation checks
+  for obsolescence, eval checks for security_vulnerability, duplicate code
+  for dependency_blindness.
+stars: 5750
+stars_updated_at: '2026-12-07'
+
+provenance:
+  source: manual
+  ingested_at: '2026-12-07'
+  extractor_model: claude-opus-5-5

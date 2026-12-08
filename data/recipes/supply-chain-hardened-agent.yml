@@ -2,7 +2,7 @@ id: supply-chain-hardened-agent
 name: Supply-chain-hardened agent
 tagline: >
   socket (package-risk telemetry) → snyk (CVE scan) → sandboxed
-  execution (no maintained tool in the catalogue). Intercepts
+  execution (no tool in the catalogue). Intercepts
   hallucinated / malicious packages before they reach the dev machine.
 description: >
   Composition for the `supply_chain_attack` FailureMode, targeting both
@@ -44,4 +44,6 @@ notes: >
   daytona was then removed from `stack`: the sandbox stage has had no
   maintained tool in the catalogue since. The other sandbox entries (e2b,
   modal) were not put in its place; choosing one is an editorial decision
-  that has not been made.
+  that has not been made. On 2026-12-07 e2b, modal, daytona and nono left
+  the catalogue, which keeps only tools that check a finished change, so
+  it has no sandbox tool at all now.

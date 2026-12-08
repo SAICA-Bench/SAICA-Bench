@@ -59,9 +59,9 @@ def test_manifest_includes_canonical_urls_for_tools() -> None:
 
     # Spot-check the GitHub canonicalization path: semgrep lives on GitHub.
     assert tools["semgrep"] == "https://github.com/semgrep/semgrep"
-    # Spot-check the documentation-url fallback: modal is not on GitHub.
-    assert tools["modal"].startswith("http")
-    assert "github.com" not in tools["modal"]
+    # Spot-check the documentation-url fallback: coderabbit has no public
+    # repository (modal, the earlier example, left the catalog on 2026-12-07).
+    assert tools["coderabbit"] == "https://docs.coderabbit.ai/"
 
 
 # ---------------------------------------------------------------------------

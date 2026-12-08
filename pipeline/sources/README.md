@@ -2,7 +2,7 @@
 
 > **Dormant since 2026-04-23.** These discovery sources feed the Postgres ingestion pipeline (discovery → NLP
 > preprocess → rerank → LLM extraction → graduation), which ran for one night, 2026-04-22/23. Every row in the
-> staging database dates from those hours; 4 of today's 49 tool nodes came through it, and no paper or
+> staging database dates from those hours; 2 of today's 34 tool nodes came through it, and no paper or
 > incident did. The catalogue has been curated by hand and by one-off scripts since. Nothing is scheduled,
 > the Azure model deployment it called returned 404 in November 2026, and several statements below
 > describe a design that was not built or not followed (thresholds, the review gate, the reranker's role):
