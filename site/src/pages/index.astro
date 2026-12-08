@@ -158,10 +158,12 @@ const results = {
     </p>
     <p class="fine" id="lb-ref"></p>
 
+    <div id="lb-qc">
     <h2>Quality vs cost</h2>
     <p class="fine">Up is better, left is cheaper. The dashed line is the Pareto frontier: nothing cheaper scores higher. The green area is the most attractive quadrant: the upper-left quarter of the chart, higher and cheaper.</p>
     <div class="chart" id="lb-chart"></div>
     <div class="legend" id="lb-legend"></div>
+    </div>
     </div>
 
     <p class="more"><a href="/benchmark/">How each failure mode is tested →</a> · <a href="/findings/">Findings report →</a> · <a href="/graph/">Knowledge graph of supervision tools →</a></p>
@@ -296,7 +298,12 @@ function renderTable(m) {
 
 function renderChart(m) {
   const box = document.getElementById('lb-chart'); box.replaceChildren();
-  const rows = rowsFor(m); if (!rows.length) return;
+  const rows = rowsFor(m);
+  // every row shown is free (e.g. the "Free tool" filter alone): all dots share $0, so there is no cost to trade against
+  // and the section is hidden; the table has every J
+  const paidShown = rows.some((r) => r.cost > 0);
+  document.getElementById('lb-qc').hidden = !paidShown;
+  if (!paidShown) return;
   const W = Math.max(320, box.clientWidth), H = Math.round(Math.min(483, Math.max(322, W * 0.552))); // 15% taller (2026-12-04)
   const narrow = W < 560, M = { l: 46, r: 16, t: 12, b: 44 }, freeW = 54;
   const per1k = (r) => r.cost1k; const paid = rows.filter((r) => r.cost > 0);
