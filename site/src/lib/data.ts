@@ -424,7 +424,7 @@ export const DISCLAIMER =
 export function rawYamlUrl(kind: string, id: string): string {
   // kind: "tools" | "failure_modes" | "papers" | "taxonomies" | "crosswalks"
   //       | "incidents" | "recipes"
-  return `https://github.com/vasylrakivnenko/SAICA/blob/main/data/${kind}/${id}.yml`;
+  return `https://github.com/SAICA-Bench/SAICA-Bench/blob/main/data/${kind}/${id}.yml`;
 }
 
 /** Node counts of the loaded graph. Crosswalks are reported both ways: files (nodes) and mappings in them. */

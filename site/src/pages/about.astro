@@ -4,7 +4,7 @@ import { AUTHOR, CITE_AS, COUNTS, GENERATED_LONG, METHOD, MODES, SOURCES, modeTi
 import { fmUrl, kgId, breadcrumbs } from '../lib/seo';
 
 // The exact zero-shot prompt of each mode, as benchmarked (generated from the run scripts by bench/kitbuilder/gen/gen.py).
-const promptUrl = (id: string) => `https://github.com/vasylrakivnenko/SAICA/blob/main/site/public/kit/prompts/${kgId(id)}.md`;
+const promptUrl = (id: string) => `https://github.com/SAICA-Bench/SAICA-Bench/blob/main/site/public/kit/prompts/${kgId(id)}.md`;
 
 const description =
   "SAICA-Bench, by Vasyl Rakivnenko (Stanford University), measures what supervision tools and LLMs flag in the work of AI coding agents. Open data, CC-BY-4.0.";
@@ -33,7 +33,7 @@ const jsonld = [
     (<a href="/graph/">graph</a>). A failure-mode tag on a tool is the catalog's claim about what the tool is built
     for; a benchmark row is a measurement of one configuration on one set. A tool that was benchmarked but is not in
     the catalog is marked as such. Code and results are on
-    <a href="https://github.com/vasylrakivnenko/SAICA" rel="noopener">GitHub</a>; these pages show {CITE_AS}, built
+    <a href="https://github.com/SAICA-Bench/SAICA-Bench" rel="noopener">GitHub</a>; these pages show {CITE_AS}, built
     {GENERATED_LONG}.
   </p>
 

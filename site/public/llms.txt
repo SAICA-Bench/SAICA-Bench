@@ -67,7 +67,7 @@ Findings:
 ## Data
 
 - [Knowledge-graph snapshot (JSON)](https://saica.ai/api/v1/snapshot.json): all SAICA-KG nodes and edges; per-type lists at /api/v1/tools.json, /api/v1/failure_modes.json, /api/v1/papers.json, /api/v1/incidents.json, /api/v1/taxonomies.json, /api/v1/recipes.json.
-- [Source code and YAML data](https://github.com/vasylrakivnenko/SAICA): benchmark harness (bench/), knowledge graph (data/, one YAML file per node), site and scoring code. Cite with CITATION.cff in the repository.
+- [Source code and YAML data](https://github.com/SAICA-Bench/SAICA-Bench): benchmark harness (bench/), knowledge graph (data/, one YAML file per node), site and scoring code. Cite with CITATION.cff in the repository.
 
 ## Optional
 

@@ -2,7 +2,7 @@
 unregistered domain or the GitHub organisation that does not exist.
 
 The project's site is ``saica.ai`` and the repository is
-``github.com/vasylrakivnenko/SAICA``. Whoever registers one of the two old
+``github.com/SAICA-Bench/SAICA-Bench``. Whoever registers one of the two old
 names would receive every link that still points there.
 
 ``tests/test_no_unregistered_domain.py`` checks the schema / validator paths
@@ -84,7 +84,7 @@ def test_no_file_names_the_unregistered_domain_or_organisation() -> None:
                 hits.append(f"{rel}:{number}: {line.strip()[:120]}")
     assert not hits, (
         "unregistered domain or organisation name found; use saica.ai or"
-        " github.com/vasylrakivnenko/SAICA:\n  " + "\n  ".join(hits)
+        " github.com/SAICA-Bench/SAICA-Bench:\n  " + "\n  ".join(hits)
     )
 
 

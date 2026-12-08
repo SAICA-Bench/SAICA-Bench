@@ -28,7 +28,7 @@ authors:
     family-names: Rakivnenko
     affiliation: Stanford University
 url: "https://saica.ai"
-repository-code: "https://github.com/vasylrakivnenko/SAICA"
+repository-code: "https://github.com/SAICA-Bench/SAICA-Bench"
 license: Apache-2.0
 keywords:
   - AI coding agents

@@ -1,7 +1,7 @@
 # SAICA — supervision skill (Claude Code plugin)
 
 One skill file built from the
-[SAICA](https://github.com/vasylrakivnenko/SAICA) catalog. The agent reads
+[SAICA](https://github.com/SAICA-Bench/SAICA-Bench) catalog. The agent reads
 it as context. No MCP server, no Python, no `.venv`.
 
 What the skill contains:
@@ -28,15 +28,15 @@ not the generator's output.
 ## Install (from a marketplace)
 
 ```text
-/plugin marketplace add vasylrakivnenko/SAICA
+/plugin marketplace add SAICA-Bench/SAICA-Bench
 /plugin install saica-supervise@saica-kg
 ```
 
 ## Install (sideload, for development)
 
 ```bash
-git clone https://github.com/vasylrakivnenko/SAICA
-cd SAICA
+git clone https://github.com/SAICA-Bench/SAICA-Bench
+cd SAICA-Bench
 claude --plugin-dir ./plugin
 ```
 
@@ -61,8 +61,8 @@ After install the skill is named `saica-supervise:saica-supervise`.
 ## The MCP server (needs a clone and Python)
 
 ```bash
-git clone https://github.com/vasylrakivnenko/SAICA
-cd SAICA
+git clone https://github.com/SAICA-Bench/SAICA-Bench
+cd SAICA-Bench
 python3 -m venv .venv
 .venv/bin/pip install -r requirements/mcp.txt -c requirements/constraints.txt
 .venv/bin/python -m pipeline.mcp.server --help

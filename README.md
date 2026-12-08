@@ -253,7 +253,7 @@ reports 0 errors, and open a pull request. What belongs in the catalog is
 in [`EDITORIAL_POLICY.md`](EDITORIAL_POLICY.md); the steps are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md). To propose a tool for the benchmark,
 or to report a wrong number or a run of your tool that you do not
-recognise, [open an issue](https://github.com/vasylrakivnenko/SAICA/issues).
+recognise, [open an issue](https://github.com/SAICA-Bench/SAICA-Bench/issues).
 
 ## Development
 
@@ -423,7 +423,7 @@ generator's output.
 Run both inside the Claude Code REPL:
 
 ```
-/plugin marketplace add vasylrakivnenko/SAICA
+/plugin marketplace add SAICA-Bench/SAICA-Bench
 /plugin install saica-supervise@saica-kg
 ```
 
@@ -438,7 +438,7 @@ See [`plugin/README.md`](plugin/README.md) for prerequisites.
 ### Replit Agent / Cursor / Codex / OpenCode / others (`npx skills`)
 
 ```bash
-npx skills add vasylrakivnenko/SAICA
+npx skills add SAICA-Bench/SAICA-Bench
 ```
 
 Installs `skills/saica-supervise/SKILL.md` into whichever agent
@@ -480,7 +480,7 @@ button reads it), or:
   author       = {Rakivnenko, Vasyl},
   year         = {2026},
   howpublished = {\url{https://saica.ai}},
-  note         = {SAICA-Bench results v3.6.0. Code and data: \url{https://github.com/vasylrakivnenko/SAICA}}
+  note         = {SAICA-Bench results v3.6.0. Code and data: \url{https://github.com/SAICA-Bench/SAICA-Bench}}
 }
 ```
 

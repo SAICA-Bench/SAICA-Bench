@@ -4,7 +4,7 @@
   "owner": {
     "name": "vasyl rakivnenko",
     "email": "vasyl@alumni.gsb.stanford.edu",
-    "url": "https://github.com/vasylrakivnenko/SAICA"
+    "url": "https://github.com/SAICA-Bench/SAICA-Bench"
   },
   "description": "SAICA: a catalog of tools for supervising AI coding agents, a taxonomy of 11 failure modes, and a skill file built from both.",
   "plugins": [

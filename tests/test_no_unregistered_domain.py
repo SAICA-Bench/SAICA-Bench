@@ -2,7 +2,7 @@
 the GitHub organisation ``saica-kg`` does not exist. Whoever registers
 either name would receive every link and crawler contact that points
 there. The project's site is ``saica.ai`` and the repository is
-``github.com/vasylrakivnenko/SAICA``.
+``github.com/SAICA-Bench/SAICA-Bench``.
 
 This test fails when one of the old names comes back in the files of the
 schema / validator / ingestion track. Files of other tracks (the served
@@ -81,7 +81,7 @@ def test_no_unregistered_domain_or_organisation() -> None:
                 hits.append(f"{path.relative_to(ROOT)}:{number}: {line.strip()[:120]}")
     assert not hits, (
         "unregistered domain or organisation name found; use saica.ai or"
-        " github.com/vasylrakivnenko/SAICA:\n  " + "\n  ".join(hits)
+        " github.com/SAICA-Bench/SAICA-Bench:\n  " + "\n  ".join(hits)
     )
 
 
