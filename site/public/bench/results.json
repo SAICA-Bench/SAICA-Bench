@@ -1,9 +1,9 @@
 {
  "version": "3.6.0",
  "generated": "2026-12-08",
- "generated_at": "2026-12-08T06:42:07Z",
- "commit": "ed12bf98df01d898c6ae3f04ad7f0f7201dbf8a8",
- "inputs_match_commit": false,
+ "generated_at": "2026-12-08T07:07:45Z",
+ "commit": "72f06b9b81bc2ec943e5e4fa712235aaf2017b7d",
+ "inputs_match_commit": true,
  "cite_as": "SAICA-Bench results v3.6.0",
  "changelog": "bench/CHANGELOG_RESULTS.md",
  "partial": false,
