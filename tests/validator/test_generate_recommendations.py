@@ -176,7 +176,11 @@ def test_floor_and_order_follow_the_evidence(monkeypatch: pytest.MonkeyPatch) ->
     assert len(tagged) >= 4, "need a mode with several tagged tools"
     baseline = build_payload(as_of="2026-04-30")
     loser = baseline["by_failure_mode"][mode][0]["tool_id"]
-    winner = next(t for t in reversed(tagged) if t != loser)
+    # the recommender also applies the floor of the real results, so the winner is a tool they do not put below it
+    real = load_evidence()
+    winner = next(
+        t for t in reversed(tagged) if t != loser and mode not in real.below_floor(t)
+    )
 
     monkeypatch.setattr(
         _recommend,

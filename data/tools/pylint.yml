@@ -56,6 +56,9 @@ security_notes: >
 supervises_targets:
   - python
 
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × fully_autonomous in the Python
   lane next to ruff. Each tag rests on a message that is on by default,

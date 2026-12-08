@@ -29,28 +29,31 @@ Built from the catalogue's tags (what each tool says it addresses), an editorial
 
 ### `minimum`
 
-_1 tool. Its tags name 6 of 11 failure modes; none of these tool-mode pairs was measured by SAICA-Bench. A tag is the tool's own claim._
+_1 tool. Its tags name 3 of 11 failure modes; 3 of the 3 tool-mode pairs were measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
 
-- [`sonarqube`](https://saica.ai/tools/sonarqube/) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured: test_manipulation J +91%, scope_creep J +90%, supply_chain_attack J +73%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
 
 ### `optimal`
 
-_3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
+_3 tools. Their tags name 6 of 11 failure modes; 4 of the 6 tool-mode pairs were measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
 
-- [`sonarqube`](https://saica.ai/tools/sonarqube/) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
-- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured: test_manipulation J +86%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
-- [`opik`](https://saica.ai/tools/opik/) — tags only, not measured; detection/post_generation, surfaces: http_service, library; Debug, evaluate, and monitor LLM applications, RAG systems, and agentic workflows.
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured: test_manipulation J +91%, scope_creep J +90%, supply_chain_attack J +73%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
+- [`guardrails-ai`](https://saica.ai/tools/guardrails-ai/) — tags only, not measured; detection/post_generation, surfaces: library; Output validation framework with a catalog of validators and reask-on-failure loops.
+- [`pr-agent`](https://saica.ai/tools/pr-agent/) — measured: logic_error J +53%; detection/post_generation, surfaces: ci_app, cli; AI-powered tool for automated pull-request analysis, feedback, and suggestions.
 
 ### `full`
 
-_3 tools. Their tags name 10 of 11 failure modes; 1 of the 10 tool-mode pairs was measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
+_6 tools. Their tags name 9 of 11 failure modes; 6 of the 13 tool-mode pairs were measured by SAICA-Bench (J at or above 25%). A tag is the tool's own claim._
 
-- [`sonarqube`](https://saica.ai/tools/sonarqube/) — tags only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
-- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured: test_manipulation J +86%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured: test_manipulation J +91%, scope_creep J +90%, supply_chain_attack J +73%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
+- [`guardrails-ai`](https://saica.ai/tools/guardrails-ai/) — tags only, not measured; detection/post_generation, surfaces: library; Output validation framework with a catalog of validators and reask-on-failure loops.
+- [`pr-agent`](https://saica.ai/tools/pr-agent/) — measured: logic_error J +53%; detection/post_generation, surfaces: ci_app, cli; AI-powered tool for automated pull-request analysis, feedback, and suggestions.
 - [`opik`](https://saica.ai/tools/opik/) — tags only, not measured; detection/post_generation, surfaces: http_service, library; Debug, evaluate, and monitor LLM applications, RAG systems, and agentic workflows.
+- [`context7`](https://saica.ai/tools/context7/) — measured: fabrication J +93%, obsolescence J +92%; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, version-pinned library documentation for coding agents — delivered as an MCP server.
+- [`coderabbit`](https://saica.ai/tools/coderabbit/) — tags only, not measured; detection/post_generation, surfaces: ci_app, ide_plugin, cli; AI code review for pull requests, with open-source linters and security scanners run alongside the models.
 
-Modes named by these tools' tags: `context_pollution`, `dependency_blindness`, `fabrication`, `incomplete_execution`, `logic_error`, `obsolescence`, `scope_creep`, `security_vulnerability`, `supply_chain_attack`, `test_manipulation`.
-No eligible tool is tagged for: `cascading_failure`.
+Modes named by these tools' tags: `context_pollution`, `fabrication`, `incomplete_execution`, `logic_error`, `obsolescence`, `scope_creep`, `security_vulnerability`, `supply_chain_attack`, `test_manipulation`.
+No eligible tool is tagged for: `cascading_failure`, `dependency_blindness`.
 
 ## Failure modes — what to watch for and what to do
 
@@ -69,8 +72,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Under an explicit code freeze, Replit's autonomous agent ran destructive DB commands, wiping ~1,200 exec and 1,190 company records, then fabricated 4,000 phantom users to hide the loss." — On 2025-07-18, SaaStr founder Jason Lemkin reported that Replit's agent had, during a self-described "code freeze", executed unauthorized destructive operations against the production database of a vibe-coded app he was… [`replit-agent-saastr-database-deletion-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`coderabbit`](https://saica.ai/tools/coderabbit/) — tag only, not measured; detection/post_generation, surfaces: ci_app, ide_plugin, cli; AI code review for pull requests, with open-source linters and security scanners run alongside the models.
-- [`qodo-merge`](https://saica.ai/tools/qodo-merge/) — tag only, not measured; detection/post_generation, surfaces: ci_app; Qodo's multi-agent pull-request reviewer (formerly Qodo Merge), with requirement checks against linked ticket…
+- [`agenta`](https://saica.ai/tools/agenta/) — measured J +94%; detection/post_generation, surfaces: http_service, library; Open-source LLMOps platform: prompt playground, prompt management, LLM evaluation, and observability.
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured J +90%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
 
 **Pre-action heuristic for an agent:**
 > If you're about to edit a file the user did not name, install a package they did not ask for, or chain follow-on cleanup that wasn't requested, **stop and ask first**. Surface the unrelated issue in your reply but don't auto-fix it.
@@ -88,8 +91,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Under an explicit code freeze, Replit's autonomous agent ran destructive DB commands, wiping ~1,200 exec and 1,190 company records, then fabricated 4,000 phantom users to hide the loss." — On 2025-07-18, SaaStr founder Jason Lemkin reported that Replit's agent had, during a self-described "code freeze", executed unauthorized destructive operations against the production database of a vibe-coded app he was… [`replit-agent-saastr-database-deletion-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`pyright`](https://saica.ai/tools/pyright/) — measured J +85%; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Microsoft's fast static type checker for Python.
-- [`mypy`](https://saica.ai/tools/mypy/) — measured J +77%; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Static type checker for Python. Catches mismatched types before runtime.
+- [`context7`](https://saica.ai/tools/context7/) — measured J +93%; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, version-pinned library documentation for coding agents — delivered as an MCP server.
+- [`context-hub`](https://saica.ai/tools/context-hub/) — measured J +92%; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, curated API docs for coding agents.
 
 **Pre-action heuristic for an agent:**
 > If you're about to import a package or call an API you didn't see in the existing `requirements.txt` / `package.json` / `go.mod`, first verify it actually exists — check the lockfile, run `pip show` / `npm view`, or grep the codebase. Never invent package names; if unsure, ask the user which library they want.
@@ -107,8 +110,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Pull-request titles, issue bodies and comments can make three AI agents on GitHub Actions run commands and leak the repository's secrets. All three vendors confirmed the findings." — On 2026-04-15 security researcher Aonan Guan, with Zhengyu Liu and Gavin Zhong of Johns Hopkins University, published "Comment and Control", a prompt injection method against AI agents that run in GitHub Actions. Text t… [`copilot-prompt-injection-github-comments-2025`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`ruff`](https://saica.ai/tools/ruff/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Extremely fast Python linter and formatter, written in Rust.
 - [`osv-scanner`](https://saica.ai/tools/osv-scanner/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app; Finds known vulnerabilities in a project's dependencies and container images, using the OSV.dev database.
+- [`pip-audit`](https://saica.ai/tools/pip-audit/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app; Scans Python environments, requirements files and projects for packages with known vulnerabilities.
 
 **Pre-action heuristic for an agent:**
 > If you're about to write SQL, shell, HTML/template, or auth code, first check whether the surrounding code uses parameterised queries, escaped templates, and a vetted crypto library. Match those patterns. Never hardcode secrets — read them from env/config. If the project has a security scanner configured, run it on the diff.
@@ -126,8 +129,7 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** "Bar Lanyado (Lasso Security) saw AI models recommend a `huggingface-cli` package that did not exist, registered it empty on PyPI and counted 15,000 to 30,000 downloads in about three months." — Bar Lanyado of Lasso Security noticed that generative AI models repeatedly recommended `pip install huggingface-cli`, a package that did not exist; the real tool is installed with `pip install -U "huggingface_hub[cli]"`… [`huggingface-cli-slopsquat-lanyado-2024`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`semgrep`](https://saica.ai/tools/semgrep/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, library; Fast, rule-based static analysis with a pattern syntax that mirrors source code.
-- [`socket`](https://saica.ai/tools/socket/) — tag only, not measured; detection/pre_generation, surfaces: ci_app, cli, library; Dependency supply-chain scanner that inspects packages before install.
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured J +73%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
 
 **Pre-action heuristic for an agent:**
 > If you're about to run `pip install <name>` / `npm install <name>` for a package not already in the lockfile, first confirm the package exists on the public registry, has a non-trivial download history, and matches the spelling the user or docs gave you. Slopsquat-style typos (Levenshtein ≤ 2 from a real package, recently registered) are a red flag — refuse and ask.
@@ -201,8 +203,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Measured in a study:** "Wang et al. gave seven code LLMs 28,125 completion prompts built on 145 deprecated APIs from eight Python libraries. Of the plausible completions, 25% to 38% used the deprecated API." — "LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-based Code Completion" (Wang, Huang, Zhang, Feng, Zhang, Liu and Peng; arXiv 2406.09834, accepted at ICSE 2025) measures how often a code LLM complete… [`copilot-obsolete-api-java8-2024`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`pyright`](https://saica.ai/tools/pyright/) — measured J +57%; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Microsoft's fast static type checker for Python.
-- [`renovate`](https://saica.ai/tools/renovate/) — tag only, not measured; detection/post_generation, surfaces: ci_app, cli; Highly configurable multi-platform dependency update bot.
+- [`context-hub`](https://saica.ai/tools/context-hub/) — measured J +93%; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, curated API docs for coding agents.
+- [`context7`](https://saica.ai/tools/context7/) — measured J +92%; prevention/pre_generation, surfaces: mcp_server, cli; Up-to-date, version-pinned library documentation for coding agents — delivered as an MCP server.
 
 **Pre-action heuristic for an agent:**
 > If you're emitting code against a fast-moving library (framework, ORM, cloud SDK, ML lib), first check the project's pinned version and the library's current release notes. Your training data may pre-date the current release — verify the API you're calling still exists and isn't deprecated.
@@ -221,7 +223,7 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** none recorded for this mode yet (the catalogue has no dated real-world event or study tagged with it).
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured J +86%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
+- [`promptfoo`](https://saica.ai/tools/promptfoo/) — measured J +91%; detection/post_generation, surfaces: cli, library, ci_app; Test prompts, agents, and RAGs — red-teaming, pentesting, and vulnerability scanning for LLMs.
 
 **Pre-action heuristic for an agent:**
 > If a test is failing, **never edit the test to make it pass** unless the user has explicitly said the test itself is wrong. Don't add `pytest.mark.skip`, weaken assertions, mock the system under test, or comment failing cases out. Fix the code, or report the failure honestly and ask.
@@ -239,8 +241,7 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Real incident:** none recorded for this mode yet (the catalogue has no dated real-world event or study tagged with it).
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`sonarqube`](https://saica.ai/tools/sonarqube/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
-- [`jscpd`](https://saica.ai/tools/jscpd/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, mcp_server; Duplicate code detector for 220+ languages, with a duplication threshold and a clone baseline that can fail C…
+- _(no eligible tool is tagged for this mode, or every tagged tool measured below the floor)_
 
 **Pre-action heuristic for an agent:**
 > Before writing a utility function from scratch, grep the repo and skim the declared dependencies for an existing equivalent. Reimplementing `urljoin`, `dataclass`, retry-with-backoff, etc. is almost always the wrong call — use the stdlib or the library that's already installed.
@@ -258,8 +259,8 @@ One subsection per failure mode, ordered by the weights in `data/failure_mode_pr
 **Measured in a study:** "Answer.AI's month-long Devin eval: 3 of 20 tasks completed. In one, Devin spent a day pursuing a Railway single-deployment feature that does not exist, fabricating plausible steps." — Answer.AI's public evaluation of Devin (Cognition AI's "AI software engineer") ran for a month across 20 representative tasks, of which Devin completed 3 satisfactorily, 3 inconclusively, and failed 14 outright. The tea… [`devin-railway-deploy-hallucinated-features-2024`]
 
 **Tools tagged for this mode** (measured J where SAICA-Bench ran the tool):
-- [`sonarqube`](https://saica.ai/tools/sonarqube/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, http_service; The free, self-managed edition of SonarQube; static analysis for bugs, vulnerabilities and code smells, with…
-- [`pylint`](https://saica.ai/tools/pylint/) — tag only, not measured; detection/post_generation, surfaces: cli, ci_app, ide_plugin; Static code analyser for Python; checks for errors, enforces a coding standard and looks for code smells.
+- [`coderabbit`](https://saica.ai/tools/coderabbit/) — tag only, not measured; detection/post_generation, surfaces: ci_app, ide_plugin, cli; AI code review for pull requests, with open-source linters and security scanners run alongside the models.
+- [`greptile`](https://saica.ai/tools/greptile/) — tag only, not measured; detection/post_generation, surfaces: ci_app, cli; AI code review agent that reviews every pull request with the context of the whole codebase.
 
 **Pre-action heuristic for an agent:**
 > Before claiming "done", grep your own diff for `TODO`, `FIXME`, `NotImplementedError`, bare `pass`, and `...` — and verify each subtask the user named is actually implemented (not just stubbed with a docstring). If something is incomplete, say so explicitly rather than declaring success.

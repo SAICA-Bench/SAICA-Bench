@@ -50,6 +50,9 @@ security_notes: >
 supervises_targets:
   - pypi
 
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × fully_autonomous for
   security_vulnerability in Python dependencies, the check that earned

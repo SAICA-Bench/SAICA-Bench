@@ -30,7 +30,6 @@ autonomy_level: fully_autonomous
 implementation: deterministic
 
 addresses_failure_modes:
-  - fabrication
   - logic_error
   - security_vulnerability
   - incomplete_execution
@@ -64,6 +63,9 @@ supervises_targets:
   - php
   - kotlin
 
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × fully_autonomous with a gate: the
   quality gate turns findings in new code into pass or fail. Tags rest on
@@ -71,8 +73,10 @@ inclusion_rationale: >
   the sonar-python repository
   (https://github.com/SonarSource/sonar-python/tree/master/python-checks/src/main/resources/org/sonar/l10n/py/rules/python,
   files named after the rule key), and on the quality gate.
-  fabrication: S3827 "Variables, classes and functions should be defined
-  before being used" (bug).
+  Not tagged fabrication: S3827 "Variables, classes and functions should be
+  defined before being used" flags only a name used before a later
+  definition in the same scope, not a name that does not exist (tested on
+  SAICA-Bench 2026-12).
   logic_error: S1764 "Identical expressions should not be used on both
   sides of a binary operator" (bug): "Using the same value on either side
   of a binary operator is almost always a mistake."

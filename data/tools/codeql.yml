@@ -64,6 +64,9 @@ supervises_targets:
   - swift
   - github-actions
 
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × fully_autonomous for
   security_vulnerability with data-flow tracking across files (semgrep's

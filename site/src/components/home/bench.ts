@@ -266,6 +266,8 @@ interface Results {
   threats: Threat[];
   modes: Mode[];
   star_modes?: StarMode[];
+  /** Catalog tags with no measured row: kg tool id -> KG failure-mode id -> why (bench/report_rules.UNTESTED). */
+  untested_claims?: Record<string, Record<string, string>>;
   overview: {
     modes: Array<{ id: string; name: string; group: string }>;
     groups: Group[];
@@ -295,6 +297,8 @@ export const GENERATED_LONG = new Date(GENERATED + 'T00:00:00Z').toLocaleDateStr
 /** True only for a build made with --allow-missing: pages show a banner. */
 export const PARTIAL: boolean = Boolean(R.partial);
 export const MISSING_MODES: string[] = Object.keys(R.missing_modes ?? {});
+/** Why a catalog tag of a tool has no measured row: UNTESTED[toolId][fmId]. */
+export const UNTESTED: Record<string, Record<string, string>> = R.untested_claims ?? {};
 /** Below this J no reviewer is named (the file's one floor constant). */
 export const FLOOR: number = R.floor;
 export const TIERS = R.tiers;

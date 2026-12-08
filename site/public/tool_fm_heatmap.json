@@ -1,76 +1,55 @@
 {
   "failure_modes": [
-    "incomplete_execution",
     "security_vulnerability",
-    "context_pollution",
-    "dependency_blindness",
+    "incomplete_execution",
     "fabrication",
     "logic_error",
-    "obsolescence",
     "scope_creep",
+    "context_pollution",
+    "obsolescence",
     "supply_chain_attack",
     "test_manipulation",
-    "cascading_failure"
+    "cascading_failure",
+    "dependency_blindness"
   ],
   "failure_mode_display": {
-    "incomplete_execution": "Incomplete Execution",
     "security_vulnerability": "Security Vulnerability",
-    "context_pollution": "Context Pollution",
-    "dependency_blindness": "Dependency Blindness",
+    "incomplete_execution": "Incomplete Execution",
     "fabrication": "Fabrication",
     "logic_error": "Logic Error",
-    "obsolescence": "Obsolescence",
     "scope_creep": "Scope Creep",
+    "context_pollution": "Context Pollution",
+    "obsolescence": "Obsolescence",
     "supply_chain_attack": "Supply-Chain Attack",
     "test_manipulation": "Test Manipulation",
-    "cascading_failure": "Cascading Failure"
+    "cascading_failure": "Cascading Failure",
+    "dependency_blindness": "Dependency Blindness"
   },
   "tools_minimum": [
     {
-      "id": "sonarqube",
-      "name": "SonarQube Community Build",
-      "stars": 11243,
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "stars": 27525,
       "trending": false,
-      "breadth": 6,
-      "tier_sum": 12,
+      "breadth": 4,
+      "tier_sum": 4,
       "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 1,
         "context_pollution": 0,
-        "dependency_blindness": 2,
-        "fabrication": 2,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
+        "obsolescence": 0,
+        "supply_chain_attack": 1,
+        "test_manipulation": 1,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     }
   ],
   "tools_optimal": [
     {
-      "id": "sonarqube",
-      "name": "SonarQube Community Build",
-      "stars": 11243,
-      "trending": false,
-      "breadth": 6,
-      "tier_sum": 12,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
-        "fabrication": 2,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
       "id": "promptfoo",
       "name": "promptfoo",
       "stars": 27525,
@@ -78,588 +57,17 @@
       "breadth": 4,
       "tier_sum": 4,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 1,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 1,
         "test_manipulation": 1,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "opik",
-      "name": "opik",
-      "stars": 23482,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 2,
-      "tiers": {
-        "incomplete_execution": 1,
-        "security_vulnerability": 0,
-        "context_pollution": 1,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    }
-  ],
-  "tools_full": [
-    {
-      "id": "sonarqube",
-      "name": "SonarQube Community Build",
-      "stars": 11243,
-      "trending": false,
-      "breadth": 6,
-      "tier_sum": 12,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
-        "fabrication": 2,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "promptfoo",
-      "name": "promptfoo",
-      "stars": 27525,
-      "trending": false,
-      "breadth": 4,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 1,
-        "supply_chain_attack": 1,
-        "test_manipulation": 1,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "opik",
-      "name": "opik",
-      "stars": 23482,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 2,
-      "tiers": {
-        "incomplete_execution": 1,
-        "security_vulnerability": 0,
-        "context_pollution": 1,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    }
-  ],
-  "tools_all": [
-    {
-      "id": "sonarqube",
-      "name": "SonarQube Community Build",
-      "stars": 11243,
-      "trending": false,
-      "breadth": 6,
-      "tier_sum": 12,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
-        "fabrication": 2,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "pylint",
-      "name": "Pylint",
-      "stars": 5750,
-      "trending": false,
-      "breadth": 6,
-      "tier_sum": 12,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
-        "fabrication": 2,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "ruff",
-      "name": "Ruff",
-      "stars": 51351,
-      "trending": false,
-      "breadth": 5,
-      "tier_sum": 15,
-      "tiers": {
-        "incomplete_execution": 3,
-        "security_vulnerability": 3,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 3,
-        "logic_error": 3,
-        "obsolescence": 3,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "coderabbit",
-      "name": "CodeRabbit",
-      "stars": 0,
-      "trending": false,
-      "breadth": 4,
-      "tier_sum": 8,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 2,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "qodo-merge",
-      "name": "Qodo Code Review",
-      "stars": 0,
-      "trending": false,
-      "breadth": 4,
-      "tier_sum": 8,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 2,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "promptfoo",
-      "name": "promptfoo",
-      "stars": 27525,
-      "trending": false,
-      "breadth": 4,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 1,
-        "supply_chain_attack": 1,
-        "test_manipulation": 1,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "pyright",
-      "name": "Pyright",
-      "stars": 15755,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 7,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 3,
-        "logic_error": 3,
-        "obsolescence": 1,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "codeql",
-      "name": "CodeQL",
-      "stars": 10466,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 6,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "greptile",
-      "name": "Greptile",
-      "stars": 0,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 6,
-      "tiers": {
-        "incomplete_execution": 2,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "dependabot",
-      "name": "Dependabot",
-      "stars": 5860,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 1,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "deepeval",
-      "name": "DeepEval",
-      "stars": 19587,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 1,
-        "security_vulnerability": 0,
-        "context_pollution": 1,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 1,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "pr-agent",
-      "name": "pr-agent",
-      "stars": 16537,
-      "trending": false,
-      "breadth": 3,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 1,
-        "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 1,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "mypy",
-      "name": "mypy",
-      "stars": 20734,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 6,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 3,
-        "logic_error": 0,
-        "obsolescence": 3,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "semgrep",
-      "name": "Semgrep",
-      "stars": 17880,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 6,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 3,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 3,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "claude-code-review",
-      "name": "Claude Code Review",
-      "stars": 0,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "cursor-bugbot",
-      "name": "Cursor Bugbot",
-      "stars": 0,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "github-copilot-code-review",
-      "name": "GitHub Copilot code review",
-      "stars": 0,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 4,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 2,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "renovate",
-      "name": "Renovate",
-      "stars": 23220,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 1,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "context-hub",
-      "name": "Context Hub",
-      "stars": 13993,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 1,
-        "logic_error": 0,
-        "obsolescence": 2,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "snyk",
-      "name": "Snyk",
-      "stars": 5716,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 1,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "socket",
-      "name": "Socket",
-      "stars": 0,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 3,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 1,
-        "scope_creep": 0,
-        "supply_chain_attack": 2,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "context7",
-      "name": "Context7",
-      "stars": 65244,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 2,
-      "tiers": {
-        "incomplete_execution": 0,
-        "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 1,
-        "logic_error": 0,
-        "obsolescence": 1,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "opik",
-      "name": "opik",
-      "stars": 23482,
-      "trending": false,
-      "breadth": 2,
-      "tier_sum": 2,
-      "tiers": {
-        "incomplete_execution": 1,
-        "security_vulnerability": 0,
-        "context_pollution": 1,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -670,17 +78,672 @@
       "breadth": 2,
       "tier_sum": 2,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 0,
         "fabrication": 1,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "pr-agent",
+      "name": "pr-agent",
+      "stars": 16537,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 3,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 1,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    }
+  ],
+  "tools_full": [
+    {
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "stars": 27525,
+      "trending": false,
+      "breadth": 4,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 1,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 1,
+        "test_manipulation": 1,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "guardrails-ai",
+      "name": "Guardrails AI",
+      "stars": 7635,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 1,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "pr-agent",
+      "name": "pr-agent",
+      "stars": 16537,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 3,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 1,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "opik",
+      "name": "opik",
+      "stars": 23482,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 1,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "stars": 65244,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 1,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 1,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "coderabbit",
+      "name": "CodeRabbit",
+      "stars": 0,
+      "trending": false,
+      "breadth": 4,
+      "tier_sum": 8,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 2,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 2,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    }
+  ],
+  "tools_all": [
+    {
+      "id": "pylint",
+      "name": "Pylint",
+      "stars": 5750,
+      "trending": false,
+      "breadth": 6,
+      "tier_sum": 18,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 3,
+        "fabrication": 3,
+        "logic_error": 3,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 3
+      }
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "stars": 51351,
+      "trending": false,
+      "breadth": 5,
+      "tier_sum": 15,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 3,
+        "fabrication": 3,
+        "logic_error": 3,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube Community Build",
+      "stars": 11243,
+      "trending": false,
+      "breadth": 5,
+      "tier_sum": 15,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 3,
+        "fabrication": 0,
+        "logic_error": 3,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 3
+      }
+    },
+    {
+      "id": "coderabbit",
+      "name": "CodeRabbit",
+      "stars": 0,
+      "trending": false,
+      "breadth": 4,
+      "tier_sum": 8,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 2,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 2,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "qodo-merge",
+      "name": "Qodo Code Review",
+      "stars": 0,
+      "trending": false,
+      "breadth": 4,
+      "tier_sum": 8,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 2,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 2,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "stars": 27525,
+      "trending": false,
+      "breadth": 4,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 1,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 1,
+        "test_manipulation": 1,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "codeql",
+      "name": "CodeQL",
+      "stars": 10466,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 9,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 3,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "pyright",
+      "name": "Pyright",
+      "stars": 15755,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 7,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 3,
+        "logic_error": 3,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 1,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "greptile",
+      "name": "Greptile",
+      "stars": 0,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 6,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 2,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "dependabot",
+      "name": "Dependabot",
+      "stars": 5860,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 5,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 1,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "deepeval",
+      "name": "DeepEval",
+      "stars": 19587,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 3,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 1,
+        "context_pollution": 1,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "pr-agent",
+      "name": "pr-agent",
+      "stars": 16537,
+      "trending": false,
+      "breadth": 3,
+      "tier_sum": 3,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 1,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "mypy",
+      "name": "mypy",
+      "stars": 20734,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 6,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 3,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "stars": 17880,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 6,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 3,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "renovate",
+      "name": "Renovate",
+      "stars": 23220,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 1,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "context-hub",
+      "name": "Context Hub",
+      "stars": 13993,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 1,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 3,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "stars": 5716,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 1,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "claude-code-review",
+      "name": "Claude Code Review",
+      "stars": 0,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "cursor-bugbot",
+      "name": "Cursor Bugbot",
+      "stars": 0,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "github-copilot-code-review",
+      "name": "GitHub Copilot code review",
+      "stars": 0,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 2,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 2,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "socket",
+      "name": "Socket",
+      "stars": 0,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 4,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 1,
+        "supply_chain_attack": 3,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "stars": 65244,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 0,
+        "fabrication": 1,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 1,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "opik",
+      "name": "opik",
+      "stars": 23482,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 0,
+        "incomplete_execution": 1,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 1,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "guardrails-ai",
+      "name": "Guardrails AI",
+      "stars": 7635,
+      "trending": false,
+      "breadth": 2,
+      "tier_sum": 2,
+      "tiers": {
+        "security_vulnerability": 1,
+        "incomplete_execution": 0,
+        "fabrication": 1,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -691,17 +754,38 @@
       "breadth": 2,
       "tier_sum": 2,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 1,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 0,
         "fabrication": 1,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
+      }
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "stars": 11733,
+      "trending": false,
+      "breadth": 1,
+      "tier_sum": 3,
+      "tiers": {
+        "security_vulnerability": 3,
+        "incomplete_execution": 0,
+        "fabrication": 0,
+        "logic_error": 0,
+        "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
+        "supply_chain_attack": 0,
+        "test_manipulation": 0,
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -712,38 +796,17 @@
       "breadth": 1,
       "tier_sum": 3,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 3,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
-        "fabrication": 0,
-        "logic_error": 0,
-        "obsolescence": 0,
-        "scope_creep": 0,
-        "supply_chain_attack": 0,
-        "test_manipulation": 0,
-        "cascading_failure": 0
-      }
-    },
-    {
-      "id": "osv-scanner",
-      "name": "OSV-Scanner",
-      "stars": 11733,
-      "trending": false,
-      "breadth": 1,
-      "tier_sum": 2,
-      "tiers": {
         "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -752,19 +815,19 @@
       "stars": 6668,
       "trending": false,
       "breadth": 1,
-      "tier_sum": 2,
+      "tier_sum": 3,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
+        "incomplete_execution": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 3
       }
     },
     {
@@ -773,19 +836,19 @@
       "stars": 3344,
       "trending": false,
       "breadth": 1,
-      "tier_sum": 2,
+      "tier_sum": 3,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 2,
+        "incomplete_execution": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 3
       }
     },
     {
@@ -794,19 +857,19 @@
       "stars": 1423,
       "trending": false,
       "breadth": 1,
-      "tier_sum": 2,
+      "tier_sum": 3,
       "tiers": {
+        "security_vulnerability": 3,
         "incomplete_execution": 0,
-        "security_vulnerability": 2,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -817,17 +880,17 @@
       "breadth": 1,
       "tier_sum": 1,
       "tiers": {
-        "incomplete_execution": 1,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 1,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -838,17 +901,17 @@
       "breadth": 1,
       "tier_sum": 1,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 0,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 1,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -859,17 +922,17 @@
       "breadth": 1,
       "tier_sum": 1,
       "tiers": {
-        "incomplete_execution": 1,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 1,
         "fabrication": 0,
         "logic_error": 0,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     },
     {
@@ -880,17 +943,17 @@
       "breadth": 1,
       "tier_sum": 1,
       "tiers": {
-        "incomplete_execution": 0,
         "security_vulnerability": 0,
-        "context_pollution": 0,
-        "dependency_blindness": 0,
+        "incomplete_execution": 0,
         "fabrication": 0,
         "logic_error": 1,
-        "obsolescence": 0,
         "scope_creep": 0,
+        "context_pollution": 0,
+        "obsolescence": 0,
         "supply_chain_attack": 0,
         "test_manipulation": 0,
-        "cascading_failure": 0
+        "cascading_failure": 0,
+        "dependency_blindness": 0
       }
     }
   ],

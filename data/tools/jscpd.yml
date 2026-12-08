@@ -47,6 +47,9 @@ security_notes: >
   with a model jscpd runs itself (after `jscpd --semantic-download`) or by
   sending them to an OpenAI-compatible API that you configure.
 
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × fully_autonomous for
   dependency_blindness: code an agent copies instead of reusing shows up as

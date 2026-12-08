@@ -25,6 +25,9 @@ integration_surfaces:
   - library
 stars: 3665
 stars_updated_at: '2026-11-21'
+evaluated_on:
+  - saica-bench-2026-12
+
 inclusion_rationale: >
   Occupies detection × post_generation × graduated_hitl with the RAG Triad —
   context relevance, groundedness, and answer relevance — as programmable

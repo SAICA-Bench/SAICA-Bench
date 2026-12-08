@@ -15,7 +15,7 @@ import {
 } from '../../lib/catalog.ts';
 import type { Tool } from '../../lib/types.ts';
 import RunCard from '../../components/bench/RunCard.astro';
-import { CITE_AS, GENERATED, modeLinks, rankedRows, TYPE_LABEL } from '../../components/home/bench.ts';
+import { CITE_AS, GENERATED, modeLinks, rankedRows, TYPE_LABEL, UNTESTED } from '../../components/home/bench.ts';
 import { andList, interval, money, pct } from '../../lib/format.ts';
 export function getStaticPaths() {
   // Re-import inside getStaticPaths for type safety.
@@ -42,6 +42,11 @@ const measured = measuredFor(tool.id);
 // Failure-mode tags of the catalog with no measured row for this tool: the claim is untested here.
 const measuredFm = new Set(measured.map((r) => r.m.id).map((id) => fmUrl(id)));
 const untested = tool.addresses_failure_modes.filter((fm) => !measuredFm.has(fmUrl(fm)));
+// Why a tag has no measured row (results.json untested_claims); one reason shared by every tag is said once.
+const why = UNTESTED[tool.id] ?? {};
+const untestedText = untested.map((fm) => (graph.failureModes[fm]?.name ?? fm) + (why[fm] ? ` (${why[fm]})` : ''));
+const reasons = [...new Set(tool.addresses_failure_modes.map((fm) => why[fm]).filter(Boolean))];
+const sharedReason = reasons.length === 1 && Object.keys(why).length === tool.addresses_failure_modes.length ? reasons[0] : null;
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -228,8 +233,8 @@ const urlParts = (u: string) => u.replace(/^https?:\/\//, '').split('/').map((se
             These tags are the catalog's claim about what {tool.name} is built to catch or prevent. A tag is not a
             test result.
             {measured.length > 0
-              ? <> The rows under <a href="#measured">Measured on SAICA-Bench</a> are the evidence, for the sets and the configuration we ran.{untested.length > 0 && <> Not measured here: {andList(untested.map((fm) => graph.failureModes[fm]?.name ?? fm))}.</>}</>
-              : <> SAICA-Bench has not measured {tool.name}, so none of these tags is tested here.</>}
+              ? <> The rows under <a href="#measured">Measured on SAICA-Bench</a> are the evidence, for the sets and the configuration we ran.{untested.length > 0 && <> Not measured here: {andList(untestedText)}.</>}</>
+              : <> SAICA-Bench has not measured {tool.name}{sharedReason ? <> ({sharedReason})</> : ''}, so none of these tags is tested here{!sharedReason && reasons.length > 0 ? <>: {andList(untestedText)}</> : ''}.</>}
           </p>
           <ul class="mt-2 list-disc pl-5">
             {tool.addresses_failure_modes.map((fm) => {

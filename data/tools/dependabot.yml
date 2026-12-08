@@ -54,6 +54,8 @@ openssf_scorecard_score:
 
 cited_in: []
 documented_in: []
+evaluated_on:
+  - saica-bench-2026-12
 
 supervises_targets:
   - npm

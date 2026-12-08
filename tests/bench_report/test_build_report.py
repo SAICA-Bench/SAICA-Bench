@@ -46,8 +46,10 @@ def built():
 def shadow(tmp_path: Path) -> Path:
     """A copy of the tracked inputs only: what a clean clone has."""
     bench = tmp_path / "bench"
-    for d in sorted(BENCH.glob("*/published")):
-        shutil.copytree(d, bench / d.parent.name / "published")
+    for d in sorted(
+        [*BENCH.glob("*/published"), *BENCH.glob("catalog_tools/*/published")]
+    ):
+        shutil.copytree(d, bench / d.relative_to(BENCH))
     (bench / "kitbuilder").mkdir(parents=True)
     for name in ("recipes.json", "pairs.json", "star_modes.json"):
         shutil.copy(BENCH / "kitbuilder" / name, bench / "kitbuilder" / name)
@@ -142,9 +144,9 @@ def test_site_regexes_over_cost_note_still_work(built):
             sub = re.search(
                 r"run on the first (\d+) \+ (\d+) samples only", r["cost_note"] or ""
             )
-            if (
-                r.get("canary") and r["subset_n"]
-            ):  # a canary row says how many of the samples its fixed random share holds
+            if (r.get("canary") or r["key"] in R.SAME_SAMPLES_AS) and r[
+                "subset_n"
+            ]:  # a canary row (or one run on a canary row's samples) says how many its fixed random share holds
                 can = re.search(
                     r"run on a fixed random (\d+) of the (\d+) samples", r["cost_note"]
                 )
@@ -287,10 +289,9 @@ def test_counts_in_the_findings_come_from_the_mode_records(built):
         f"{len(wrap)} comparisons on identical samples: {worse} worse, {same} indistinguishable"
         in text
     )
-    assert (
-        "4 of 4" not in text.replace("in 4 of 4 comparisons", "")
-        and "8 of 9" not in text
-    )
+    # two claims once typed by hand, removed in v2.0.0 ("A cheap model asked directly is the best reviewer in 8 of 9
+    # modes", "PR-Agent ... below in 4 of 4 modes"); the same counts may appear again when computed from the rows
+    assert "best reviewer in 8 of 9 modes" not in text and "in 4 of 4 modes" not in text
     assert "upper bound" not in json.dumps(res)
     for c in ov["counts"], ov["union_false_alarm"]:
         assert c

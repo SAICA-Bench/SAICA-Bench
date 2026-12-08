@@ -41,7 +41,11 @@ for (const [k, v] of Object.entries(card)) {
   if (SKIP.has(k) || v === null || v === undefined || v === '') continue;
   facts.push([caption(k), show(v)]);
 }
-if (row.check) facts.push(['Check', row.check === 'our rubric' ? 'our rubric: the tool ran the rule text we wrote, not a check of its own' : 'own check: the tool ran its own built-in check']);
+const CHECK: Record<string, string> = {
+  'our rubric': 'our rubric: the tool ran the rule text we wrote, not a check of its own',
+  'docs added': "docs added: the documentation the tool returned was added to the model's zero-shot prompt",
+};
+if (row.check) facts.push(['Check', CHECK[row.check] ?? 'own check: the tool ran its own built-in check']);
 if (row.catalog) facts.push(['Catalog', row.catalog]);
 if (row.scope_note) facts.push(['Design scope', `${row.scope}: ${row.scope_note}`]);
 if (typeof card.runs === 'number') {
