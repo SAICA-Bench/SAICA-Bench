@@ -21,7 +21,7 @@ abstract: >-
   taxonomies behind the benchmark. Code: Apache-2.0; annotations and
   results: CC-BY-4.0 (see LICENSE-DATA).
 type: software
-version: "3.7.0"
+version: "3.7.1"
 date-released: "2026-12-08"
 authors:
   - given-names: Vasyl
